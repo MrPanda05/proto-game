@@ -4,7 +4,7 @@ extends RigidBody2D
 enum States { PAUSED, PLAYING, DEAD }
 
 @export var playerStates: States
-@onready var Wand: Shooter = $Shooter
+@onready var Wand: BaseWeapon = $Shooter
 @onready var Stats: PlayerStatsComponent = $PlayerStatsComponent
 @onready var HealthComp: HealthComponent = $HealthComponent
 @onready var hurtbox = $HurtboxComponent
@@ -68,7 +68,7 @@ func ReturnPlayer(upgrade: BaseUpgrade):
 	damageData.damage = Stats.damage
 	damageData.Source = self
 	damageData.Upgrades = GameManager.UpgradeHolder.Upgrades
-	Wand.SetUpShooter(Stats.fireRate, Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
+	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
 	playerStates = States.PLAYING
 
 func PlayerDeath():
@@ -115,10 +115,10 @@ func _physics_process(_delta: float) -> void:
 
 func HandleWand() -> void:
 	var dir := get_global_mouse_position()
-	Wand.MoveShoot(dir);
+	Wand.MoveWeapon(dir);
 	dir = dir - global_position
 	if(_autoShoot || _shootInput):
-		Wand.Shoot(dir)
+		Wand.TryAttack(dir)
 
 func Movement(state: PhysicsDirectBodyState2D) -> void:
 	var vel := state.linear_velocity
@@ -167,4 +167,4 @@ func OnStart() -> void:
 	var damageData: HitInfo = HitInfo.new()
 	damageData.damage = Stats.damage
 	damageData.Source = self
-	Wand.SetUpShooter(Stats.fireRate, Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
+	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))

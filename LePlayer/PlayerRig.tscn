@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfgfj5twuedkn" path="res://LePlayer/PlayerRig.gd" id="1_je4v8"]
 [ext_resource type="Texture2D" uid="uid://b42lwkq7agb6g" path="res://LePlayer/NEWNINJA2.png" id="2_0ax1n"]
-[ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Shooter/Shooter.tscn" id="3_rga63"]
+[ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="3_rga63"]
 [ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="4_0ax1n"]
 [ext_resource type="PackedScene" uid="uid://d0keqspt04wdy" path="res://LePlayer/Stats/PlayerStatsComponent.tscn" id="5_nkmgg"]
 [ext_resource type="Resource" uid="uid://b748vkg5vu6md" path="res://LePlayer/Stats/PlayerStats.tres" id="6_b5mcu"]

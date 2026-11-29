@@ -9,11 +9,12 @@ var desiredVelocity: Vector2 = Vector2.ZERO
 var desiredGlobalPos: Vector2 = Vector2.ZERO
 var Brain: FSM
 var _angle: float = 0.0
+var _canAttack: bool = false
 @onready var _hurtBox: HurtboxComponent = $HurtboxComponent
 @onready var _hitBox: HitboxComponent = $HitboxComponent
 @onready var _healthComponent: HealthComponent = $HealthComponent
 @onready var _visual: Sprite2D = $Sprite2D
-@onready var _wand: Shooter = $Shooter
+@onready var _wand: BaseWeapon = $Shooter
 
 signal OnDeath
 signal OnHit(hitData:HitInfo)
@@ -39,7 +40,6 @@ func OnDamageTaken(hitData: HitInfo):
 
 
 
-
 func _ready() -> void:
 	gravity_scale = 0.0
 	lock_rotation = true
@@ -55,13 +55,22 @@ func _ready() -> void:
 	var damageData: HitInfo = HitInfo.new()
 	damageData.damage = Data.damage
 	damageData.Source = self
-	_wand.SetUpShooter(Data.fireRate, Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))
+	_wand.SetUpWeapon(Data.fireRate/Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))
+	AfterAttack()
 
 func _physics_process(_delta: float) -> void:
 	queue_redraw()
 	apply_central_force((desiredVelocity - linear_velocity) * Data.steerStrength * mass)
-	
+	if(_wand != null && _canAttack):
+		_wand.Attack(target.global_position - global_position)
+		AfterAttack()
 
+
+func AfterAttack():
+	_canAttack = false
+	var fire = Data.fireRate / Data.fireRatePercent
+	await get_tree().create_timer(randf_range(fire, fire + 1.5)).timeout
+	_canAttack = true
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if target != null:

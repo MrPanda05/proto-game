@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dx01pdu4xek54"]
+
+[ext_resource type="Script" uid="uid://c4q8abllavwel" path="res://Weapons/Shooter.gd" id="1_eb6ym"]
+[ext_resource type="Texture2D" uid="uid://c3h1bbqs1p6ap" path="res://Weapons/shuriken_1.png" id="2_eb6ym"]
+
+[node name="Shooter" type="Node2D" unique_id=806875647 node_paths=PackedStringArray("_weaponVisual", "_bulletExitPoint")]
+script = ExtResource("1_eb6ym")
+_weaponVisual = NodePath("WandVisual")
+_bulletExitPoint = NodePath("WandVisual/Marker2D")
+
+[node name="WandVisual" type="Sprite2D" parent="." unique_id=1589346860]
+texture = ExtResource("2_eb6ym")
+
+[node name="Marker2D" type="Marker2D" parent="WandVisual" unique_id=1862721802]
+position = Vector2(0, -46.545456)
+
+[node name="FirerateTimer" type="Timer" parent="." unique_id=1657694820]
+one_shot = true
