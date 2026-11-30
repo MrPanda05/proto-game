@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_2xcr2")
+price = 10.0
+maxWave = -1
 desiredHeight = 450.0
 speed = 250.0
 maxHealth = 6.0

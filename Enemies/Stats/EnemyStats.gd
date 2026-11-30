@@ -2,6 +2,21 @@
 class_name EnemyStats
 extends BaseStats
 
+@export var price: float = 1:
+	set(value):
+		price = value
+		emit_changed()
+
+@export var minWave: int = 1:
+	set(value):
+		minWave = value
+		emit_changed()
+
+@export var maxWave: int = 1:
+	set(value):
+		maxWave = value
+		emit_changed()
+
 @export var sprite: Texture = null:
 	set(value):
 		sprite = value

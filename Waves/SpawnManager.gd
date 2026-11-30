@@ -13,15 +13,23 @@ var _currentEnemies: int = 0
 
 var target: PlayerRig
 
+@export var EnemyData: Array[EnemyStats]
+
 func _ready() -> void:
 	target = get_tree().get_first_node_in_group("Player")
 	GameManager.GameEventBus.OnWaveStarted.connect(Spawn)
 
 func OnEnemyDeath():
 	_currentEnemies -= 1
-	if(_currentEnemies == 0):
+	if(_currentEnemies <= 0):
 		_waveManager.EndCurrentWave()
+		_currentEnemies = 0;
 		print("Wave ended")
+
+## Calculate total wave cost
+## On list of spawnableenemies, make sure its from priciest to chepaer
+## If current selected enemy can spawn on current wave, check its price
+## If can afford it, deduct its cost
 
 func Spawn(currentWave: int):
 	print("Spawning enemies")
