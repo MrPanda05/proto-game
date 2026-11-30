@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://snphvs5kwp42" path="res://Commons/Components/BleedComponent.tscn" id="1_coshb"]
 [ext_resource type="Script" uid="uid://crmabqvaqbjei" path="res://Upgrades/BleedUpgrade.gd" id="1_twvyp"]
+[ext_resource type="Texture2D" uid="uid://ded2wj7wsu5q5" path="res://Upgrades/UpgradeImages/bleedUpgrade.png" id="2_m6prc"]
 
 [resource]
 script = ExtResource("1_twvyp")
 BleedNode = ExtResource("1_coshb")
+icon = ExtResource("2_m6prc")
 upgradeName = "Bleed upgrade"
 upgradeDescription = "Adds bleeding"
 rarity = 1
