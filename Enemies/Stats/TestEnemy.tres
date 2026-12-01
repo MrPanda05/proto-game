@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_2xcr2")
-price = 10.0
+enemy_path = "uid://5cwu0a4dg53u"
+price = 5
 maxWave = -1
 desiredHeight = 450.0
 speed = 250.0

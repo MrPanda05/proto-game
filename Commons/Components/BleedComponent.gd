@@ -22,7 +22,6 @@ func GotHit(hit:HitInfo):
 
 func OnTimerTimeout() -> void:
 	if(!_canDoDamage): return
-	print("Bleed damage")
 	healthCompo.TakeDamage(bleedDamage * GameManager.UpgradeHolder.GetStacks(_myUpgrade.id))
 	TickTimer.start()
 

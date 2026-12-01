@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d1kiskl1h3nne" path="res://Waves/WaveManager.gd" id="1_5ek8w"]
 [ext_resource type="Script" uid="uid://beycrt3omrveu" path="res://Waves/SpawnManager.gd" id="2_ts7pw"]
-[ext_resource type="PackedScene" uid="uid://5cwu0a4dg53u" path="res://Enemies/Examples/TestEnemyRigid.tscn" id="3_hn5xa"]
 [ext_resource type="Script" uid="uid://dpm8l18q8v5ri" path="res://Enemies/Stats/EnemyStats.gd" id="4_mprht"]
+[ext_resource type="Resource" uid="uid://4ounn7f7s3fa" path="res://Enemies/Stats/LongRangeTest.tres" id="5_mprht"]
 [ext_resource type="Resource" uid="uid://ddx5xekklev4l" path="res://Enemies/Stats/TestEnemy.tres" id="5_y511j"]
 
 [node name="WaveManager" type="Node2D" unique_id=664645533 groups=["WaveManager"]]
@@ -11,5 +11,4 @@ script = ExtResource("1_5ek8w")
 
 [node name="SpawnManager" type="Node2D" parent="." unique_id=110599959]
 script = ExtResource("2_ts7pw")
-_testEnemy = ExtResource("3_hn5xa")
-EnemyData = Array[ExtResource("4_mprht")]([ExtResource("5_y511j")])
+EnemyData = Array[ExtResource("4_mprht")]([ExtResource("5_y511j"), ExtResource("5_mprht")])

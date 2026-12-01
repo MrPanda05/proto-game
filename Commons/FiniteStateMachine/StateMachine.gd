@@ -82,7 +82,6 @@ func _input(event: InputEvent) -> void:
 func transition_to_state(key: String) -> void:
 	if not states.has(key) or current_state == states[key]:
 		return
-	print("Entering ", key)
 	state_changed.emit(key)
 	if current_state:
 		current_state.Exit()

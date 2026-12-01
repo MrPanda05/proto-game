@@ -3,6 +3,7 @@ extends EnemyState
 
 ## Add variation between enemies
 var _personalOffset: Vector2 = Vector2.ZERO
+@export var inverted: bool = false
 
 func Enter() -> void:
 	_personalOffset = Vector2(
@@ -15,5 +16,9 @@ func FixUpdate(delta: float) -> void:
 	if not is_instance_valid(enemy.target):
 		enemy.desiredVelocity = Vector2.ZERO
 		return
-	var anchor := Vector2(enemy.target.global_position.x, enemy.Data.desiredHeight) + _personalOffset
+	var targetX: float = enemy.target.global_position.x
+	if inverted:
+		## Mirror around the arena center: center - (target - center)
+		targetX = 1920 - targetX
+	var anchor := Vector2(targetX, enemy.Data.desiredHeight) + _personalOffset
 	SteerTo(anchor, delta)

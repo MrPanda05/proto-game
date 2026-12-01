@@ -4,13 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c7elqjdqm6c6l" path="res://LePlayer/PlayerRig.tscn" id="2_iqcmb"]
 [ext_resource type="PackedScene" uid="uid://cljrt4netcee4" path="res://Waves/WaveManager.tscn" id="2_y1yrn"]
 [ext_resource type="PackedScene" uid="uid://be5ufkj16jhna" path="res://Upgrades/UI/UpgradeCanvas.tscn" id="3_y1yrn"]
-[ext_resource type="Script" uid="uid://dpm8l18q8v5ri" path="res://Enemies/Stats/EnemyStats.gd" id="4_kxr0u"]
 [ext_resource type="Texture2D" uid="uid://bkdyj8wg7nii0" path="res://Levels/art/maptilesimple.png" id="6_kxr0u"]
 [ext_resource type="PackedScene" uid="uid://dky4ihv02gank" path="res://Levels/DeathCanvas.tscn" id="6_voj1p"]
-
-[sub_resource type="Resource" id="Resource_voj1p"]
-script = ExtResource("4_kxr0u")
-metadata/_custom_type_script = "uid://dpm8l18q8v5ri"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kv5fy"]
 texture = ExtResource("6_kxr0u")
@@ -83,7 +78,6 @@ position = Vector2(951, 298)
 
 [node name="SpawnManager" parent="WaveManager" index="0" unique_id=110599959 node_paths=PackedStringArray("_spawnPoint")]
 _spawnPoint = NodePath("../../SpawnPoint")
-EnemyData = Array[ExtResource("4_kxr0u")]([SubResource("Resource_voj1p")])
 
 [node name="UpgradeCanvas" parent="." unique_id=1014691260 instance=ExtResource("3_y1yrn")]
 visible = false

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://cej0tfkuv0d1j"]
+
+[ext_resource type="Script" uid="uid://dpm8l18q8v5ri" path="res://Enemies/Stats/EnemyStats.gd" id="1_4yepv"]
+
+[resource]
+script = ExtResource("1_4yepv")
+enemy_path = "uid://ee7ihdkyb5i5"
+price = 25
+maxWave = -1
+desiredHeight = 450.0
+speed = 250.0
+maxHealth = 6.0
+contactDamage = 5.0
+damage = 3.0
+fireRate = 1.5
+fireRatePercent = 1.0
+metadata/_custom_type_script = "uid://dpm8l18q8v5ri"

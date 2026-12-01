@@ -2,7 +2,9 @@
 class_name EnemyStats
 extends BaseStats
 
-@export var price: float = 1:
+@export_file("*.tscn") var enemy_path: String
+
+@export var price: int = 1:
 	set(value):
 		price = value
 		emit_changed()
