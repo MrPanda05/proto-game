@@ -50,48 +50,39 @@ func FilterToHighestToLowest(currentWave: int, price: int) -> Array[EnemyStats]:
 ## If can afford it, deduct its cost
 
 func Spawn(currentWave: int):
-	var price:int = 100
+	var price: int = ceili(pow(currentWave, 1.2) * 1.6 + 10) + randi_range(0, randi_range(1,10))
 	var possibleEnemies: Array[EnemyStats] = FilterToHighestToLowest(currentWave, price)
-	if(possibleEnemies.size() <= 0):
+	if possibleEnemies.is_empty():
 		printerr("Possible list of enemies is Zero, check max, min waves and prices")
-	## Caps the enemy spawn
-	if(currentWave < 60):
-		_currentMaxEnemies = ceili(5*pow(1.05, currentWave))
+		return
+	if currentWave < 52:
+		_currentMaxEnemies = ceili(6.8 * pow(1.05, currentWave))
 	else:
-		_currentMaxEnemies = floori(1.6*currentWave + 1)
-	_currentMaxEnemies += randi_range(-3, 3)
-	print("Current wave: ", currentWave, " | Max enemies: ", _currentMaxEnemies)
-	var maxSpawnCount: Array[int]
-	## Spawn idea, price is the budged is possible enemy can spend, so enemy with cost 25 and 5
-	## you can spawn 4 of the 25, and 20 of the 5
-	for i in possibleEnemies:
-		print("price: ", price, " | current enemy price:", i.price)
-		maxSpawnCount.append(ceili(price/i.price))
-	print(maxSpawnCount)
-	## Has the possible enemies array and the spawcount array
-	## Loops until max enemy is reached, basicly
-	## it looks at the possible enemies and at the maximium spawn count
-	## if has reached max skip, else spawn and increase it.
-	var tempArr: Array[int]
-	for j in range(maxSpawnCount.size()):
+		_currentMaxEnemies = floori(1.7 * currentWave)
+	_currentMaxEnemies = maxi(3, _currentMaxEnemies + randi_range(-1, 5))
+	var maxSpawnCount: Array[int] = []
+	var tempArr: Array[int] = []
+	for e in possibleEnemies:
+		maxSpawnCount.append(maxi(1, ceili(float(price) / e.price)) + randi_range(0, randi_range(1,3)))
 		tempArr.append(0)
-	while(_currentEnemies < _currentMaxEnemies):
+	print("Current wave price: ", price, " | max allowed enemies: ", _currentMaxEnemies, " | Enemies quantitis", maxSpawnCount)
+	while _currentEnemies < _currentMaxEnemies:
+		var spawnedThisPass := false
 		for i in range(possibleEnemies.size()):
-			var max = maxSpawnCount[i]
-			var currentCount = tempArr[i]
-			if(currentCount < max):
-				var scene: PackedScene = load(possibleEnemies[i].enemy_path) as PackedScene
-				var instance:BaseEnemyBody = scene.instantiate()
-				instance.target = target
-				instance.freeze = true
-				instance.global_position = position
-				instance.freeze = false
-				_waveManager.get_parent().add_child(instance)
-				_currentEnemies += 1
-				instance.global_position = _spawnPoint.global_position + Vector2(randf_range(-400, 400), 0.0)
-				instance.connect("OnDeath", OnEnemyDeath)
-				instance._healthComponent.SetUp(instance._healthComponent.maxHealth * _waveManager.currentWave, true)
-				tempArr[i] += 1
-	possibleEnemies.clear()
-	maxSpawnCount.clear()
-	tempArr.clear()
+			if _currentEnemies >= _currentMaxEnemies: break
+			if tempArr[i] >= maxSpawnCount[i]: continue
+			_SpawnEnemy(possibleEnemies[i])
+			tempArr[i] += 1
+			spawnedThisPass = true
+		if not spawnedThisPass:
+			break  # every cap reached, avoid infinite loop
+
+func _SpawnEnemy(stats: EnemyStats) -> void:
+	var scene := load(stats.enemy_path) as PackedScene
+	var instance: BaseEnemyBody = scene.instantiate()
+	instance.target = target
+	_waveManager.get_parent().add_child(instance)
+	instance.global_position = _spawnPoint.global_position + Vector2(randf_range(-400, 400), 0.0)
+	instance.connect("OnDeath", OnEnemyDeath)
+	instance._healthComponent.SetUp(instance._healthComponent.maxHealth * _waveManager.currentWave, true)
+	_currentEnemies += 1

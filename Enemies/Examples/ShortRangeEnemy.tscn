@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bvonhj64lbfle"]
+
+[ext_resource type="PackedScene" uid="uid://s30ahw4c0opb" path="res://Enemies/BaseEnemyBody.tscn" id="1_f2dpm"]
+[ext_resource type="Resource" uid="uid://js1lac6oafuj" path="res://Enemies/Stats/ShortRangeTest.tres" id="2_ok3rj"]
+[ext_resource type="PackedScene" uid="uid://7oujxghyo5uu" path="res://Commons/FiniteStateMachine/StateMachine.tscn" id="3_4eaii"]
+[ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="4_ttgcc"]
+[ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="5_aafn1"]
+[ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="6_yvb62"]
+[ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="7_1rlg2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ok3rj"]
+radius = 13.0
+height = 31.48
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ok3rj"]
+size = Vector2(25, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pp3d2"]
+size = Vector2(28, 37)
+
+[node name="LongRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_f2dpm")]
+Data = NodePath("EnemyStatsComponents")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1172801119]
+shape = SubResource("CapsuleShape2D_ok3rj")
+
+[node name="HurtboxComponent" parent="." index="3" unique_id=995218557]
+collision_layer = 2
+
+[node name="CollisionShape2D" parent="HurtboxComponent" index="0" unique_id=1099820645]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ok3rj")
+
+[node name="HitboxComponent" parent="." index="4" unique_id=709588686]
+collision_layer = 0
+
+[node name="CollisionShape2D" parent="HitboxComponent" index="0" unique_id=915169655]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_pp3d2")
+
+[node name="EnemyStatsComponents" parent="." index="5" unique_id=643283664]
+referenceStats = ExtResource("2_ok3rj")
+
+[node name="Brain" parent="." index="7" unique_id=429959772 instance=ExtResource("3_4eaii")]
+initial_state = NodePath("OffScreenState")
+autoStart = false
+
+[node name="HoverStateRIG" type="Node" parent="Brain" index="0" unique_id=343642073]
+script = ExtResource("4_ttgcc")
+hasRandomOffset = true
+chaseTarget = true
+
+[node name="StopState" type="Node" parent="Brain" index="1" unique_id=614096652]
+script = ExtResource("5_aafn1")
+
+[node name="OffScreenState" type="Node" parent="Brain" index="2" unique_id=202057405]
+script = ExtResource("6_yvb62")
+
+[node name="DebugHealth" type="Label" parent="." index="8" unique_id=1086677359]
+offset_left = 18.0
+offset_top = 86.0
+offset_right = 58.0
+offset_bottom = 109.0
+rotation = 3.1415927
+
+[node name="DebugUI" type="CanvasLayer" parent="." index="9" unique_id=1668057269]
+follow_viewport_enabled = true
+
+[node name="Control" type="Control" parent="DebugUI" index="0" unique_id=1776827354 node_paths=PackedStringArray("_healthValues", "_healthComponent")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 127.0
+offset_top = -88.0
+offset_right = 167.0
+offset_bottom = -48.0
+script = ExtResource("7_1rlg2")
+_healthValues = NodePath("../../DebugHealth")
+_healthComponent = NodePath("../../HealthComponent")

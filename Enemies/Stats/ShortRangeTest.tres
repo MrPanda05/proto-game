@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://js1lac6oafuj"]
+
+[ext_resource type="Script" uid="uid://dpm8l18q8v5ri" path="res://Enemies/Stats/EnemyStats.gd" id="1_uiyru"]
+[ext_resource type="Texture2D" uid="uid://co1yu1owjf47k" path="res://Enemies/enemy_1.png" id="2_bvkfd"]
+
+[resource]
+script = ExtResource("1_uiyru")
+enemy_path = "uid://bvonhj64lbfle"
+price = 10
+maxWave = -1
+sprite = ExtResource("2_bvkfd")
+hoverOffset = Vector2(0, 0)
+desiredHeight = 1000.0
+speed = 400.0
+maxHealth = 6.0
+contactDamage = 5.0
+damage = 3.0
+fireRate = 1.5
+fireRatePercent = 1.0
+metadata/_custom_type_script = "uid://dpm8l18q8v5ri"

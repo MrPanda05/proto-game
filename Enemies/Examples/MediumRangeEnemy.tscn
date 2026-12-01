@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://s30ahw4c0opb" path="res://Enemies/BaseEnemyBody.tscn" id="1_ay3on"]
 [ext_resource type="PackedScene" uid="uid://7oujxghyo5uu" path="res://Commons/FiniteStateMachine/StateMachine.tscn" id="2_fb1jy"]
-[ext_resource type="Resource" uid="uid://ddx5xekklev4l" path="res://Enemies/Stats/TestEnemy.tres" id="2_mtfy2"]
+[ext_resource type="Resource" uid="uid://cej0tfkuv0d1j" path="res://Enemies/Stats/MediumRangeTest.tres" id="2_mtfy2"]
 [ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="3_mtfy2"]
 [ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="4_mdnkf"]
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="5_ejbc3"]

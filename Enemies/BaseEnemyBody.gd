@@ -14,7 +14,7 @@ var _canAttack: bool = false
 @onready var _hitBox: HitboxComponent = $HitboxComponent
 @onready var _healthComponent: HealthComponent = $HealthComponent
 @onready var _visual: Sprite2D = $Sprite2D
-@onready var _wand: BaseWeapon = $Shooter
+var _wand: BaseWeapon
 
 signal OnDeath
 signal OnHit(hitData:HitInfo)
@@ -55,7 +55,10 @@ func _ready() -> void:
 	var damageData: HitInfo = HitInfo.new()
 	damageData.damage = Data.damage
 	damageData.Source = self
-	_wand.SetUpWeapon(Data.fireRate/Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))
+	_visual.texture = Data.sprite
+	_wand = get_node_or_null("Shooter")
+	if(_wand != null):
+		_wand.SetUpWeapon(Data.fireRate/Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))
 	AfterAttack()
 
 func _physics_process(_delta: float) -> void:
