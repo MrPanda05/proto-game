@@ -52,7 +52,7 @@ position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_4usca")
 
 [node name="HitboxComponent" parent="." unique_id=709588686 instance=ExtResource("6_8pesl")]
-collision_layer = 2
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=915169655]
 position = Vector2(-1, 0.5)

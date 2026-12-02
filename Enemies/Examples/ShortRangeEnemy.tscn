@@ -31,10 +31,7 @@ collision_layer = 2
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_ok3rj")
 
-[node name="HitboxComponent" parent="." index="4" unique_id=709588686]
-collision_layer = 0
-
-[node name="CollisionShape2D" parent="HitboxComponent" index="0" unique_id=915169655]
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(709588686) index="0" unique_id=915169655]
 position = Vector2(-1, -0.5)
 shape = SubResource("RectangleShape2D_pp3d2")
 

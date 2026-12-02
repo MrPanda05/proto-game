@@ -21,12 +21,11 @@ signal OnHit(hitData:HitInfo)
 
 ## HealthChanged
 func OnHealthChanged():
-	var fade: float = clampf(
-		_healthComponent.currentHealth / _healthComponent.maxHealth,
-		0.0,
+	var fade := clampf(
+		float(_healthComponent.currentHealth) / _healthComponent.maxHealth,
+		0.35,
 		1.0
 	)
-	if(fade <= .35): return
 	_visual.modulate.a = fade
 
 ## On enemy death
@@ -35,6 +34,8 @@ func OnDied():
 	queue_free()
 
 func OnDamageTaken(hitData: HitInfo):
+	if(Brain.current_state.name == "OffScreenState"):
+		return
 	_healthComponent.TakeDamage(hitData.damage)
 	OnHit.emit(hitData)
 
@@ -81,6 +82,13 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		_angle = lerp_angle(_angle, wanted, clampf(Data.turnSpeed * state.step, 0.0, 1.0))
 	state.transform = Transform2D(_angle, state.transform.origin)
 
+func OnContactDamage(playerHurtBox:HurtboxComponent) ->void:
+	var dataDamage: HitInfo = HitInfo.new()
+	dataDamage.Source = self
+	dataDamage.Attacker = self
+	dataDamage.damage = Data.contactDamage
+	playerHurtBox.DoDamage(dataDamage)
+
 func OnStart() -> void:
 	if Brain != null:
 		Brain.StartFSM()
@@ -88,3 +96,4 @@ func OnStart() -> void:
 	_healthComponent.OnHealthChanged.connect(OnHealthChanged)
 	_healthComponent.OnDeath.connect(OnDied)
 	_healthComponent.SetUp(Data.maxHealth)
+	_hitBox.OnAttackHit.connect(OnContactDamage)

@@ -19,27 +19,15 @@ func OnContact(hurt: HurtboxComponent):
 func Move(dir: Vector2):
 	_direction = dir
 
-#func CanDoDamage(hurt: HurtboxComponent) -> bool:
-	##Check for self hit(bullet with itself)
-	#if(hurt == hurtBox): return false
-	##Check if hit its own, avoiding self hit(player getting hit by its own bullet)
-	#var targetParent = hurt.get_parent()
-	#if(targetParent == _mySource): return false
-	## If identity of me is equal to identity of target, means its a projectile
-	#if(hurt.OwnerIdentity.kind == myIdentity.kind):
-		#var targetProjectile: BaseBullet = targetParent as BaseBullet
-		#if(targetProjectile.sourceIdentity.kind == sourceIdentity.kind): return false
-		#print("Hit a projectile that isn't mine")
-		#return true
-	#return true
-
 
 
 func _physics_process(delta: float) -> void:
 	if(GameManager.CurrentState == GameManager.States.PLAYING):
 		velocity = _direction * speed
-		$Icon.rotation_degrees += 270 * delta
-		move_and_slide()
+		bulletVisual.rotation_degrees += 270 * delta
+		var collided: bool = move_and_slide()
+		if(collided):
+			queue_free()
 
 
 func OnTimerTimeout() -> void:
