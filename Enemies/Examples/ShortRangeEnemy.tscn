@@ -21,6 +21,9 @@ size = Vector2(28, 37)
 [node name="LongRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_f2dpm")]
 Data = NodePath("EnemyStatsComponents")
 
+[node name="Sprite2D" parent="." index="0" unique_id=29351939]
+scale = Vector2(1, 1)
+
 [node name="CollisionShape2D" parent="." index="1" unique_id=1172801119]
 shape = SubResource("CapsuleShape2D_ok3rj")
 

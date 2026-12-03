@@ -30,8 +30,13 @@ func DoDamage(hitData: HitInfo, ignoreIFrames: bool = false) -> bool:
 		_imunityFramesCount = 0
 		set_physics_process(true)
 		OnIframesStarted.emit()
+		SetShapesDisabled(true)
 	return true
 
+func SetShapesDisabled(disabled: bool) -> void:
+	for child in get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			child.set_deferred("disabled", disabled)
 func _ready() -> void:
 	set_physics_process(false)
 
@@ -41,3 +46,4 @@ func _physics_process(_delta: float) -> void:
 		IsOnIframes = false
 		set_physics_process(false)
 		OnIframesEnded.emit()
+		SetShapesDisabled(false)

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://s30ahw4c0opb" path="res://Enemies/BaseEnemyBody.tscn" id="1_ay3on"]
 [ext_resource type="PackedScene" uid="uid://7oujxghyo5uu" path="res://Commons/FiniteStateMachine/StateMachine.tscn" id="2_fb1jy"]
+[ext_resource type="Texture2D" uid="uid://cnhkuvtqvl0mx" path="res://Enemies/enemy4.png" id="2_mdnkf"]
 [ext_resource type="Resource" uid="uid://cej0tfkuv0d1j" path="res://Enemies/Stats/MediumRangeTest.tres" id="2_mtfy2"]
 [ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="3_mtfy2"]
 [ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="4_mdnkf"]
@@ -10,14 +11,35 @@
 [ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="7_2om3o"]
 [ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="8_sk64f"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mdnkf"]
+height = 53.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejbc3"]
+size = Vector2(24, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0gv2t"]
+size = Vector2(27, 59)
+
 [node name="MediumRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_ay3on")]
 Data = NodePath("EnemyStatsComponents")
+
+[node name="Sprite2D" parent="." index="0" unique_id=29351939]
+scale = Vector2(1, 1)
+texture = ExtResource("2_mdnkf")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1172801119]
+shape = SubResource("CapsuleShape2D_mdnkf")
 
 [node name="HurtboxComponent" parent="." index="3" unique_id=995218557]
 collision_layer = 2
 
-[node name="HitboxComponent" parent="." index="4" unique_id=709588686]
-collision_layer = 0
+[node name="CollisionShape2D" parent="HurtboxComponent" index="0" unique_id=1099820645]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ejbc3")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(709588686) index="0" unique_id=915169655]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_0gv2t")
 
 [node name="EnemyStatsComponents" parent="." index="5" unique_id=643283664]
 referenceStats = ExtResource("2_mtfy2")

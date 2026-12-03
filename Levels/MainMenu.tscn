@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://f00ad1r4fq74" path="res://Levels/UI/PlayButton.gd" id="2_65ows"]
 [ext_resource type="Texture2D" uid="uid://m6ue5c6bjbap" path="res://image-1024-7e52a971b4bf99a543aedf43530f5414.png" id="2_hr4vk"]
 [ext_resource type="Script" uid="uid://b16vs6mj0mndx" path="res://Levels/UI/EnablePanel.gd" id="2_ooo5j"]
+[ext_resource type="Texture2D" uid="uid://cf1aqrxclg5b7" path="res://credits.png" id="3_17ajd"]
+[ext_resource type="Texture2D" uid="uid://dbpl86347622o" path="res://gear.png" id="5_xun1b"]
 [ext_resource type="PackedScene" uid="uid://ch06kac3vt55l" path="res://Levels/Credits.tscn" id="6_gerv3"]
 [ext_resource type="PackedScene" uid="uid://g0h0nhjb1m3y" path="res://Levels/Settings.tscn" id="7_gerv3"]
 
@@ -65,15 +67,24 @@ offset_top = -50.0
 offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 49
 alignment = 1
 
 [node name="CreditsButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=1766647088 node_paths=PackedStringArray("panel")]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
-text = "?"
 script = ExtResource("2_ooo5j")
 panel = NodePath("../../../../../../../Credits")
+
+[node name="TextureRect" type="TextureRect" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" unique_id=1919216910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_17ajd")
 
 [node name="PlayButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=303266541]
 custom_minimum_size = Vector2(250, 100)
@@ -86,9 +97,17 @@ script = ExtResource("2_65ows")
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
-text = "Settings"
 script = ExtResource("2_ooo5j")
 panel = NodePath("../../../../../../../Settings")
+
+[node name="TextureRect" type="TextureRect" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/SettingsButton" unique_id=1072355143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_xun1b")
 
 [node name="Settings" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=710904835]
 custom_maximum_size = Vector2(350, -1)

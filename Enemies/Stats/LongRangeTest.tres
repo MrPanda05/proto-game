@@ -7,12 +7,13 @@
 script = ExtResource("1_0ptlh")
 enemy_path = "uid://bveb6eq46ebui"
 price = 25
+minWave = 5
 maxWave = -1
 sprite = ExtResource("2_4ycu8")
 desiredHeight = 130.0
 speed = 250.0
 maxHealth = 6.0
-contactDamage = 5.0
+contactDamage = 0.1
 damage = 3.0
 fireRate = 1.5
 fireRatePercent = 1.0
