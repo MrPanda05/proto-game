@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://dn3i07hjhfikc"]
 
 [ext_resource type="Script" uid="uid://dj7xo0yf2y485" path="res://Levels/MainMenu.gd" id="1_yw2i3"]
+[ext_resource type="Script" uid="uid://1wwrjarbyq43" path="res://Levels/UI/ExitButton.gd" id="2_2k6u6"]
+[ext_resource type="Script" uid="uid://f00ad1r4fq74" path="res://Levels/UI/PlayButton.gd" id="2_65ows"]
+[ext_resource type="Texture2D" uid="uid://m6ue5c6bjbap" path="res://image-1024-7e52a971b4bf99a543aedf43530f5414.png" id="2_hr4vk"]
+[ext_resource type="Script" uid="uid://b16vs6mj0mndx" path="res://Levels/UI/EnablePanel.gd" id="2_ooo5j"]
+[ext_resource type="PackedScene" uid="uid://ch06kac3vt55l" path="res://Levels/Credits.tscn" id="6_gerv3"]
+[ext_resource type="PackedScene" uid="uid://g0h0nhjb1m3y" path="res://Levels/Settings.tscn" id="7_gerv3"]
 
 [node name="MainMenu" type="Node2D" unique_id=380776219]
 script = ExtResource("1_yw2i3")
@@ -14,46 +20,124 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel" unique_id=836931324]
+[node name="VBoxContainer" type="HBoxContainer" parent="UI/Panel" unique_id=1595123880]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 250
 alignment = 1
 
-[node name="Label" type="Label" parent="UI/Panel/VBoxContainer" unique_id=885724750]
-custom_minimum_size = Vector2(200, 0)
+[node name="Main" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=1538520401]
 layout_mode = 2
-theme_override_font_sizes/font_size = 66
-text = "ULTRA NINJA WARRIOR SAMURAI NINJA NINJA"
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="VBoxContainer" parent="UI/Panel/VBoxContainer/Main" unique_id=2045974278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 544
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/Panel/VBoxContainer/Main/HBoxContainer" unique_id=520076920]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Ultimate ninja warrior samurai ninja ninja"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/VBoxContainer" unique_id=390454303]
+[node name="Panel" type="Panel" parent="UI/Panel/VBoxContainer/Main/HBoxContainer" unique_id=159227643]
+custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
-theme_override_constants/separation = 87
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel" unique_id=7989347]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="Button" type="Button" parent="UI/Panel/VBoxContainer/VBoxContainer" unique_id=477318141]
-custom_minimum_size = Vector2(500, 0)
+[node name="CreditsButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=1766647088 node_paths=PackedStringArray("panel")]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+text = "?"
+script = ExtResource("2_ooo5j")
+panel = NodePath("../../../../../../../Credits")
+
+[node name="PlayButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=303266541]
+custom_minimum_size = Vector2(250, 100)
+custom_maximum_size = Vector2(250, 100)
+layout_mode = 2
+text = "Play"
+script = ExtResource("2_65ows")
+
+[node name="SettingsButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=983520045 node_paths=PackedStringArray("panel")]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Settings"
+script = ExtResource("2_ooo5j")
+panel = NodePath("../../../../../../../Settings")
+
+[node name="Settings" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=710904835]
+custom_maximum_size = Vector2(350, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/VBoxContainer/Settings" unique_id=738351114]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/VBoxContainer/Settings/MarginContainer" unique_id=1315243187]
+layout_mode = 2
+alignment = 1
+
+[node name="ExitButton" type="Button" parent="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer" unique_id=1848577877]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 126
-text = "Start
-"
+text = "X"
+script = ExtResource("2_2k6u6")
 
-[node name="Button2" type="Button" parent="UI/Panel/VBoxContainer/VBoxContainer" unique_id=1007080589]
-custom_minimum_size = Vector2(500, 0)
+[node name="Space" type="Control" parent="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer" unique_id=716916993]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 126
-text = "Quit
-"
+size_flags_vertical = 3
 
-[connection signal="button_down" from="UI/Panel/VBoxContainer/VBoxContainer/Button" to="." method="OnButtonButtonDown"]
-[connection signal="button_down" from="UI/Panel/VBoxContainer/VBoxContainer/Button2" to="." method="OnQuitButton"]
+[node name="TextureRect" type="TextureRect" parent="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer" unique_id=1686774977]
+custom_maximum_size = Vector2(200, 64)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("2_hr4vk")
+
+[node name="Credits" parent="UI" unique_id=529604180 instance=ExtResource("6_gerv3")]
+visible = false
+
+[node name="Settings" parent="UI" unique_id=1561076785 instance=ExtResource("7_gerv3")]
+visible = false
+
+[connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" method="OnButtonDown"]
+[connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" method="OnButtonDown"]
+[connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/SettingsButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/SettingsButton" method="OnButtonDown"]
+[connection signal="button_down" from="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer/ExitButton" to="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer/ExitButton" method="OnButtonDown"]

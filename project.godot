@@ -31,6 +31,7 @@ window/size/window_height_override=540
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://dd1q7xkvu6v3j"
+mouse_cursor/custom_image_hotspot=Vector2(16, 16)
 
 [editor]
 
