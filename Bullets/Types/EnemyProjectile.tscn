@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b8rt3b1yhhets" path="res://Bullets/BaseBullet.tscn" id="1_384gc"]
 [ext_resource type="Script" uid="uid://bxa0eq5teesvt" path="res://Bullets/Types/NormalProjectile.gd" id="2_xdkl4"]
 [ext_resource type="Texture2D" uid="uid://v7h257o6hggc" path="res://Bullets/BulletImage/kunai_1.png" id="3_384gc"]
+[ext_resource type="PackedScene" uid="uid://1n704i1dyc2f" path="res://VFX/BulletTrailVariant.tscn" id="3_xdkl4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mgtjl"]
 radius = 16.0
@@ -10,12 +11,16 @@ radius = 16.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_yjiue"]
 radius = 16.0
 
-[node name="NormalProjectile" unique_id=1796345112 instance=ExtResource("1_384gc")]
+[node name="EnemyNormalProjectile" unique_id=1796345112 instance=ExtResource("1_384gc")]
 collision_mask = 1
 script = ExtResource("2_xdkl4")
-speed = 350.0
+speed = 450.0
 
-[node name="Icon" parent="." index="0" unique_id=408559351]
+[node name="BulletTrail" parent="." index="0" unique_id=753068392 instance=ExtResource("3_xdkl4")]
+position = Vector2(34, -1)
+
+[node name="Icon" parent="." index="1" unique_id=408559351]
+rotation = -1.5707964
 scale = Vector2(1, 1)
 texture = ExtResource("3_384gc")
 

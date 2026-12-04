@@ -13,7 +13,8 @@ var _canAttack: bool = false
 @onready var _hurtBox: HurtboxComponent = $HurtboxComponent
 @onready var _hitBox: HitboxComponent = $HitboxComponent
 @onready var _healthComponent: HealthComponent = $HealthComponent
-@onready var _visual: Sprite2D = $Sprite2D
+@onready var _visual: Sprite2D = $VisualHelper/Sprite2D
+@onready var _anim: AnimationPlayer = $AnimationPlayer
 var _wand: BaseWeapon
 
 signal OnDeath
@@ -36,6 +37,7 @@ func OnDied():
 func OnDamageTaken(hitData: HitInfo):
 	if(Brain.current_state.name == "OffScreenState"):
 		return
+	_anim.play("OnHit")
 	_healthComponent.TakeDamage(hitData.damage)
 	OnHit.emit(hitData)
 

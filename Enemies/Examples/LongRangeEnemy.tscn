@@ -24,7 +24,7 @@ size = Vector2(24, 58)
 scale = Vector2(1.5, 1.5)
 Data = NodePath("EnemyStatsComponents")
 
-[node name="Sprite2D" parent="." index="0" unique_id=29351939]
+[node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
 scale = Vector2(1, 1)
 texture = ExtResource("2_q708k")
 
@@ -52,6 +52,7 @@ autoStart = false
 [node name="HoverStateRIG" type="Node" parent="Brain" index="0" unique_id=343642073]
 script = ExtResource("3_vfjsi")
 inverted = true
+hasRandomOffset = true
 
 [node name="StopState" type="Node" parent="Brain" index="1" unique_id=614096652]
 script = ExtResource("4_q708k")

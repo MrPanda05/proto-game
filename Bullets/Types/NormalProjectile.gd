@@ -16,7 +16,7 @@ func OnContact(hurt: HurtboxComponent):
 		for i in hitData.Upgrades:
 			i.AddComponent(hurt.get_parent())
 		hurt.DoDamage(hitData)
-		var hitEffect = _hitEffect.instantiate() as Particle
+		var hitEffect = _hitEffect.instantiate() as ParticlePlayer
 		get_tree().root.add_child(hitEffect)
 		hitEffect.global_position = global_position
 		hitEffect.initialize()
@@ -24,7 +24,6 @@ func OnContact(hurt: HurtboxComponent):
 
 func Move(dir: Vector2):
 	_direction = dir
-	bulletVisual.rotation_degrees = -90
 	look_at(global_position - _direction)
 
 
@@ -35,7 +34,7 @@ func _physics_process(delta: float) -> void:
 			bulletVisual.rotation_degrees += 270 * delta
 		var collided: bool = move_and_slide()
 		if(collided):
-			var hitEffect = _hitEffect.instantiate() as Particle
+			var hitEffect = _hitEffect.instantiate() as ParticlePlayer
 			get_tree().root.add_child(hitEffect)
 			hitEffect.global_position = global_position
 			hitEffect.initialize()

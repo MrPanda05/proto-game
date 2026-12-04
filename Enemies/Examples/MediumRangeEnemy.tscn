@@ -23,7 +23,7 @@ size = Vector2(27, 59)
 [node name="MediumRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_ay3on")]
 Data = NodePath("EnemyStatsComponents")
 
-[node name="Sprite2D" parent="." index="0" unique_id=29351939]
+[node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
 scale = Vector2(1, 1)
 texture = ExtResource("2_mdnkf")
 
@@ -50,6 +50,7 @@ autoStart = false
 
 [node name="HoverStateRIG" type="Node" parent="Brain" index="0" unique_id=343642073]
 script = ExtResource("3_mtfy2")
+hasRandomOffset = true
 
 [node name="StopState" type="Node" parent="Brain" index="1" unique_id=614096652]
 script = ExtResource("4_mdnkf")

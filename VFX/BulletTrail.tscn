@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://br2k2qixbskr1"]
+
+[ext_resource type="Script" uid="uid://cgfbkt3m36aol" path="res://VFX/ParticlePlayer.gd" id="1_ug0jl"]
+
+[sub_resource type="Curve" id="Curve_ug0jl"]
+_data = [Vector2(0.0038167946, 0.91743124), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="BulletTrail" type="Node2D" unique_id=753068392]
+script = ExtResource("1_ug0jl")
+_autoStart = true
+_oneShot = false
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2095753436]
+amount = 10
+speed_scale = 4.33
+explosiveness = 0.1
+randomness = 0.05
+lifetime_randomness = 0.05
+emission_shape = 1
+emission_sphere_radius = 4.4
+gravity = Vector2(0, 0)
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_ug0jl")
