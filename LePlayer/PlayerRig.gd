@@ -7,6 +7,7 @@ enum States { PAUSED, PLAYING, DEAD }
 @onready var Wand: BaseWeapon = $Shooter
 @onready var Stats: PlayerStatsComponent = $PlayerStatsComponent
 @onready var HealthComp: HealthComponent = $HealthComponent
+@onready var DefenseComp: DefenseComponent = $DefenseComponent
 @onready var hurtbox = $HurtboxComponent
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
@@ -48,7 +49,8 @@ func _ready() -> void:
 	
 
 func OnDamageTaken(hitdata: HitInfo):
-	HealthComp.TakeDamage(hitdata.damage)
+	#HealthComp.TakeDamage(hitdata.damage)
+	HealthComp.TakeDamage(DefenseComp.DamageReduction(Stats.defense, hitdata.damage))
 	OnHit.emit(hitdata)
 
 func RecomputeJump():

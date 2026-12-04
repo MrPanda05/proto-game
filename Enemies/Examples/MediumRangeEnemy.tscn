@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="5_ejbc3"]
 [ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="6_0gv2t"]
 [ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="7_2om3o"]
-[ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="8_sk64f"]
+[ext_resource type="PackedScene" uid="uid://jumgl72qfio8" path="res://Bullets/Types/EnemyProjectile.tscn" id="10_mdnkf"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mdnkf"]
 height = 53.0
@@ -79,7 +79,7 @@ _healthValues = NodePath("../../DebugHealth")
 _healthComponent = NodePath("../../HealthComponent")
 
 [node name="Shooter" parent="." index="10" unique_id=806875647 instance=ExtResource("7_2om3o")]
-BulletScene = ExtResource("8_sk64f")
+BulletScene = ExtResource("10_mdnkf")
 
 [node name="WandVisual" parent="Shooter" index="0" unique_id=1589346860]
 visible = false

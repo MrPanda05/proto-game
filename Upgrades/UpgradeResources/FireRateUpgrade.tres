@@ -5,9 +5,9 @@
 
 [resource]
 script = ExtResource("1_svtv2")
-value = 1.0
+value = 0.12
 icon = ExtResource("1_qs7re")
 upgradeName = "Fire rate Upgrade"
-upgradeDescription = "Gains +10% fire rate"
+upgradeDescription = "Gains +12% fire rate"
 id = &"3"
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

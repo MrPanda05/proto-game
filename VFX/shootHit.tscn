@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bfmf0vloymb0g"]
+
+[ext_resource type="Script" uid="uid://cgfbkt3m36aol" path="res://VFX/ShootHit.gd" id="1_ieb6s"]
+
+[sub_resource type="Curve" id="Curve_22576"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.74858755, 0.8848921), 0.0, 0.0, 0, 0, Vector2(0.99435025, 0.043165565), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="shootHit" type="Node2D" unique_id=2134078338]
+script = ExtResource("1_ieb6s")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=960693265]
+emitting = false
+amount = 10
+lifetime = 0.6900000000000001
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_22576")

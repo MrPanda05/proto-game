@@ -1,7 +1,9 @@
 class_name NormalProjectile
 extends BaseBullet
 
+@export var _spin: bool
 var _direction: Vector2
+var _hitEffect: PackedScene = preload("res://VFX/shootHit.tscn")
 
 func OnContact(hurt: HurtboxComponent):
 	if(!CanDoDamage(hurt)): return
@@ -14,19 +16,29 @@ func OnContact(hurt: HurtboxComponent):
 		for i in hitData.Upgrades:
 			i.AddComponent(hurt.get_parent())
 		hurt.DoDamage(hitData)
+		var hitEffect = _hitEffect.instantiate() as Particle
+		get_tree().root.add_child(hitEffect)
+		hitEffect.global_position = global_position
+		hitEffect.initialize()
 		queue_free()
 
 func Move(dir: Vector2):
 	_direction = dir
-
+	bulletVisual.rotation_degrees = -90
+	look_at(global_position - _direction)
 
 
 func _physics_process(delta: float) -> void:
 	if(GameManager.CurrentState == GameManager.States.PLAYING):
 		velocity = _direction * speed
-		bulletVisual.rotation_degrees += 270 * delta
+		if(_spin):
+			bulletVisual.rotation_degrees += 270 * delta
 		var collided: bool = move_and_slide()
 		if(collided):
+			var hitEffect = _hitEffect.instantiate() as Particle
+			get_tree().root.add_child(hitEffect)
+			hitEffect.global_position = global_position
+			hitEffect.initialize()
 			queue_free()
 
 
