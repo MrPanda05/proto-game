@@ -9,6 +9,7 @@ enum States { PAUSED, PLAYING, DEAD }
 @onready var HealthComp: HealthComponent = $HealthComponent
 @onready var DefenseComp: DefenseComponent = $DefenseComponent
 @onready var hurtbox = $HurtboxComponent
+@onready var damageCalculator: DamageCalculator= $DamageCalculator
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
 var _fallGravity: float = 0
@@ -66,10 +67,7 @@ func PausePlayer():
 func ReturnPlayer(upgrade: BaseUpgrade):
 	upgrade.ApplyUpgradeStats(self)
 	#Create something that will generate the correct hitinfo
-	var damageData: HitInfo = HitInfo.new()
-	damageData.damage = Stats.damage
-	damageData.Source = self
-	damageData.Upgrades = GameManager.UpgradeHolder.Upgrades
+	var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
 	playerStates = States.PLAYING
 
@@ -120,6 +118,8 @@ func HandleWand() -> void:
 	Wand.MoveWeapon(dir);
 	dir = dir - global_position
 	if(_autoShoot || _shootInput):
+		var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
+		Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
 		Wand.TryAttack(dir)
 
 func Movement(state: PhysicsDirectBodyState2D) -> void:
@@ -166,7 +166,5 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func OnStart() -> void:
 	#Create something that will generate the correct hitinfo
-	var damageData: HitInfo = HitInfo.new()
-	damageData.damage = Stats.damage
-	damageData.Source = self
+	var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))

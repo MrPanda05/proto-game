@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_43i43")
+critDamageMultiplier = 1.2
+superCritDamageMultiplier = 2.0
 jumpHeight = 150.0
 variableJumpHeight = 75.0
 maxJumps = 1

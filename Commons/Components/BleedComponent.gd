@@ -7,6 +7,7 @@ var healthCompo:HealthComponent
 var _canDoDamage: bool = false
 @onready var TickTimer: Timer = $TickTime
 @onready var StopTicking: Timer = $StopTicking
+@export var damageEvent: EnemyDamageTaken
 
 var _myUpgrade: BleedUpgrade
 
@@ -22,7 +23,11 @@ func GotHit(hit:HitInfo):
 
 func OnTimerTimeout() -> void:
 	if(!_canDoDamage): return
-	healthCompo.TakeDamage(bleedDamage * GameManager.UpgradeHolder.GetStacks(_myUpgrade.id))
+	var bleedTotalDamage: float = bleedDamage * GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
+	healthCompo.TakeDamage(bleedTotalDamage)
+	var data: HitInfo = HitInfo.new()
+	data.damage = bleedDamage
+	damageEvent.OnHit.emit(data, hurtBox.global_position)
 	TickTimer.start()
 
 

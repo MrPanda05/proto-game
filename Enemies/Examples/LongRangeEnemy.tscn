@@ -12,34 +12,35 @@
 [ext_resource type="PackedScene" uid="uid://jumgl72qfio8" path="res://Bullets/Types/EnemyProjectile.tscn" id="10_vfjsi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vfjsi"]
-height = 51.0
+radius = 9.0
+height = 69.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vfjsi"]
-size = Vector2(21, 54)
+size = Vector2(39, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q708k"]
-size = Vector2(24, 58)
+size = Vector2(31, 77)
 
 [node name="LongRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_x32hn")]
-scale = Vector2(1.5, 1.5)
 Data = NodePath("EnemyStatsComponents")
 
 [node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
-scale = Vector2(1, 1)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_q708k")
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1172801119]
+position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_vfjsi")
 
 [node name="HurtboxComponent" parent="." index="3" unique_id=995218557]
 collision_layer = 2
 
 [node name="CollisionShape2D" parent="HurtboxComponent" index="0" unique_id=1099820645]
-position = Vector2(-0.50000095, 0)
+position = Vector2(-0.50000095, 2)
 shape = SubResource("RectangleShape2D_vfjsi")
 
 [node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(709588686) index="0" unique_id=915169655]
-position = Vector2(0, 0)
+position = Vector2(-0.5, 1.5)
 shape = SubResource("RectangleShape2D_q708k")
 
 [node name="EnemyStatsComponents" parent="." index="5" unique_id=643283664]

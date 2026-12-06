@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://btmbn8x054apf"]
+
+[ext_resource type="Script" uid="uid://bkx0l8o36airl" path="res://Commons/Components/DamageCalculator.gd" id="1_1db4k"]
+
+[node name="DamageCalculator" type="Node" unique_id=1615643435]
+script = ExtResource("1_1db4k")

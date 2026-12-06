@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="8_q6m1s"]
 [ext_resource type="PackedScene" uid="uid://m255xhaki02v" path="res://Commons/Components/IdentityComponent.tscn" id="10_0ax1n"]
 [ext_resource type="PackedScene" uid="uid://bjt4qk66gg8ly" path="res://Commons/Components/HurtboxComponent.tscn" id="10_kq8y8"]
+[ext_resource type="PackedScene" uid="uid://btmbn8x054apf" path="res://Commons/Components/DamageCalculator.tscn" id="13_d2jde"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a28d8"]
 friction = 0.0
@@ -119,5 +120,7 @@ position = Vector2(1, 2.5)
 shape = SubResource("RectangleShape2D_4usca")
 
 [node name="IdentityComponent" parent="." unique_id=989742169 instance=ExtResource("10_0ax1n")]
+
+[node name="DamageCalculator" parent="." unique_id=1615643435 instance=ExtResource("13_d2jde")]
 
 [connection signal="ready" from="." to="." method="OnStart"]

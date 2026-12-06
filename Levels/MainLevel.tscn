@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bkdyj8wg7nii0" path="res://Levels/art/maptilesimple.png" id="5_wa8mu"]
 [ext_resource type="PackedScene" uid="uid://dky4ihv02gank" path="res://Levels/DeathCanvas.tscn" id="6_0gyb6"]
 [ext_resource type="Script" uid="uid://bl8kg7dhvaxac" path="res://Levels/UI/RoundCoutn.gd" id="7_vo7st"]
+[ext_resource type="PackedScene" uid="uid://dg4wptyui4irj" path="res://Spawners/DamagePopOffSpawner.tscn" id="8_7ugy3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kv5fy"]
 texture = ExtResource("5_wa8mu")
@@ -124,5 +125,7 @@ grow_horizontal = 0
 theme_override_font_sizes/font_size = 35
 text = "2321132"
 script = ExtResource("7_vo7st")
+
+[node name="DamagePopOffSpawner" parent="." unique_id=1861598649 instance=ExtResource("8_7ugy3")]
 
 [editable path="WaveManager"]

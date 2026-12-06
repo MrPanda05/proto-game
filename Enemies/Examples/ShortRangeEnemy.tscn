@@ -13,7 +13,7 @@ radius = 13.0
 height = 31.48
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ok3rj"]
-size = Vector2(25, 35)
+size = Vector2(31, 35)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pp3d2"]
 size = Vector2(28, 37)
@@ -21,7 +21,7 @@ size = Vector2(28, 37)
 [node name="LongRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_f2dpm")]
 Data = NodePath("EnemyStatsComponents")
 
-[node name="Sprite2D" parent="." index="0" unique_id=29351939]
+[node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
 scale = Vector2(1, 1)
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1172801119]

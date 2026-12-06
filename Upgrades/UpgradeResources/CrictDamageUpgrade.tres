@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CrictDamageUpgrade" format=3 uid="uid://d0s8a0ciku6fg"]
+
+[ext_resource type="Script" uid="uid://bml146q8yqx31" path="res://Upgrades/CrictDamageUpgrade.gd" id="1_84u11"]
+
+[resource]
+script = ExtResource("1_84u11")
+value = 2.0
+upgradeName = "Increase critical damage"
+upgradeDescription = "Increase critical damage"
+rarity = 1
+id = &"7"
+metadata/_custom_type_script = "uid://bml146q8yqx31"

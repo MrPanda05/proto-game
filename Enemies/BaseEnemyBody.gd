@@ -16,9 +16,10 @@ var _canAttack: bool = false
 @onready var _visual: Sprite2D = $VisualHelper/Sprite2D
 @onready var _anim: AnimationPlayer = $AnimationPlayer
 var _wand: BaseWeapon
+@export var enemyDamageEvent: EnemyDamageTaken
 
 signal OnDeath
-signal OnHit(hitData:HitInfo)
+
 
 ## HealthChanged
 func OnHealthChanged():
@@ -38,8 +39,8 @@ func OnDamageTaken(hitData: HitInfo):
 	if(Brain.current_state.name == "OffScreenState"):
 		return
 	_anim.play("OnHit")
+	enemyDamageEvent.OnHit.emit(hitData, global_position)
 	_healthComponent.TakeDamage(hitData.damage)
-	OnHit.emit(hitData)
 
 
 
