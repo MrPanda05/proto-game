@@ -15,7 +15,7 @@ var current_state: State
 
 
 func _get_configuration_warnings() -> PackedStringArray:
-	var warnings := PackedStringArray()
+	var warnings :PackedStringArray = PackedStringArray()
 	if initial_state.is_empty():
 		warnings.append("No initial state set")
 	return warnings
@@ -28,7 +28,7 @@ func _ready() -> void:
 		push_warning("No states found in FSM")
 		return
 
-	for child in get_children():
+	for child:Node in get_children():
 		if child is State:
 			states[child.name] = child
 			child.fsm = self
@@ -45,7 +45,7 @@ func _ready() -> void:
 	if(autoStart):
 		current_state.Enter()
 
-func StartFSM():
+func StartFSM() -> void:
 	if current_state == null:
 		push_warning("Current state is null")
 		return

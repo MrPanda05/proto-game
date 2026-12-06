@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="8_q6m1s"]
 [ext_resource type="PackedScene" uid="uid://m255xhaki02v" path="res://Commons/Components/IdentityComponent.tscn" id="10_0ax1n"]
 [ext_resource type="PackedScene" uid="uid://bjt4qk66gg8ly" path="res://Commons/Components/HurtboxComponent.tscn" id="10_kq8y8"]
+[ext_resource type="Script" uid="uid://bhnqb41t4u3r5" path="res://LePlayer/UpgradeContainer.gd" id="11_cl37k"]
+[ext_resource type="PackedScene" uid="uid://7pr8po8kpiqf" path="res://LePlayer/UpgradeCount.tscn" id="12_di7w8"]
 [ext_resource type="PackedScene" uid="uid://btmbn8x054apf" path="res://Commons/Components/DamageCalculator.tscn" id="13_d2jde"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a28d8"]
@@ -24,8 +26,100 @@ height = 96.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4b04"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_di7w8"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4usca"]
 size = Vector2(34, 91)
+
+[sub_resource type="Animation" id="Animation_di7w8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4bqjn"]
+resource_name = "Stop"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cgeb6"]
+resource_name = "Walking"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.06981317, -0.06981317, 0.06981317, -0.06981317, 0.06981317]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4bqjn"]
+_data = {
+&"RESET": SubResource("Animation_di7w8"),
+&"Stop": SubResource("Animation_4bqjn"),
+&"Walking": SubResource("Animation_cgeb6")
+}
+
+[sub_resource type="Animation" id="Animation_nhc06"]
+resource_name = "Hurt"
+length = 0.56666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666666, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.18039216), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gjxdp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_66m85"]
+_data = {
+&"Hurt": SubResource("Animation_nhc06"),
+&"RESET": SubResource("Animation_gjxdp")
+}
 
 [node name="PlayerRig" type="RigidBody2D" unique_id=459224005 groups=["Player"]]
 collision_layer = 4
@@ -60,21 +154,20 @@ referenceStats = ExtResource("6_b5mcu")
 [node name="PlayerUI" type="CanvasLayer" parent="." unique_id=1130491507]
 follow_viewport_enabled = true
 
-[node name="Health" type="Control" parent="PlayerUI" unique_id=1396807403 node_paths=PackedStringArray("_healthSlider", "_healthValues", "_healthComponent")]
+[node name="UI" type="Control" parent="PlayerUI" unique_id=1396807403 node_paths=PackedStringArray("_healthSlider", "_healthValues", "_healthComponent")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_right = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("8_q6m1s")
-_healthSlider = NodePath("MarginContainer/PanelContainer/HSlider")
-_healthValues = NodePath("MarginContainer/PanelContainer/HSlider/Label")
+_healthSlider = NodePath("HealthContainer/PanelContainer/HSlider")
+_healthValues = NodePath("HealthContainer/PanelContainer/HSlider/Label")
 _healthComponent = NodePath("../../HealthComponent")
+metadata/_edit_lock_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="PlayerUI/Health" unique_id=707424161]
+[node name="HealthContainer" type="MarginContainer" parent="PlayerUI/UI" unique_id=707424161]
 layout_mode = 0
 offset_right = 512.0
 offset_bottom = 64.0
@@ -83,11 +176,11 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 50
 
-[node name="PanelContainer" type="PanelContainer" parent="PlayerUI/Health/MarginContainer" unique_id=601918774]
+[node name="PanelContainer" type="PanelContainer" parent="PlayerUI/UI/HealthContainer" unique_id=601918774]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_v4b04")
 
-[node name="HSlider" type="HSlider" parent="PlayerUI/Health/MarginContainer/PanelContainer" unique_id=771688623]
+[node name="HSlider" type="HSlider" parent="PlayerUI/UI/HealthContainer/PanelContainer" unique_id=771688623]
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("8_2yrgb")
@@ -95,7 +188,7 @@ max_value = 10.0
 value = 10.0
 editable = false
 
-[node name="Label" type="Label" parent="PlayerUI/Health/MarginContainer/PanelContainer/HSlider" unique_id=559206450]
+[node name="Label" type="Label" parent="PlayerUI/UI/HealthContainer/PanelContainer/HSlider" unique_id=559206450]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
@@ -110,6 +203,35 @@ text = "100/100"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="UpgradesList" type="MarginContainer" parent="PlayerUI/UI" unique_id=1511758922]
+custom_minimum_size = Vector2(0, 200)
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="PlayerUI/UI/UpgradesList" unique_id=433530582]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_di7w8")
+
+[node name="UpgradeContainer" type="GridContainer" parent="PlayerUI/UI/UpgradesList/PanelContainer" unique_id=786193125]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+columns = 22
+script = ExtResource("11_cl37k")
+UpgradeCountScene = ExtResource("12_di7w8")
+
 [node name="HurtboxComponent" parent="." unique_id=995218557 node_paths=PackedStringArray("OwnerIdentity") instance=ExtResource("10_kq8y8")]
 collision_layer = 4
 _hasImunityFrames = true
@@ -122,5 +244,11 @@ shape = SubResource("RectangleShape2D_4usca")
 [node name="IdentityComponent" parent="." unique_id=989742169 instance=ExtResource("10_0ax1n")]
 
 [node name="DamageCalculator" parent="." unique_id=1615643435 instance=ExtResource("13_d2jde")]
+
+[node name="PlayerWalkAnim" type="AnimationPlayer" parent="." unique_id=781046467]
+libraries/ = SubResource("AnimationLibrary_4bqjn")
+
+[node name="PlayerHurtAnim" type="AnimationPlayer" parent="." unique_id=1414329017]
+libraries/ = SubResource("AnimationLibrary_66m85")
 
 [connection signal="ready" from="." to="." method="OnStart"]

@@ -14,7 +14,7 @@ var jumpTimeToGround: float = 0
 
 func _ApplyStats(stats: BaseStats) -> void:
 	super(stats)
-	var playerStats := stats as PlayerStats
+	var playerStats : PlayerStats = stats as PlayerStats
 	if playerStats == null: return
 	critChance = playerStats.critChance
 	superCritChance = playerStats.superCritChance

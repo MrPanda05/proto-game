@@ -8,8 +8,12 @@ enum States { PAUSED, PLAYING, DEAD }
 @onready var Stats: PlayerStatsComponent = $PlayerStatsComponent
 @onready var HealthComp: HealthComponent = $HealthComponent
 @onready var DefenseComp: DefenseComponent = $DefenseComponent
-@onready var hurtbox = $HurtboxComponent
+@onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var damageCalculator: DamageCalculator= $DamageCalculator
+
+@onready var _playWalkAnim: AnimationPlayer = $PlayerWalkAnim
+@onready var _playHurtAnim: AnimationPlayer = $PlayerHurtAnim
+
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
 var _fallGravity: float = 0
@@ -25,8 +29,8 @@ var _hasPressedDown: bool = false
 var _autoShoot: bool = false
 var _shootInput: bool = false
 
-const ONE_WAY_LAYER := 6
-const FLOOR_DOT := 0.7   # how upward a contact normal must be to count as floor
+const ONE_WAY_LAYER : int = 6
+const FLOOR_DOT : float = 0.7   # how upward a contact normal must be to count as floor
 
 signal OnDeath
 signal OnHit(hitdata: HitInfo)
@@ -49,29 +53,31 @@ func _ready() -> void:
 	hurtbox.OnHit.connect(OnDamageTaken)
 	
 
-func OnDamageTaken(hitdata: HitInfo):
+func OnDamageTaken(hitdata: HitInfo) -> void:
 	#HealthComp.TakeDamage(hitdata.damage)
 	HealthComp.TakeDamage(DefenseComp.DamageReduction(Stats.defense, hitdata.damage))
 	OnHit.emit(hitdata)
+	_playHurtAnim.stop()
+	_playHurtAnim.play("Hurt")
 
-func RecomputeJump():
+func RecomputeJump() -> void:
 	_jumpVel= ((2.0 * Stats.jumpHeight) / Stats.jumpToPeak) * -1
 	_jumpGravity= ((-2.0 * Stats.jumpHeight) / (Stats.jumpToPeak * Stats.jumpToPeak)) * -1
 	_fallGravity= ((-2.0 * Stats.jumpHeight) / (Stats.jumpTimeToGround * Stats.jumpTimeToGround)) * -1
 	_variableJumpGravity = (_jumpVel * _jumpVel) / (2 * Stats.variableJumpHeight)
 
-func PausePlayer():
+func PausePlayer() -> void:
 	playerStates = States.PAUSED
 
 
-func ReturnPlayer(upgrade: BaseUpgrade):
+func ReturnPlayer(upgrade: BaseUpgrade) -> void:
 	upgrade.ApplyUpgradeStats(self)
 	#Create something that will generate the correct hitinfo
 	var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
 	playerStates = States.PLAYING
 
-func PlayerDeath():
+func PlayerDeath() -> void:
 	playerStates = States.DEAD
 	
 	OnDeath.emit()
@@ -114,7 +120,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func HandleWand() -> void:
-	var dir := get_global_mouse_position()
+	var dir : Vector2 = get_global_mouse_position()
 	Wand.MoveWeapon(dir);
 	dir = dir - global_position
 	if(_autoShoot || _shootInput):
@@ -123,14 +129,20 @@ func HandleWand() -> void:
 		Wand.TryAttack(dir)
 
 func Movement(state: PhysicsDirectBodyState2D) -> void:
-	var vel := state.linear_velocity
+	var vel : Vector2 = state.linear_velocity
+	if(absf(vel.x) > 0.1):
+		if(!_playWalkAnim.is_playing() || _playWalkAnim.current_animation != "Walking"):
+			_playWalkAnim.play("Walking")
+	else:
+		if(_playWalkAnim.current_animation != "Stop"):
+			_playWalkAnim.play("Stop")
 	# Floor and one-way detection from this step's contacts
 	_isOnFloor = false
 	_isOnOneWay = false
-	for i in state.get_contact_count():
+	for i: int in state.get_contact_count():
 		if state.get_contact_local_normal(i).dot(Vector2.UP) > FLOOR_DOT:
 			_isOnFloor = true
-			var collider := state.get_contact_collider_object(i)
+			var collider : Object = state.get_contact_collider_object(i)
 			if collider is StaticBody2D and collider.is_in_group("OneWays"):
 				_isOnOneWay = true
 	# Landing resets (vel.y >= 0 so we don't reset on the frame we leave the ground)

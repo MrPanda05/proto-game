@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://gn0y857eklld"]
+
+[ext_resource type="Script" uid="uid://dchydq60ge8sf" path="res://Spawners/EnemyDeathParticleSpawner.gd" id="1_n5e74"]
+[ext_resource type="Resource" uid="uid://ulh6f703bu73" path="res://Commons/EventsChannel/EnemyDeathChannel.tres" id="2_3asoa"]
+[ext_resource type="PackedScene" uid="uid://c5l52bx1bvydj" path="res://VFX/deathEnemyParticle.tscn" id="3_vujgm"]
+
+[node name="EnemyDeathParticleSpawner" type="Node" unique_id=1021049842]
+script = ExtResource("1_n5e74")
+enemyDeathEvent = ExtResource("2_3asoa")
+goreParticle = ExtResource("3_vujgm")

@@ -3,14 +3,14 @@ extends BaseUpgrade
 
 @export var value: float
 
-func AddComponent(entity: Node2D):
+func AddComponent(entity: Node2D) -> void:
 	pass
 
-func ApplyUpgradeStats(entity: Node2D):
+func ApplyUpgradeStats(entity: Node2D) -> void:
 	var newValue: float = 0;
 	var statsComp: StatsComponent
 	var healthComp: HealthComponent
-	for child in entity.get_children():
+	for child:Node in entity.get_children():
 		if is_instance_of(child, StatsComponent):
 			statsComp = child
 		if is_instance_of(child, HealthComponent):

@@ -25,7 +25,7 @@ func FixUpdate(delta: float) -> void:
 	if inverted:
 		## Mirror around the arena center: center - (target - center)
 		targetX = 1920 - targetX
-	var anchor = Vector2.ZERO
+	var anchor: Vector2 = Vector2.ZERO
 	if(chaseTarget):
 		anchor = Vector2(targetX, enemy.target.global_position.y) + _personalOffset
 	else:

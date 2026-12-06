@@ -12,19 +12,19 @@ var _canDoDamage: bool = false
 var _myUpgrade: BleedUpgrade
 
 func _ready() -> void:
-	var parent = get_parent()
+	var parent:Node = get_parent()
 	hurtBox = parent.get_node("HurtboxComponent")
 	healthCompo = parent.get_node("HealthComponent")
 	hurtBox.OnHit.connect(GotHit)
 
-func GotHit(hit:HitInfo):
+func GotHit(hit:HitInfo) -> void:
 	_canDoDamage = true
 	StopTicking.start()
 
 func OnTimerTimeout() -> void:
 	if(!_canDoDamage): return
-	var stacks := GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
-	var evolved := _myUpgrade.evolution != null and GameManager.UpgradeHolder.GetStacks(_myUpgrade.evolution.id) > 0
+	var stacks : int = GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
+	var evolved : int = _myUpgrade.evolution != null and GameManager.UpgradeHolder.GetStacks(_myUpgrade.evolution.id) > 0
 	var bleedTotalDamage: float = bleedDamage * GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
 	if(evolved):
 		bleedTotalDamage *= 2

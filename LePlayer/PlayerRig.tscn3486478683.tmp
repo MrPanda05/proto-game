@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://c7elqjdqm6c6l"]
+
+[ext_resource type="Script" uid="uid://bfgfj5twuedkn" path="res://LePlayer/PlayerRig.gd" id="1_je4v8"]
+[ext_resource type="Texture2D" uid="uid://b42lwkq7agb6g" path="res://LePlayer/NEWNINJA2.png" id="2_0ax1n"]
+[ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="3_rga63"]
+[ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="4_0ax1n"]
+[ext_resource type="PackedScene" uid="uid://d0keqspt04wdy" path="res://LePlayer/Stats/PlayerStatsComponent.tscn" id="5_nkmgg"]
+[ext_resource type="Resource" uid="uid://b748vkg5vu6md" path="res://LePlayer/Stats/PlayerStats.tres" id="6_b5mcu"]
+[ext_resource type="PackedScene" uid="uid://csuiq0w401ijs" path="res://Commons/Components/HealthComponent.tscn" id="7_v4b04"]
+[ext_resource type="Theme" uid="uid://ctcwig8mijnyb" path="res://Themes/HealthSliderTheme.tres" id="8_2yrgb"]
+[ext_resource type="PackedScene" uid="uid://dpir2jltuqwg4" path="res://Commons/Components/DefenseComponent.tscn" id="8_e8h3w"]
+[ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="8_q6m1s"]
+[ext_resource type="PackedScene" uid="uid://m255xhaki02v" path="res://Commons/Components/IdentityComponent.tscn" id="10_0ax1n"]
+[ext_resource type="PackedScene" uid="uid://bjt4qk66gg8ly" path="res://Commons/Components/HurtboxComponent.tscn" id="10_kq8y8"]
+[ext_resource type="Script" uid="uid://bhnqb41t4u3r5" path="res://LePlayer/UpgradeContainer.gd" id="11_cl37k"]
+[ext_resource type="PackedScene" uid="uid://btmbn8x054apf" path="res://Commons/Components/DamageCalculator.tscn" id="13_d2jde"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a28d8"]
+friction = 0.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ydr4y"]
+radius = 16.0
+height = 96.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4b04"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4usca"]
+size = Vector2(34, 91)
+
+[node name="PlayerRig" type="RigidBody2D" unique_id=459224005 groups=["Player"]]
+collision_layer = 4
+collision_mask = 35
+mass = 35.0
+physics_material_override = SubResource("PhysicsMaterial_a28d8")
+can_sleep = false
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_je4v8")
+playerStates = 1
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1049500892]
+scale = Vector2(1.548, 1.548)
+texture = ExtResource("2_0ax1n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1956739146]
+shape = SubResource("CapsuleShape2D_ydr4y")
+
+[node name="Shooter" parent="." unique_id=806875647 instance=ExtResource("3_rga63")]
+position = Vector2(21, 20)
+BulletScene = ExtResource("4_0ax1n")
+
+[node name="PlayerStatsComponent" parent="." unique_id=1060335031 instance=ExtResource("5_nkmgg")]
+referenceStats = ExtResource("6_b5mcu")
+
+[node name="HealthComponent" parent="." unique_id=920714907 instance=ExtResource("7_v4b04")]
+
+[node name="DefenseComponent" parent="." unique_id=608193198 instance=ExtResource("8_e8h3w")]
+
+[node name="PlayerUI" type="CanvasLayer" parent="." unique_id=1130491507]
+follow_viewport_enabled = true
+
+[node name="UI" type="Control" parent="PlayerUI" unique_id=1396807403 node_paths=PackedStringArray("_healthSlider", "_healthValues", "_healthComponent")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_q6m1s")
+_healthSlider = NodePath("HealthContainer/PanelContainer/HSlider")
+_healthValues = NodePath("HealthContainer/PanelContainer/HSlider/Label")
+_healthComponent = NodePath("../../HealthComponent")
+
+[node name="HealthContainer" type="MarginContainer" parent="PlayerUI/UI" unique_id=707424161]
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 64.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 50
+
+[node name="PanelContainer" type="PanelContainer" parent="PlayerUI/UI/HealthContainer" unique_id=601918774]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_v4b04")
+
+[node name="HSlider" type="HSlider" parent="PlayerUI/UI/HealthContainer/PanelContainer" unique_id=771688623]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("8_2yrgb")
+max_value = 10.0
+value = 10.0
+editable = false
+
+[node name="Label" type="Label" parent="PlayerUI/UI/HealthContainer/PanelContainer/HSlider" unique_id=559206450]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.166667
+offset_right = -11.0
+offset_bottom = 11.166667
+grow_horizontal = 2
+grow_vertical = 2
+text = "100/100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="UpgradesList" type="MarginContainer" parent="PlayerUI/UI" unique_id=1511758922]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -132.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="PlayerUI/UI/UpgradesList" unique_id=433530582]
+custom_maximum_size = Vector2(-1, 800)
+layout_mode = 2
+
+[node name="UpgradeContainer" type="GridContainer" parent="PlayerUI/UI/UpgradesList/PanelContainer" unique_id=786193125]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+columns = 27
+script = ExtResource("11_cl37k")
+
+[node name="HurtboxComponent" parent="." unique_id=995218557 node_paths=PackedStringArray("OwnerIdentity") instance=ExtResource("10_kq8y8")]
+collision_layer = 4
+_hasImunityFrames = true
+OwnerIdentity = NodePath("../IdentityComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1419391085]
+position = Vector2(1, 2.5)
+shape = SubResource("RectangleShape2D_4usca")
+
+[node name="IdentityComponent" parent="." unique_id=989742169 instance=ExtResource("10_0ax1n")]
+
+[node name="DamageCalculator" parent="." unique_id=1615643435 instance=ExtResource("13_d2jde")]
+
+[connection signal="ready" from="." to="." method="OnStart"]

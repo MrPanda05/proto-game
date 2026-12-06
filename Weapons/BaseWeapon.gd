@@ -12,8 +12,8 @@ var _currentDamageData: HitInfo
 var _enemyMask: int
 
 
-@abstract func Attack(dir: Vector2)
-@abstract func MoveWeapon(targetPos: Vector2)
+@abstract func Attack(dir: Vector2) -> void
+@abstract func MoveWeapon(targetPos: Vector2)-> void
 
 
 func SetUpWeapon(cooldown: float, damageData: HitInfo, mask: int) -> void:

@@ -10,9 +10,9 @@ signal OnStateChanged
 
 @onready var UpgradeHolder: PlayerUpgrades = $PlayerUpgrades
 
-func ChangeState(newState: States):
+func ChangeState(newState: States) -> void:
 	CurrentState = newState
 	OnStateChanged.emit()
 
-func RaiseUpgradeEvent(upgradedPicked: BaseUpgrade):
+func RaiseUpgradeEvent(upgradedPicked: BaseUpgrade) -> void:
 	GameEventBus.OnUpgradePicked.emit(upgradedPicked)

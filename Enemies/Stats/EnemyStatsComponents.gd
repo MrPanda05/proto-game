@@ -15,7 +15,7 @@ var turnSpeed: float = 12.0
 
 func _ApplyStats(stats: BaseStats) -> void:
 	super(stats)
-	var enemyStats := stats as EnemyStats
+	var enemyStats :EnemyStats= stats as EnemyStats
 	if enemyStats == null: return
 	sprite = enemyStats.sprite
 	hoverOffset = enemyStats.hoverOffset

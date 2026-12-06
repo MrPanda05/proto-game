@@ -19,10 +19,10 @@ func _ready() -> void:
 	hitBox.OnAttackHit.connect(OnContact)
 
 
-@abstract func OnContact(hurt: HurtboxComponent)
+@abstract func OnContact(hurt: HurtboxComponent) -> void
 
 
-@abstract func Move(dir: Vector2)
+@abstract func Move(dir: Vector2) -> void
 
 func CanDoDamage(hurt: HurtboxComponent) -> bool:
 	# Check if target is my parent
@@ -30,7 +30,7 @@ func CanDoDamage(hurt: HurtboxComponent) -> bool:
 	return GetTeam(hurt) != sourceIdentity
 
 func GetTeam(hurt: HurtboxComponent) -> IdentityComponent.Kind:
-	var other := hurt.get_parent() as BaseBullet
+	var other : BaseBullet = hurt.get_parent() as BaseBullet
 	# If is projectile, return the identity of its parent
 	if other != null: return other.sourceIdentity
 	# Return the identity of hit target
@@ -40,7 +40,7 @@ func GetTeam(hurt: HurtboxComponent) -> IdentityComponent.Kind:
 func IsProjectile(hurt: HurtboxComponent) -> bool:
 	return hurt.OwnerIdentity != null and hurt.OwnerIdentity.kind == IdentityComponent.Kind.PROJECTILE
 
-func SetUp(mask: int, hit: HitInfo):
+func SetUp(mask: int, hit: HitInfo) -> void:
 	hitData = hit
 	hitBox.SetUp(mask)
 	_mySource = hit.Source

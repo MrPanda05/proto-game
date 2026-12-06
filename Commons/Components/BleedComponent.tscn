@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://snphvs5kwp42"]
 
 [ext_resource type="Script" uid="uid://u36lxsjr1ibu" path="res://Commons/Components/BleedComponent.gd" id="1_hy1ca"]
-[ext_resource type="Resource" uid="uid://4ahfd02e18g7" path="res://Commons/EnemyDamageTakenEventChannel.tres" id="2_klcf4"]
+[ext_resource type="Resource" uid="uid://4ahfd02e18g7" path="res://Commons/EventsChannel/EnemyDamageTakenEventChannel.tres" id="2_klcf4"]
 
 [node name="BleedComponent" type="Node" unique_id=1663693810]
 script = ExtResource("1_hy1ca")

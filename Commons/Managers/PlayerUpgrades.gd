@@ -17,7 +17,7 @@ func _ready() -> void:
 func Add(upgrade: BaseUpgrade) -> void:
 	if(!Upgrades.has(upgrade)):
 		Upgrades.append(upgrade)
-	var stacks := GetStacks(upgrade.id) + 1
+	var stacks : int = GetStacks(upgrade.id) + 1
 	_stacks[upgrade.id] = stacks
 	OnStacksChanged.emit(upgrade, stacks)
 	if upgrade.evolution != null and stacks == upgrade.evolveAtStacks:
@@ -28,7 +28,7 @@ func _Evolve(evolved: BaseUpgrade) -> void:
 	Upgrades.append(evolved)  
 	_stacks[evolved.id] = 1
 	OnStacksChanged.emit(evolved, GetStacks(evolved.id))                
-	var player := get_tree().get_first_node_in_group("Player")
+	var player : PlayerRig = get_tree().get_first_node_in_group("Player") as PlayerRig
 	if player != null:
 		evolved.ApplyUpgradeStats(player)
 		evolved.AddComponent(player)

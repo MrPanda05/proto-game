@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dky4ihv02gank" path="res://Levels/DeathCanvas.tscn" id="6_0gyb6"]
 [ext_resource type="Script" uid="uid://bl8kg7dhvaxac" path="res://Levels/UI/RoundCoutn.gd" id="7_vo7st"]
 [ext_resource type="PackedScene" uid="uid://dg4wptyui4irj" path="res://Spawners/DamagePopOffSpawner.tscn" id="8_7ugy3"]
+[ext_resource type="PackedScene" uid="uid://gn0y857eklld" path="res://Spawners/EnemyDeathParticleSpawner.tscn" id="9_774x7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kv5fy"]
 texture = ExtResource("5_wa8mu")
@@ -127,5 +128,7 @@ text = "2321132"
 script = ExtResource("7_vo7st")
 
 [node name="DamagePopOffSpawner" parent="." unique_id=1861598649 instance=ExtResource("8_7ugy3")]
+
+[node name="EnemyDeathParticleSpawner" parent="." unique_id=1021049842 instance=ExtResource("9_774x7")]
 
 [editable path="WaveManager"]

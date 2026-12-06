@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c5l52bx1bvydj"]
+
+[ext_resource type="Script" uid="uid://cgfbkt3m36aol" path="res://VFX/ParticlePlayer.gd" id="1_c4m1c"]
+
+[sub_resource type="Curve" id="Curve_22576"]
+_data = [Vector2(0.013358779, 0), 0.0, 0.0, 0, 0, Vector2(0.13931297, 0.48660713), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_c4m1c"]
+offsets = PackedFloat32Array(0, 0.8045977)
+colors = PackedColorArray(1, 0, 0, 1, 0.68825907, 0.17713037, 0, 0.93333334)
+
+[node name="enemyDeath" type="Node2D" unique_id=2134078338]
+script = ExtResource("1_c4m1c")
+_autoStart = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=960693265]
+emitting = false
+amount = 15
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+randomness = 0.44
+spread = 180.0
+gravity = Vector2(0, 500)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_min = 10.0
+scale_amount_max = 25.0
+scale_amount_curve = SubResource("Curve_22576")
+color = Color(1, 0, 0, 1)
+color_ramp = SubResource("Gradient_c4m1c")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="OnCpuParticles2dFinished"]

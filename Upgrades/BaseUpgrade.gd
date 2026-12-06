@@ -14,12 +14,12 @@ extends Resource
 @export var evolveAtStacks: int = 0
 
 ## Tries to modify the stats of the entity
-@abstract func ApplyUpgradeStats(entity: Node2D)
+@abstract func ApplyUpgradeStats(entity: Node2D) -> void
 ## Tries to add a component to the entity
-@abstract func AddComponent(entity: Node2D)
+@abstract func AddComponent(entity: Node2D) -> void
 
 func GetStats(entity: Node) -> StatsComponent:
-	for child in entity.get_children():
+	for child:Node in entity.get_children():
 		if child is StatsComponent:
 			return child as StatsComponent
 	return null

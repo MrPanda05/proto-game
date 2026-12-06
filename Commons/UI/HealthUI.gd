@@ -13,7 +13,7 @@ func _ready() -> void:
 	_healthComponent.OnMaxHealthChanged.connect(UpdateHealth)
 	get_parent().get_parent().ready.connect(UpdateHealth)
 
-func UpdateHealth():
+func UpdateHealth() -> void:
 	if(_healthSlider != null):
 		_healthSlider.max_value = _healthComponent.maxHealth
 		_healthSlider.value = _healthComponent.currentHealth

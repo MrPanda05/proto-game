@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EnemyDeathChannel" format=3 uid="uid://ulh6f703bu73"]
+
+[ext_resource type="Script" uid="uid://csloos5rfl6ym" path="res://Commons/EventsChannel/EnemyDeathChannel.gd" id="1_t478p"]
+
+[resource]
+script = ExtResource("1_t478p")
+metadata/_custom_type_script = "uid://csloos5rfl6ym"

@@ -1,7 +1,7 @@
 class_name UpgradeBox
 extends PanelContainer
 
-signal OnUpgradePicked(BaseUpgrade)
+signal OnUpgradePicked(upgrade: BaseUpgrade)
 
 @export var currentUpgrade: BaseUpgrade
 @onready var _upgradName: Label = $MarginContainer/VBoxContainer/UpgradeName

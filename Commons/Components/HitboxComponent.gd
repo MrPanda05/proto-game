@@ -6,7 +6,7 @@ signal OnAttackHit(hurtbox: HurtboxComponent)
 
 ## Set up of the hitbox to see what it will detect
 ## (1 << 0) | (1 << 2)
-func SetUp(mask: int):
+func SetUp(mask: int) -> void:
 	collision_layer = 0
 	collision_mask = mask
 

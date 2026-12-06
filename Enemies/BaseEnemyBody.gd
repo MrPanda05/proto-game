@@ -17,13 +17,14 @@ var _canAttack: bool = false
 @onready var _anim: AnimationPlayer = $AnimationPlayer
 var _wand: BaseWeapon
 @export var enemyDamageEvent: EnemyDamageTaken
+@export var enemyDeathEvent: EnemyDeathChannel
 
 signal OnDeath
 
 
 ## HealthChanged
-func OnHealthChanged():
-	var fade := clampf(
+func OnHealthChanged() -> void:
+	var fade : float= clampf(
 		float(_healthComponent.currentHealth) / _healthComponent.maxHealth,
 		0.35,
 		1.0
@@ -31,11 +32,12 @@ func OnHealthChanged():
 	_visual.modulate.a = fade
 
 ## On enemy death
-func OnDied():
+func OnDied() -> void:
 	OnDeath.emit()
 	queue_free()
+	enemyDeathEvent.OnEnemyDeath.emit(global_position)
 
-func OnDamageTaken(hitData: HitInfo):
+func OnDamageTaken(hitData: HitInfo) -> void:
 	if(Brain.current_state.name == "OffScreenState"):
 		return
 	_anim.play("OnHit")
@@ -73,15 +75,15 @@ func _physics_process(_delta: float) -> void:
 		AfterAttack()
 
 
-func AfterAttack():
+func AfterAttack() -> void:
 	_canAttack = false
-	var fire = Data.fireRate / Data.fireRatePercent
+	var fire : float = Data.fireRate / Data.fireRatePercent
 	await get_tree().create_timer(randf_range(fire, fire + 1.5)).timeout
 	_canAttack = true
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if target != null:
-		var wanted := (target.global_position - state.transform.origin).angle() + PI / 2
+		var wanted : float= (target.global_position - state.transform.origin).angle() + PI / 2
 		_angle = lerp_angle(_angle, wanted, clampf(Data.turnSpeed * state.step, 0.0, 1.0))
 	state.transform = Transform2D(_angle, state.transform.origin)
 

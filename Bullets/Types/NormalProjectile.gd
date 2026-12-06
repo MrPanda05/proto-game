@@ -5,7 +5,7 @@ extends BaseBullet
 var _direction: Vector2
 var _hitEffect: PackedScene = preload("res://VFX/shootHit.tscn")
 
-func OnContact(hurt: HurtboxComponent):
+func OnContact(hurt: HurtboxComponent) -> void:
 	if(!CanDoDamage(hurt)): return
 	if(IsProjectile(hurt)):
 		#_hitCount += 1
@@ -13,16 +13,16 @@ func OnContact(hurt: HurtboxComponent):
 			#queue_free()
 		pass
 	else:
-		for i in hitData.Upgrades:
+		for i:BaseUpgrade in hitData.Upgrades:
 			i.AddComponent(hurt.get_parent())
 		hurt.DoDamage(hitData)
-		var hitEffect = _hitEffect.instantiate() as ParticlePlayer
+		var hitEffect: ParticlePlayer = _hitEffect.instantiate() as ParticlePlayer
 		get_tree().root.add_child(hitEffect)
 		hitEffect.global_position = global_position
 		hitEffect.initialize()
 		queue_free()
 
-func Move(dir: Vector2):
+func Move(dir: Vector2) -> void:
 	_direction = dir
 	look_at(global_position - _direction)
 
@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 			bulletVisual.rotation_degrees += 270 * delta
 		var collided: bool = move_and_slide()
 		if(collided):
-			var hitEffect = _hitEffect.instantiate() as ParticlePlayer
+			var hitEffect: ParticlePlayer = _hitEffect.instantiate() as ParticlePlayer
 			get_tree().root.add_child(hitEffect)
 			hitEffect.global_position = global_position
 			hitEffect.initialize()

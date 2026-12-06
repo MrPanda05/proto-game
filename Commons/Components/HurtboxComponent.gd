@@ -15,7 +15,7 @@ signal OnHit(hitdata: HitInfo)
 
 ## Set up of the hurtbox
 ## (1 << 0) | (1 << 2)
-func SetUp(layer: int, mask: int, hasIFrames: bool, maxIFrames: int):
+func SetUp(layer: int, mask: int, hasIFrames: bool, maxIFrames: int) -> void:
 	collision_layer = layer
 	collision_mask = mask
 	_hasImunityFrames = hasIFrames
@@ -34,7 +34,7 @@ func DoDamage(hitData: HitInfo, ignoreIFrames: bool = false) -> bool:
 	return true
 
 func SetShapesDisabled(disabled: bool) -> void:
-	for child in get_children():
+	for child:Node in get_children():
 		if child is CollisionShape2D or child is CollisionPolygon2D:
 			child.set_deferred("disabled", disabled)
 func _ready() -> void:

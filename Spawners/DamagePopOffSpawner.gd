@@ -7,7 +7,7 @@ extends Node
 func _ready() -> void:
 	enemyChannel.OnHit.connect(SpawnPopOff)
 
-func SpawnPopOff(hitData: HitInfo, globalPos: Vector2):
+func SpawnPopOff(hitData: HitInfo, globalPos: Vector2) -> void:
 	var instance: NumberDamagePopOff = damageScene.instantiate() as NumberDamagePopOff
 	add_child(instance)
 	instance.global_position = globalPos

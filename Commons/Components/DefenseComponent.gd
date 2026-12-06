@@ -17,8 +17,8 @@ func DamageReduction(defense: float, damage: float) -> float:
 const K: int  = 10
 
 func DamageReduction2(defense: float, damage: float) -> float:
-	var damageReduction := defense / (defense + K)
-	var finalDamage := damage * damageReduction
+	var damageReduction : float = defense / (defense + K)
+	var finalDamage : float = damage * damageReduction
 	if finalDamage < 1:
 		finalDamage = 1
 	

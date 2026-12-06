@@ -3,7 +3,7 @@ extends Node2D
 
 @onready var textLabel: Label = $Label
 
-func ShowDamage(hitData: HitInfo):
+func ShowDamage(hitData: HitInfo) -> void:
 	textLabel.text = str(ceili(hitData.damage))
 	textLabel.add_theme_color_override("font_color", Color.RED)
 	if(hitData.critic && !hitData.superCrict):
@@ -11,10 +11,10 @@ func ShowDamage(hitData: HitInfo):
 	if(hitData.superCrict):
 		textLabel.add_theme_color_override("font_color", Color.DARK_ORCHID)
 
-	var angle := randf() * TAU
-	var target := global_position + Vector2.from_angle(randf() * TAU) * randf_range(25.0, 55.0)
+	var angle : float = randf() * TAU
+	var target : Vector2 = global_position + Vector2.from_angle(randf() * TAU) * randf_range(25.0, 55.0)
 
-	var tween := create_tween()
+	var tween : Tween = create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(self, "global_position", target, 0.6)
 	tween.tween_property(self, "modulate:a", 0.0, 0.6)
