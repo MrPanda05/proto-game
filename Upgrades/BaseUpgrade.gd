@@ -10,6 +10,9 @@ extends Resource
 @export var rarity: int
 @export var id: StringName
 
+@export var evolution: BaseUpgrade
+@export var evolveAtStacks: int = 0
+
 ## Tries to modify the stats of the entity
 @abstract func ApplyUpgradeStats(entity: Node2D)
 ## Tries to add a component to the entity

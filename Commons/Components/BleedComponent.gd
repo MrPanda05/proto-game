@@ -23,7 +23,12 @@ func GotHit(hit:HitInfo):
 
 func OnTimerTimeout() -> void:
 	if(!_canDoDamage): return
+	var stacks := GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
+	var evolved := _myUpgrade.evolution != null and GameManager.UpgradeHolder.GetStacks(_myUpgrade.evolution.id) > 0
 	var bleedTotalDamage: float = bleedDamage * GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
+	if(evolved):
+		bleedTotalDamage *= 2
+		print(bleedTotalDamage)
 	healthCompo.TakeDamage(bleedTotalDamage)
 	var data: HitInfo = HitInfo.new()
 	data.damage = bleedDamage

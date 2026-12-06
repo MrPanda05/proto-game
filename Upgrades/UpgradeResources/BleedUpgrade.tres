@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://snphvs5kwp42" path="res://Commons/Components/BleedComponent.tscn" id="1_coshb"]
 [ext_resource type="Script" uid="uid://crmabqvaqbjei" path="res://Upgrades/BleedUpgrade.gd" id="1_twvyp"]
+[ext_resource type="Resource" uid="uid://cdiae150mixto" path="res://Upgrades/Evolutions/EvolutionResources/BleedEvolution.tres" id="2_3rx4n"]
 [ext_resource type="Texture2D" uid="uid://ded2wj7wsu5q5" path="res://Upgrades/UpgradeImages/bleedUpgrade.png" id="2_m6prc"]
 
 [resource]
@@ -12,4 +13,6 @@ upgradeName = "Bleed upgrade"
 upgradeDescription = "Adds bleeding"
 rarity = 1
 id = &"6"
+evolution = ExtResource("2_3rx4n")
+evolveAtStacks = 2
 metadata/_custom_type_script = "uid://crmabqvaqbjei"
