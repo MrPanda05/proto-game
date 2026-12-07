@@ -8,9 +8,10 @@ var _hitEffect: PackedScene = preload("res://VFX/shootHit.tscn")
 func OnContact(hurt: HurtboxComponent) -> void:
 	if(!CanDoDamage(hurt)): return
 	if(IsProjectile(hurt)):
-		#_hitCount += 1
-		#if(_hitCount >= maxHitCount):
-			#queue_free()
+		_hitCount += 1
+		if(_hitCount >= maxHitCount):
+			SpriteShatter.Spawn(bulletVisual, Vector2.UP)
+			queue_free()
 		pass
 	else:
 		for i:BaseUpgrade in hitData.Upgrades:

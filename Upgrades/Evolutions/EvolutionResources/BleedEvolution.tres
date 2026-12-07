@@ -7,5 +7,6 @@ script = ExtResource("1_u2pf4")
 upgradeName = "Bleed evolution"
 upgradeDescription = "more bleed"
 rarity = 3
+id = &"9"
 evolveAtStacks = 8
 metadata/_custom_type_script = "uid://ceqci5m6bvoxh"

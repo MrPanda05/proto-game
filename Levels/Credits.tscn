@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ch06kac3vt55l"]
 
 [ext_resource type="Script" uid="uid://bpfn5tm0r1bwr" path="res://Levels/UI/ExitPanelButton.gd" id="1_ls5v6"]
+[ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="1_pqt5f"]
 
 [node name="Credits" type="Panel" unique_id=529604180]
 anchors_preset = 15
@@ -71,6 +72,8 @@ offset_left = -49.599976
 offset_top = -49.880005
 offset_right = 50.400024
 offset_bottom = 50.119995
+theme = ExtResource("1_pqt5f")
+theme_override_font_sizes/font_size = 85
 text = "X"
 script = ExtResource("1_ls5v6")
 panel = NodePath("..")

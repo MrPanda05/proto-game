@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyf8qk4uirdf3"]
+
+[ext_resource type="Script" uid="uid://bs5bjl6gwu6ci" path="res://VFX/SpriteShatter.gd" id="1_25jxu"]
+
+[node name="SpriteShatter" type="Node2D" unique_id=889985477]
+script = ExtResource("1_25jxu")

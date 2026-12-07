@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var size: float = 1
 @export var speed: float = 150
 @onready var bulletVisual: Sprite2D = $Icon
-var maxHitCount: int = 1
+@export var maxHitCount: int = 1
 var _hitCount: int = 0
 var _mySource: Node
 var hitData: HitInfo
@@ -46,4 +46,3 @@ func SetUp(mask: int, hit: HitInfo) -> void:
 	_mySource = hit.Source
 	hit.Attacker = self
 	sourceIdentity = _mySource.get_node("IdentityComponent").kind
-	#maxHitCount = 4 + floori(hit.damage / 3)

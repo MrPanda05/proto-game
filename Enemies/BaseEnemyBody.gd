@@ -34,8 +34,9 @@ func OnHealthChanged() -> void:
 ## On enemy death
 func OnDied() -> void:
 	OnDeath.emit()
-	queue_free()
 	enemyDeathEvent.OnEnemyDeath.emit(global_position)
+	SpriteShatter.Spawn(_visual, Vector2.UP)
+	queue_free()
 
 func OnDamageTaken(hitData: HitInfo) -> void:
 	if(Brain.current_state.name == "OffScreenState"):

@@ -11,12 +11,10 @@ damageEvent = ExtResource("2_klcf4")
 [node name="TickTime" type="Timer" parent="." unique_id=1776231378]
 wait_time = 0.8
 one_shot = true
-autostart = true
 
 [node name="StopTicking" type="Timer" parent="." unique_id=1375080656]
 wait_time = 3.0
 one_shot = true
-autostart = true
 
 [connection signal="timeout" from="TickTime" to="." method="OnTimerTimeout"]
 [connection signal="timeout" from="StopTicking" to="." method="OnStopTickingTimeout"]

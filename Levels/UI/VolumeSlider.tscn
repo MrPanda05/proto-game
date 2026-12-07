@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dbfba4vndvvhd"]
+
+[ext_resource type="Script" uid="uid://dpjengnmap22r" path="res://Levels/UI/VolumeSlider.gd" id="1_umqix"]
+
+[node name="VolumeSlider" type="MarginContainer" unique_id=1733361267]
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+script = ExtResource("1_umqix")
+
+[node name="Hbox" type="VBoxContainer" parent="." unique_id=1720690742]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Hbox" unique_id=1119745537]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Master"
+
+[node name="HSlider" type="HSlider" parent="Hbox" unique_id=405368874]
+layout_mode = 2
+step = 0.5
+value = 45.0
+
+[connection signal="value_changed" from="Hbox/HSlider" to="." method="OnHSliderValueChanged"]

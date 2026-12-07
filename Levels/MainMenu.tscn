@@ -3,12 +3,17 @@
 [ext_resource type="Script" uid="uid://dj7xo0yf2y485" path="res://Levels/MainMenu.gd" id="1_yw2i3"]
 [ext_resource type="Script" uid="uid://1wwrjarbyq43" path="res://Levels/UI/ExitButton.gd" id="2_2k6u6"]
 [ext_resource type="Script" uid="uid://f00ad1r4fq74" path="res://Levels/UI/PlayButton.gd" id="2_65ows"]
+[ext_resource type="Theme" uid="uid://bpg0uv6ywunks" path="res://Themes/TransparentPanel.tres" id="2_em503"]
 [ext_resource type="Texture2D" uid="uid://m6ue5c6bjbap" path="res://image-1024-7e52a971b4bf99a543aedf43530f5414.png" id="2_hr4vk"]
 [ext_resource type="Script" uid="uid://b16vs6mj0mndx" path="res://Levels/UI/EnablePanel.gd" id="2_ooo5j"]
+[ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="2_uty7f"]
 [ext_resource type="Texture2D" uid="uid://cf1aqrxclg5b7" path="res://credits.png" id="3_17ajd"]
 [ext_resource type="Texture2D" uid="uid://dbpl86347622o" path="res://gear.png" id="5_xun1b"]
 [ext_resource type="PackedScene" uid="uid://ch06kac3vt55l" path="res://Levels/Credits.tscn" id="6_gerv3"]
 [ext_resource type="PackedScene" uid="uid://g0h0nhjb1m3y" path="res://Levels/Settings.tscn" id="7_gerv3"]
+[ext_resource type="Texture2D" uid="uid://bdy5tvoj57qke" path="res://menusprite.png" id="11_283cj"]
+[ext_resource type="Texture2D" uid="uid://b42lwkq7agb6g" path="res://LePlayer/NEWNINJA2.png" id="12_em503"]
+[ext_resource type="Texture2D" uid="uid://c3h1bbqs1p6ap" path="res://Weapons/shuriken_1.png" id="14_vvwwd"]
 
 [node name="MainMenu" type="Node2D" unique_id=380776219]
 script = ExtResource("1_yw2i3")
@@ -21,6 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_em503")
 
 [node name="VBoxContainer" type="HBoxContainer" parent="UI/Panel" unique_id=1595123880]
 layout_mode = 1
@@ -67,13 +73,19 @@ offset_top = -50.0
 offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 49
+theme_override_constants/separation = 46
 alignment = 1
+
+[node name="Control" type="Control" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=1206544601]
+custom_maximum_size = Vector2(160, -1)
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="CreditsButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=1766647088 node_paths=PackedStringArray("panel")]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
+theme = ExtResource("2_uty7f")
 script = ExtResource("2_ooo5j")
 panel = NodePath("../../../../../../../Credits")
 
@@ -90,6 +102,7 @@ texture = ExtResource("3_17ajd")
 custom_minimum_size = Vector2(250, 100)
 custom_maximum_size = Vector2(250, 100)
 layout_mode = 2
+theme = ExtResource("2_uty7f")
 text = "Play"
 script = ExtResource("2_65ows")
 
@@ -97,6 +110,7 @@ script = ExtResource("2_65ows")
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
+theme = ExtResource("2_uty7f")
 script = ExtResource("2_ooo5j")
 panel = NodePath("../../../../../../../Settings")
 
@@ -109,12 +123,12 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_xun1b")
 
-[node name="Settings" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=710904835]
-custom_maximum_size = Vector2(350, -1)
+[node name="SideBar" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=710904835]
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/VBoxContainer/Settings" unique_id=738351114]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Panel/VBoxContainer/SideBar" unique_id=738351114]
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
@@ -127,24 +141,26 @@ grow_vertical = 2
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/VBoxContainer/Settings/MarginContainer" unique_id=1315243187]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer" unique_id=1315243187]
 layout_mode = 2
 alignment = 1
 
-[node name="ExitButton" type="Button" parent="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer" unique_id=1848577877]
+[node name="ExitButton" type="Button" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer" unique_id=1848577877]
 custom_minimum_size = Vector2(100, 100)
 custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("2_uty7f")
+theme_override_font_sizes/font_size = 85
 text = "X"
 script = ExtResource("2_2k6u6")
 
-[node name="Space" type="Control" parent="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer" unique_id=716916993]
+[node name="Space" type="Control" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer" unique_id=716916993]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TextureRect" type="TextureRect" parent="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer" unique_id=1686774977]
+[node name="TextureRect" type="TextureRect" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer" unique_id=1686774977]
 custom_maximum_size = Vector2(200, 64)
 layout_mode = 2
 size_flags_vertical = 8
@@ -156,7 +172,29 @@ visible = false
 [node name="Settings" parent="UI" unique_id=1561076785 instance=ExtResource("7_gerv3")]
 visible = false
 
+[node name="Menusprite" type="Sprite2D" parent="." unique_id=45933852]
+position = Vector2(960, 540)
+scale = Vector2(4, 4)
+texture = ExtResource("11_283cj")
+
+[node name="Newninja2" type="Sprite2D" parent="." unique_id=1847332681]
+position = Vector2(960, 448)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("12_em503")
+
+[node name="Shuriken1" type="Sprite2D" parent="." unique_id=1657748369]
+position = Vector2(1008, 495.99997)
+rotation = -0.89011794
+scale = Vector2(1.455, 1.455)
+texture = ExtResource("14_vvwwd")
+
+[node name="Shuriken2" type="Sprite2D" parent="." unique_id=1435742141]
+position = Vector2(911.99994, 503.9999)
+rotation = -2.968805
+scale = Vector2(1.455, 1.455)
+texture = ExtResource("14_vvwwd")
+
 [connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" method="OnButtonDown"]
 [connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" method="OnButtonDown"]
 [connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/SettingsButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/SettingsButton" method="OnButtonDown"]
-[connection signal="button_down" from="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer/ExitButton" to="UI/Panel/VBoxContainer/Settings/MarginContainer/VBoxContainer/ExitButton" method="OnButtonDown"]
+[connection signal="button_down" from="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer/ExitButton" to="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer/ExitButton" method="OnButtonDown"]

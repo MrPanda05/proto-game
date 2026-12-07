@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://caummk0gaidak"]
+
+[ext_resource type="PackedScene" uid="uid://dbfba4vndvvhd" path="res://Levels/UI/VolumeSlider.tscn" id="1_fr0lr"]
+
+[node name="VolumeSettings" type="PanelContainer" unique_id=258065675]
+custom_minimum_size = Vector2(600, 300)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1669058002]
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="MasterSlider" parent="VBoxContainer" unique_id=1733361267 instance=ExtResource("1_fr0lr")]
+layout_mode = 2
+audioBus = "Master"
+
+[node name="SFXSlider" parent="VBoxContainer" unique_id=622746739 instance=ExtResource("1_fr0lr")]
+layout_mode = 2
+audioBus = "SFX"
+
+[node name="MusicSlider" parent="VBoxContainer" unique_id=863119468 instance=ExtResource("1_fr0lr")]
+layout_mode = 2
+audioBus = "Music"

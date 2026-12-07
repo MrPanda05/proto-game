@@ -15,6 +15,6 @@ speed = 250.0
 speedPercent = 1.0
 maxHealth = 50.0
 damage = 3.0
-fireRate = 0.5
+fireRate = 0.8
 fireRatePercent = 1.0
 metadata/_custom_type_script = "uid://cnqq4tsv61fa5"

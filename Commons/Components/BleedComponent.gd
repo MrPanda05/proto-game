@@ -20,6 +20,9 @@ func _ready() -> void:
 func GotHit(hit:HitInfo) -> void:
 	_canDoDamage = true
 	StopTicking.start()
+	# The tick chain stops when bleeding expires, so restart it on a new hit
+	if TickTimer.is_stopped():
+		TickTimer.start()
 
 func OnTimerTimeout() -> void:
 	if(!_canDoDamage): return
@@ -28,10 +31,9 @@ func OnTimerTimeout() -> void:
 	var bleedTotalDamage: float = bleedDamage * GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
 	if(evolved):
 		bleedTotalDamage *= 2
-		print(bleedTotalDamage)
 	healthCompo.TakeDamage(bleedTotalDamage)
 	var data: HitInfo = HitInfo.new()
-	data.damage = bleedDamage
+	data.damage = bleedTotalDamage
 	damageEvent.OnHit.emit(data, hurtBox.global_position)
 	TickTimer.start()
 
