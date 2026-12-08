@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ckf6fppjh7s8i"]
+
+[ext_resource type="Script" uid="uid://hmakgeboa5b3" path="res://Levels/UI/VsycToggle.gd" id="1_0l84b"]
+
+[node name="Vsyc" type="MarginContainer" unique_id=1091685439]
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 5
+script = ExtResource("1_0l84b")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1846853620]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=856875848]
+layout_mode = 2
+text = "Vsync"
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=1615751004]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionButton" type="CheckButton" parent="HBoxContainer" unique_id=829640048]
+layout_mode = 2
+
+[connection signal="toggled" from="HBoxContainer/OptionButton" to="." method="OnOptionButtonToggled"]

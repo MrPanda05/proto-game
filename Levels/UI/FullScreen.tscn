@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cacmo8qpljf1o"]
+
+[ext_resource type="Script" uid="uid://b3hinwammcpie" path="res://Levels/UI/FullScreen.gd" id="1_ijcjg"]
+
+[node name="FullScreen" type="MarginContainer" unique_id=378757794]
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 5
+script = ExtResource("1_ijcjg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=546449630]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=178031439]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=1889567176]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionButton" type="CheckButton" parent="HBoxContainer" unique_id=82749101]
+layout_mode = 2
+
+[connection signal="toggled" from="HBoxContainer/OptionButton" to="." method="OnOptionButtonToggled"]

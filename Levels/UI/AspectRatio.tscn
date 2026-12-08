@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bapf4crcjyap1"]
+
+[ext_resource type="Script" uid="uid://dqeebjrvo6tyt" path="res://Levels/UI/AspectRatio.gd" id="1_mx2om"]
+
+[node name="AspectRatio" type="MarginContainer" unique_id=111047227]
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 5
+script = ExtResource("1_mx2om")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=643173146]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=838771595]
+layout_mode = 2
+text = "Aspect ratio"
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=1271336043]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer" unique_id=1618750395]
+layout_mode = 2
+selected = 3
+item_count = 6
+popup/item_0/text = "1280 × 720"
+popup/item_0/id = 0
+popup/item_1/text = "1280 × 800"
+popup/item_1/id = 4
+popup/item_2/text = "1600 × 900"
+popup/item_2/id = 1
+popup/item_3/text = "1920 × 1080"
+popup/item_3/id = 2
+popup/item_4/text = "1920 × 1200"
+popup/item_4/id = 5
+popup/item_5/text = "2560 × 1440"
+popup/item_5/id = 3
+
+[connection signal="item_selected" from="HBoxContainer/OptionButton" to="." method="OnOptionButtonItemSelected"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b885ydpojiubq"]
+
+[ext_resource type="Texture2D" uid="uid://dt5we1b8vulay" path="res://Levels/art/platform.png" id="1_kmi7x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wa8mu"]
+size = Vector2(95, 15)
+
+[node name="OneWay" type="StaticBody2D" unique_id=1322289277 groups=["OneWays"]]
+scale = Vector2(1.51, 1.51)
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1196136808 groups=["OneWays"]]
+position = Vector2(1, 2)
+scale = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_wa8mu")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=243207388]
+texture = ExtResource("1_kmi7x")

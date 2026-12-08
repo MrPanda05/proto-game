@@ -5,19 +5,33 @@
 [node name="VolumeSettings" type="PanelContainer" unique_id=258065675]
 custom_minimum_size = Vector2(600, 300)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1669058002]
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1067227195]
 layout_mode = 2
-theme_override_constants/separation = 13
+theme_override_constants/separation = 4
 alignment = 1
 
-[node name="MasterSlider" parent="VBoxContainer" unique_id=1733361267 instance=ExtResource("1_fr0lr")]
+[node name="Label" type="Label" parent="VBoxContainer2" unique_id=1221135453]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 27
+text = "Audio"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2" unique_id=1669058002]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="MasterSlider" parent="VBoxContainer2/VBoxContainer" unique_id=1733361267 instance=ExtResource("1_fr0lr")]
 layout_mode = 2
 audioBus = "Master"
 
-[node name="SFXSlider" parent="VBoxContainer" unique_id=622746739 instance=ExtResource("1_fr0lr")]
+[node name="SFXSlider" parent="VBoxContainer2/VBoxContainer" unique_id=622746739 instance=ExtResource("1_fr0lr")]
 layout_mode = 2
 audioBus = "SFX"
 
-[node name="MusicSlider" parent="VBoxContainer" unique_id=863119468 instance=ExtResource("1_fr0lr")]
+[node name="MusicSlider" parent="VBoxContainer2/VBoxContainer" unique_id=863119468 instance=ExtResource("1_fr0lr")]
 layout_mode = 2
 audioBus = "Music"

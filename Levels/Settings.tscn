@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://caummk0gaidak" path="res://Levels/UI/VolumeSettings.tscn" id="1_hc47e"]
 [ext_resource type="Script" uid="uid://bpfn5tm0r1bwr" path="res://Levels/UI/ExitPanelButton.gd" id="1_navb4"]
 [ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="2_4vq7b"]
+[ext_resource type="PackedScene" uid="uid://db1gqqmryqnq7" path="res://Levels/UI/Configs.tscn" id="2_d8wxi"]
 
 [node name="Settings" type="Panel" unique_id=1561076785]
 anchors_preset = 15
@@ -51,6 +52,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VolumeSettings" parent="SettingsPanel/MarginContainer/VBoxContainer" unique_id=258065675 instance=ExtResource("1_hc47e")]
+layout_mode = 2
+
+[node name="Configs" parent="SettingsPanel/MarginContainer/VBoxContainer" unique_id=1783368490 instance=ExtResource("2_d8wxi")]
 layout_mode = 2
 
 [node name="ExitPanelButton" type="Button" parent="." unique_id=1131028165 node_paths=PackedStringArray("panel")]

@@ -19,9 +19,9 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a28d8"]
 friction = 0.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ydr4y"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_di7w8"]
 radius = 16.0
-height = 96.0
+height = 88.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4b04"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -138,7 +138,8 @@ scale = Vector2(1.548, 1.548)
 texture = ExtResource("2_0ax1n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1956739146]
-shape = SubResource("CapsuleShape2D_ydr4y")
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_di7w8")
 
 [node name="Shooter" parent="." unique_id=806875647 instance=ExtResource("3_rga63")]
 position = Vector2(21, 20)

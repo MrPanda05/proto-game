@@ -4,13 +4,14 @@
 [ext_resource type="Script" uid="uid://1wwrjarbyq43" path="res://Levels/UI/ExitButton.gd" id="2_2k6u6"]
 [ext_resource type="Script" uid="uid://f00ad1r4fq74" path="res://Levels/UI/PlayButton.gd" id="2_65ows"]
 [ext_resource type="Theme" uid="uid://bpg0uv6ywunks" path="res://Themes/TransparentPanel.tres" id="2_em503"]
-[ext_resource type="Texture2D" uid="uid://m6ue5c6bjbap" path="res://image-1024-7e52a971b4bf99a543aedf43530f5414.png" id="2_hr4vk"]
 [ext_resource type="Script" uid="uid://b16vs6mj0mndx" path="res://Levels/UI/EnablePanel.gd" id="2_ooo5j"]
 [ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="2_uty7f"]
 [ext_resource type="Texture2D" uid="uid://cf1aqrxclg5b7" path="res://credits.png" id="3_17ajd"]
 [ext_resource type="Texture2D" uid="uid://dbpl86347622o" path="res://gear.png" id="5_xun1b"]
 [ext_resource type="PackedScene" uid="uid://ch06kac3vt55l" path="res://Levels/Credits.tscn" id="6_gerv3"]
 [ext_resource type="PackedScene" uid="uid://g0h0nhjb1m3y" path="res://Levels/Settings.tscn" id="7_gerv3"]
+[ext_resource type="Texture2D" uid="uid://b0b53rd47fs80" path="res://utfpr1.png" id="9_vvwwd"]
+[ext_resource type="Script" uid="uid://d3ub0j0qgcn6a" path="res://Levels/UI/VersionLabel.gd" id="10_pbhuh"]
 [ext_resource type="Texture2D" uid="uid://bdy5tvoj57qke" path="res://menusprite.png" id="11_283cj"]
 [ext_resource type="Texture2D" uid="uid://b42lwkq7agb6g" path="res://LePlayer/NEWNINJA2.png" id="12_em503"]
 [ext_resource type="Texture2D" uid="uid://c3h1bbqs1p6ap" path="res://Weapons/shuriken_1.png" id="14_vvwwd"]
@@ -124,7 +125,7 @@ grow_vertical = 2
 texture = ExtResource("5_xun1b")
 
 [node name="SideBar" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=710904835]
-custom_maximum_size = Vector2(200, -1)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -161,10 +162,26 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="TextureRect" type="TextureRect" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer" unique_id=1686774977]
-custom_maximum_size = Vector2(200, 64)
+custom_maximum_size = Vector2(250, 82)
 layout_mode = 2
 size_flags_vertical = 8
-texture = ExtResource("2_hr4vk")
+texture = ExtResource("9_vvwwd")
+
+[node name="VersionLabel" type="Label" parent="UI/Panel" unique_id=2136156504]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -128.0
+offset_right = 249.0
+offset_bottom = -56.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "1.x.x"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_pbhuh")
 
 [node name="Credits" parent="UI" unique_id=529604180 instance=ExtResource("6_gerv3")]
 visible = false
@@ -176,23 +193,27 @@ visible = false
 position = Vector2(960, 540)
 scale = Vector2(4, 4)
 texture = ExtResource("11_283cj")
+metadata/_edit_lock_ = true
 
 [node name="Newninja2" type="Sprite2D" parent="." unique_id=1847332681]
 position = Vector2(960, 448)
 scale = Vector2(3.125, 3.125)
 texture = ExtResource("12_em503")
+metadata/_edit_lock_ = true
 
 [node name="Shuriken1" type="Sprite2D" parent="." unique_id=1657748369]
 position = Vector2(1008, 495.99997)
 rotation = -0.89011794
 scale = Vector2(1.455, 1.455)
 texture = ExtResource("14_vvwwd")
+metadata/_edit_lock_ = true
 
 [node name="Shuriken2" type="Sprite2D" parent="." unique_id=1435742141]
 position = Vector2(911.99994, 503.9999)
 rotation = -2.968805
 scale = Vector2(1.455, 1.455)
 texture = ExtResource("14_vvwwd")
+metadata/_edit_lock_ = true
 
 [connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" method="OnButtonDown"]
 [connection signal="button_down" from="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" to="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" method="OnButtonDown"]

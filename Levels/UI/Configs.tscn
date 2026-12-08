@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://db1gqqmryqnq7"]
+
+[ext_resource type="PackedScene" uid="uid://bapf4crcjyap1" path="res://Levels/UI/AspectRatio.tscn" id="1_ppx35"]
+[ext_resource type="PackedScene" uid="uid://cacmo8qpljf1o" path="res://Levels/UI/FullScreen.tscn" id="2_0srvq"]
+[ext_resource type="PackedScene" uid="uid://ckf6fppjh7s8i" path="res://Levels/UI/Vsyc.tscn" id="3_5fq0s"]
+
+[node name="Configs" type="PanelContainer" unique_id=1783368490]
+custom_minimum_size = Vector2(600, 240)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1827872410]
+layout_mode = 2
+theme_override_constants/separation = 27
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=555402752]
+layout_mode = 2
+theme_override_font_sizes/font_size = 27
+text = "Graphics"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=923156691]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="AspectRatio" parent="VBoxContainer/VBoxContainer" unique_id=111047227 instance=ExtResource("1_ppx35")]
+layout_mode = 2
+
+[node name="FullScreen" parent="VBoxContainer/VBoxContainer" unique_id=378757794 instance=ExtResource("2_0srvq")]
+layout_mode = 2
+
+[node name="Vsyc" parent="VBoxContainer/VBoxContainer" unique_id=1091685439 instance=ExtResource("3_5fq0s")]
+layout_mode = 2

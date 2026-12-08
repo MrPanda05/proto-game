@@ -10,12 +10,17 @@ config_version=5
 
 [application]
 
-config/name="ProtoGame"
-config/description="Prototipo"
+config/name="Ultimate ninja warrior samurai ninja ninja"
+config/description="Become the ultimate ninja samurai ninja"
+config/version="1.10.10"
 config/tags=PackedStringArray("2d", "utfpr")
 run/main_scene="uid://dn3i07hjhfikc"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://c4u8ey5kk5p2f"
+config/icon="uid://cye6783xqnodj"
+boot_splash/minimum_display_time=1500
 
 [audio]
 
