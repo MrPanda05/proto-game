@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://rf5lijgi62rp"]
+
+[node name="GameplaySettings" type="PanelContainer" unique_id=1931388285]
+custom_minimum_size = Vector2(640, 168)
+size_flags_vertical = 3

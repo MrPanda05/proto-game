@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ch06kac3vt55l"]
 
+[ext_resource type="Theme" uid="uid://bpg0uv6ywunks" path="res://Themes/TransparentPanel.tres" id="1_h1gwm"]
 [ext_resource type="Script" uid="uid://bpfn5tm0r1bwr" path="res://Levels/UI/ExitPanelButton.gd" id="1_ls5v6"]
 [ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="1_pqt5f"]
+[ext_resource type="Theme" uid="uid://bkwktud3krg0m" path="res://Themes/blackcard.tres" id="2_yp40n"]
 
 [node name="Credits" type="Panel" unique_id=529604180]
 anchors_preset = 15
@@ -9,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_h1gwm")
 
 [node name="CreditsPanel" type="Panel" parent="." unique_id=157752462]
 custom_minimum_size = Vector2(700, 950)
@@ -25,6 +28,7 @@ offset_right = 350.0
 offset_bottom = 475.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_yp40n")
 
 [node name="Label" type="Label" parent="CreditsPanel" unique_id=1631515258]
 layout_mode = 1
@@ -47,15 +51,17 @@ grow_vertical = 2
 theme_override_constants/separation = 170
 alignment = 1
 
-[node name="Label" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=1070767855]
+[node name="Label2" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=531069404]
 layout_mode = 2
-text = "Gabriel Alexsander da Costa Pereira"
+theme_override_font_sizes/font_size = 33
+text = "Augusto Maccagnan Mendes"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=531069404]
+[node name="Label" type="Label" parent="CreditsPanel/VBoxContainer" unique_id=1070767855]
 layout_mode = 2
-text = "Augusto Maccagnan Mendes"
+theme_override_font_sizes/font_size = 33
+text = "Gabriel Alexsander da Costa Pereira"
 horizontal_alignment = 1
 vertical_alignment = 1
 

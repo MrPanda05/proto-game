@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://caummk0gaidak"]
 
 [ext_resource type="PackedScene" uid="uid://dbfba4vndvvhd" path="res://Levels/UI/VolumeSlider.tscn" id="1_fr0lr"]
+[ext_resource type="Theme" uid="uid://ch0hlkn1rfjkb" path="res://Themes/blackcard2.tres" id="1_tlmai"]
 
 [node name="VolumeSettings" type="PanelContainer" unique_id=258065675]
 custom_minimum_size = Vector2(600, 300)
+theme = ExtResource("1_tlmai")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1067227195]
 layout_mode = 2
