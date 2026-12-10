@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DefaultScaling" format=3 uid="uid://c5vkoeekj0joi"]
+
+[ext_resource type="Script" uid="uid://b1dlybf81nrtq" path="res://Enemies/Scaling/DefaultScaling.gd" id="1_pm1pt"]
+
+[resource]
+script = ExtResource("1_pm1pt")
+linearScaling = 2.0
+metadata/_custom_type_script = "uid://b1dlybf81nrtq"

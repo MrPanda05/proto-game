@@ -19,6 +19,11 @@ var _wand: BaseWeapon
 @export var enemyDamageEvent: EnemyDamageTaken
 @export var enemyDeathEvent: EnemyDeathChannel
 
+@export var _healingScaling : ScalingFactor
+@export var _damageScaling : ScalingFactor
+@export var _contactScaling : ScalingFactor
+
+
 signal OnDeath
 
 
@@ -59,13 +64,10 @@ func _ready() -> void:
 	if Brain == null:
 		printerr("NO BRAIN")
 	#Create something that will generate the correct hitinfo
-	var damageData: HitInfo = HitInfo.new()
-	damageData.damage = Data.damage
-	damageData.Source = self
+	
 	_visual.texture = Data.sprite
 	_wand = get_node_or_null("Shooter")
-	if(_wand != null):
-		_wand.SetUpWeapon(Data.fireRate/Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))
+	
 	AfterAttack()
 
 func _physics_process(_delta: float) -> void:
@@ -101,5 +103,18 @@ func OnStart() -> void:
 	_hurtBox.OnHit.connect(OnDamageTaken)
 	_healthComponent.OnHealthChanged.connect(OnHealthChanged)
 	_healthComponent.OnDeath.connect(OnDied)
-	_healthComponent.SetUp(Data.maxHealth)
 	_hitBox.OnAttackHit.connect(OnContactDamage)
+
+## Sets up the enemy
+func SetUpEnemy(_currentWave: int) -> void:
+	var damageData: HitInfo = HitInfo.new()
+	damageData.Source = self
+	var base: BaseStats = Data.referenceStats
+	if (base != null):
+		Data.SetDamage(_damageScaling.GetScalingFactor(_currentWave, base.damage))
+		Data.SetContactDamage(_contactScaling.GetScalingFactor(_currentWave, base.contactDamage))
+		Data.SetMaxHealth(_healingScaling.GetScalingFactor(_currentWave, base.maxHealth))
+	damageData.damage = Data.damage
+	_healthComponent.SetUp(Data.maxHealth, true)
+	if(_wand != null):
+		_wand.SetUpWeapon(Data.fireRate/Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))

@@ -8,6 +8,7 @@ extends Node2D
 
 var _currentMaxEnemies: int = 0
 var _currentEnemies: int = 0
+var _lastRoundMaximumSpawned: int = 0
 
 var target: PlayerRig
 
@@ -57,32 +58,36 @@ func Spawn(currentWave: int) -> void:
 		return
 	if currentWave < 52:
 		_currentMaxEnemies = ceili(6.8 * pow(1.05, currentWave))
+		
 	else:
 		_currentMaxEnemies = floori(1.7 * currentWave)
 	_currentMaxEnemies = maxi(3, _currentMaxEnemies + randi_range(-1, 5))
+	if(_currentEnemies < _lastRoundMaximumSpawned):
+		_currentEnemies = _lastRoundMaximumSpawned
 	var maxSpawnCount: Array[int] = []
 	var tempArr: Array[int] = []
 	for e:EnemyStats in possibleEnemies:
 		maxSpawnCount.append(maxi(1, ceili(float(price) / e.price)) + randi_range(0, randi_range(1,3)))
 		tempArr.append(0)
+	_lastRoundMaximumSpawned = _currentEnemies
 	print("Current wave price: ", price, " | max allowed enemies: ", _currentMaxEnemies, " | Enemies quantitis", maxSpawnCount)
 	while _currentEnemies < _currentMaxEnemies:
 		var spawnedThisPass : bool= false
 		for i: int in range(possibleEnemies.size()):
 			if _currentEnemies >= _currentMaxEnemies: break
 			if tempArr[i] >= maxSpawnCount[i]: continue
-			_SpawnEnemy(possibleEnemies[i])
+			_SpawnEnemy(possibleEnemies[i], currentWave)
 			tempArr[i] += 1
 			spawnedThisPass = true
 		if not spawnedThisPass:
 			break  # every cap reached, avoid infinite loop
 
-func _SpawnEnemy(stats: EnemyStats) -> void:
+func _SpawnEnemy(stats: EnemyStats, currentWave: int) -> void:
 	var scene : PackedScene = load(stats.enemy_path) as PackedScene
 	var instance: BaseEnemyBody = scene.instantiate()
 	instance.target = target
 	_waveManager.get_parent().add_child(instance)
-	instance.global_position = _spawnPoint.global_position + Vector2(randf_range(-400, 400), 0.0)
+	instance.global_position = _spawnPoint.global_position + Vector2(randf_range(-400, 400), randf_range(-50, 50))
 	instance.connect("OnDeath", OnEnemyDeath)
-	instance._healthComponent.SetUp(instance._healthComponent.maxHealth * _waveManager.currentWave, true)
+	instance.SetUpEnemy(currentWave-1)
 	_currentEnemies += 1

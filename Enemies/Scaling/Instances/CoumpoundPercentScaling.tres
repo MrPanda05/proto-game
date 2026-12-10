@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CoumpoundPercentScalling" format=3 uid="uid://chgdecvslj87e"]
+
+[ext_resource type="Script" uid="uid://dwj3ovf10wif" path="res://Enemies/Scaling/CoumpoundPercentScaling.gd" id="1_qy0gp"]
+
+[resource]
+script = ExtResource("1_qy0gp")
+metadata/_custom_type_script = "uid://dwj3ovf10wif"

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="LinearPercentScalling" format=3 uid="uid://r0jf51vit7g2"]
+
+[ext_resource type="Script" uid="uid://cxybsje3nc1wh" path="res://Enemies/Scaling/LinearPercentScaling.gd" id="1_nmk35"]
+
+[resource]
+script = ExtResource("1_nmk35")
+metadata/_custom_type_script = "uid://cxybsje3nc1wh"

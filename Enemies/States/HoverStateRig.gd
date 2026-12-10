@@ -7,15 +7,22 @@ var _personalOffset: Vector2 = Vector2.ZERO
 @export var hasRandomOffset: bool = false
 @export var chaseTarget: bool = false
 
+var deadzone: float = 0
+@export var leashFollow: bool = true
+
+var _anchorX: float = 0.0
+var _deadzone: float = 0.0
+
 func Enter() -> void:
-	if(hasRandomOffset):
+	if hasRandomOffset:
 		_personalOffset = Vector2(
-			## Fix this so that it has both horizontal and vertical spreed
-			randf_range(-enemy.Data.spreadX * randf_range(1, 3.5), enemy.Data.spreadX) * randf_range(1, 3.5),
-			randf_range(-enemy.Data.spreadY * randf_range(1, 3.5), enemy.Data.spreadY * randf_range(1, 3.5))
+			randf_range(-enemy.Data.spreadX, enemy.Data.spreadX) * randf_range(1.0, 3.5),
+			randf_range(-enemy.Data.spreadY, enemy.Data.spreadY) * randf_range(1.0, 3.5)
 		)
 	else:
 		_personalOffset = Vector2.ZERO
+	_deadzone = randf_range(-90, 90)
+	_anchorX = enemy.global_position.x - _personalOffset.x
 
 func FixUpdate(delta: float) -> void:
 	if not is_instance_valid(enemy.target):
@@ -23,11 +30,20 @@ func FixUpdate(delta: float) -> void:
 		return
 	var targetX: float = enemy.target.global_position.x
 	if inverted:
-		## Mirror around the arena center: center - (target - center)
-		targetX = 1920 - targetX
-	var anchor: Vector2 = Vector2.ZERO
-	if(chaseTarget):
-		anchor = Vector2(targetX, enemy.target.global_position.y) + _personalOffset
+		targetX = 1920.0 - targetX
+	_UpdateAnchorX(targetX)
+	var anchor: Vector2
+	if chaseTarget:
+		anchor = Vector2(_anchorX, enemy.target.global_position.y) + _personalOffset
 	else:
-		anchor = Vector2(targetX, enemy.Data.desiredHeight) + _personalOffset
+		anchor = Vector2(_anchorX, enemy.Data.desiredHeight) + _personalOffset
 	SteerTo(anchor, delta)
+
+func _UpdateAnchorX(targetX: float) -> void:
+	var diff: float = targetX - _anchorX
+	if absf(diff) <= _deadzone:
+		return
+	if leashFollow:
+		_anchorX = targetX - signf(diff) * _deadzone
+	else:
+		_anchorX = targetX
