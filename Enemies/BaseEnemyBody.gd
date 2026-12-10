@@ -58,10 +58,10 @@ func _ready() -> void:
 	can_sleep = false
 	linear_damp = 4.0
 	_angle = rotation
-	if Data == null:
+	if (Data == null):
 		printerr("No data found")
 	Brain = get_node_or_null("Brain")
-	if Brain == null:
+	if (Brain == null):
 		printerr("NO BRAIN")
 	#Create something that will generate the correct hitinfo
 	
@@ -85,7 +85,7 @@ func AfterAttack() -> void:
 	_canAttack = true
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if target != null:
+	if (target != null):
 		var wanted : float= (target.global_position - state.transform.origin).angle() + PI / 2
 		_angle = lerp_angle(_angle, wanted, clampf(Data.turnSpeed * state.step, 0.0, 1.0))
 	state.transform = Transform2D(_angle, state.transform.origin)
@@ -98,7 +98,7 @@ func OnContactDamage(playerHurtBox:HurtboxComponent) ->void:
 	playerHurtBox.DoDamage(dataDamage)
 
 func OnStart() -> void:
-	if Brain != null:
+	if (Brain != null):
 		Brain.StartFSM()
 	_hurtBox.OnHit.connect(OnDamageTaken)
 	_healthComponent.OnHealthChanged.connect(OnHealthChanged)
