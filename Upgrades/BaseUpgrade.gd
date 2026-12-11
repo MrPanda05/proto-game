@@ -12,6 +12,7 @@ extends Resource
 
 @export var evolution: BaseUpgrade
 @export var evolveAtStacks: int = 0
+@export var stackIncrease: int = 1
 
 ## Tries to modify the stats of the entity
 @abstract func ApplyUpgradeStats(entity: Node2D) -> void

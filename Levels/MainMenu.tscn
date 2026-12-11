@@ -8,6 +8,7 @@
 [ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="2_uty7f"]
 [ext_resource type="Texture2D" uid="uid://cf1aqrxclg5b7" path="res://credits.png" id="3_17ajd"]
 [ext_resource type="Texture2D" uid="uid://dbpl86347622o" path="res://gear.png" id="5_xun1b"]
+[ext_resource type="PackedScene" uid="uid://dyxt1l61al6ej" path="res://VFX/ButtonHoverEffect.tscn" id="6_e0awu"]
 [ext_resource type="PackedScene" uid="uid://ch06kac3vt55l" path="res://Levels/Credits.tscn" id="6_gerv3"]
 [ext_resource type="PackedScene" uid="uid://g0h0nhjb1m3y" path="res://Levels/Settings.tscn" id="7_gerv3"]
 [ext_resource type="Texture2D" uid="uid://b0b53rd47fs80" path="res://utfpr1.png" id="9_vvwwd"]
@@ -99,6 +100,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_17ajd")
 
+[node name="ButtonHoverEffect" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/CreditsButton" unique_id=2140100347 instance=ExtResource("6_e0awu")]
+
 [node name="PlayButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=303266541]
 custom_minimum_size = Vector2(250, 100)
 custom_maximum_size = Vector2(250, 100)
@@ -106,6 +109,8 @@ layout_mode = 2
 theme = ExtResource("2_uty7f")
 text = "Play"
 script = ExtResource("2_65ows")
+
+[node name="ButtonHoverEffect" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/PlayButton" unique_id=1264120379 instance=ExtResource("6_e0awu")]
 
 [node name="SettingsButton" type="Button" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer" unique_id=983520045 node_paths=PackedStringArray("panel")]
 custom_minimum_size = Vector2(100, 100)
@@ -123,6 +128,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_xun1b")
+
+[node name="ButtonHoverEffect" parent="UI/Panel/VBoxContainer/Main/HBoxContainer/Panel/HBoxContainer/SettingsButton" unique_id=1911026307 instance=ExtResource("6_e0awu")]
 
 [node name="SideBar" type="Panel" parent="UI/Panel/VBoxContainer" unique_id=710904835]
 custom_maximum_size = Vector2(250, -1)
@@ -156,6 +163,8 @@ theme = ExtResource("2_uty7f")
 theme_override_font_sizes/font_size = 85
 text = "X"
 script = ExtResource("2_2k6u6")
+
+[node name="ButtonHoverEffect" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer/ExitButton" unique_id=2116785874 instance=ExtResource("6_e0awu")]
 
 [node name="Space" type="Control" parent="UI/Panel/VBoxContainer/SideBar/MarginContainer/VBoxContainer" unique_id=716916993]
 layout_mode = 2

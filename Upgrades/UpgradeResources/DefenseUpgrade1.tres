@@ -11,4 +11,5 @@ upgradeName = "Defense Upgrade+"
 upgradeDescription = "Gains +2 armour"
 rarity = 1
 id = &"2"
+stackIncrease = 2
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

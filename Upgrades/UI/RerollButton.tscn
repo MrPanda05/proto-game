@@ -4,17 +4,18 @@
 [ext_resource type="Theme" uid="uid://dbwdrtwtashgx" path="res://Themes/UpgradeBorder.tres" id="1_n7cw1"]
 [ext_resource type="Texture2D" uid="uid://ct2mjagdkjwl5" path="res://Upgrades/UpgradeImages/rerollnew.png" id="2_nr88l"]
 [ext_resource type="Theme" uid="uid://umf8ka1cduj5" path="res://Themes/UpgradeImageBorder.tres" id="3_ndb7a"]
+[ext_resource type="PackedScene" uid="uid://dyxt1l61al6ej" path="res://VFX/ButtonHoverEffect.tscn" id="5_41rhd"]
 
 [node name="RerollButton" type="PanelContainer" unique_id=1407519083]
 custom_minimum_size = Vector2(0, 450)
 size_flags_horizontal = 3
 size_flags_vertical = 3
-mouse_filter = 2
 theme = ExtResource("1_n7cw1")
 script = ExtResource("1_f4oce")
 
 [node name="Button" type="Button" parent="." unique_id=741255125]
 layout_mode = 2
+mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1437391925]
 layout_mode = 2
@@ -63,4 +64,8 @@ size_flags_vertical = 6
 text = "Use 5 gold to reroll"
 horizontal_alignment = 1
 
+[node name="ButtonHoverEffect" parent="." unique_id=2140100347 instance=ExtResource("5_41rhd")]
+
+[connection signal="mouse_entered" from="." to="." method="OnMouseEntered"]
+[connection signal="mouse_exited" from="." to="." method="OnMouseExited"]
 [connection signal="button_down" from="Button" to="." method="OnButtonButtonDown"]

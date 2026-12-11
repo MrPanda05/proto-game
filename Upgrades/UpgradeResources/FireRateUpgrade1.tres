@@ -11,4 +11,5 @@ upgradeName = "Fire rate Upgrade+"
 upgradeDescription = "Gains +24% fire rate"
 rarity = 1
 id = &"3"
+stackIncrease = 2
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

@@ -5,11 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://co1yu1owjf47k" path="res://Enemies/enemy_1.png" id="2_woc7i"]
 [ext_resource type="Resource" uid="uid://ulh6f703bu73" path="res://Commons/EventsChannel/EnemyDeathChannel.tres" id="3_8rypc"]
 [ext_resource type="Resource" uid="uid://r0jf51vit7g2" path="res://Enemies/Scaling/Instances/PercentScalingLinear.tres" id="4_60t41"]
-[ext_resource type="Resource" uid="uid://c5vkoeekj0joi" path="res://Enemies/Scaling/Instances/SimpleLinear.tres" id="4_357hq"]
 [ext_resource type="PackedScene" uid="uid://csuiq0w401ijs" path="res://Commons/Components/HealthComponent.tscn" id="4_825eh"]
 [ext_resource type="Resource" uid="uid://dkh63s7h0o3vj" path="res://Enemies/Scaling/Instances/MixedScaling.tres" id="4_wk5kw"]
 [ext_resource type="PackedScene" uid="uid://bjt4qk66gg8ly" path="res://Commons/Components/HurtboxComponent.tscn" id="5_u6wwo"]
 [ext_resource type="PackedScene" uid="uid://bmpmrsten4786" path="res://Commons/Components/HitboxComponent.tscn" id="6_8pesl"]
+[ext_resource type="Resource" uid="uid://7hbhpjna2032" path="res://Enemies/Scaling/Instances/Slowscaling.tres" id="6_60t41"]
 [ext_resource type="PackedScene" uid="uid://m255xhaki02v" path="res://Commons/Components/IdentityComponent.tscn" id="7_1ve0s"]
 [ext_resource type="PackedScene" uid="uid://d1jwfyfsgd00b" path="res://Enemies/Stats/EnemyStatsComponents.tscn" id="7_woc7i"]
 
@@ -77,7 +77,7 @@ enemyDamageEvent = ExtResource("2_1ve0s")
 enemyDeathEvent = ExtResource("3_8rypc")
 _healingScaling = ExtResource("4_60t41")
 _damageScaling = ExtResource("4_wk5kw")
-_contactScaling = ExtResource("4_357hq")
+_contactScaling = ExtResource("6_60t41")
 
 [node name="VisualHelper" type="Node2D" parent="." unique_id=1278175652]
 

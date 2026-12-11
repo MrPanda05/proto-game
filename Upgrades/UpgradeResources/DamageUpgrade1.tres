@@ -11,5 +11,5 @@ upgradeName = "Damage upgrade+"
 upgradeDescription = "Gains +4 damage"
 rarity = 1
 id = &"1"
-upgradeId = "damage"
+stackIncrease = 2
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

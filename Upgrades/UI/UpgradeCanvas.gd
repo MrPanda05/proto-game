@@ -28,15 +28,18 @@ func RollUpgrades() -> void:
 	var rarity: int = 0
 	var availableUpgrades: Array[BaseUpgrade] = _upgradeResource
 	var filteredUpgrades: Array[BaseUpgrade]
+	var nextWave: int = _waveManager.currentWave
+	var previousWave: int = nextWave-1
 	for card: UpgradeBox in _allUpgrades:
 		# Roll do tier
 		tierRoll = RollCardTier()
-		if tierRoll < 60:
-			rarity = 0
-		elif tierRoll < 80:
-			rarity = 1
-		else:
+		if(previousWave == 1 || previousWave % 5 == 0):
 			rarity = 2
+		else:
+			if tierRoll < 85:
+				rarity = 0
+			elif tierRoll < 100:
+				rarity = 1
 		# Filtra as cartas pelo rarity
 		filteredUpgrades = availableUpgrades.filter(func(n: BaseUpgrade) -> bool: return n.rarity == rarity)
 		if filteredUpgrades.is_empty():
@@ -52,7 +55,7 @@ func RollUpgrades() -> void:
 
 
 func RollCardTier() -> int:
-	return randi_range(0, 100)
+	return randi_range(1, 100)
 
 func UpgradedPicked(upgrade: BaseUpgrade) -> void:
 	GameManager.RaiseUpgradeEvent(upgrade)

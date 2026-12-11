@@ -236,6 +236,7 @@ UpgradeCountScene = ExtResource("12_di7w8")
 [node name="HurtboxComponent" parent="." unique_id=995218557 node_paths=PackedStringArray("OwnerIdentity") instance=ExtResource("10_kq8y8")]
 collision_layer = 4
 _hasImunityFrames = true
+_maxImunityFrames = 15
 OwnerIdentity = NodePath("../IdentityComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1419391085]

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SlowScalling" format=3 uid="uid://7hbhpjna2032"]
+
+[ext_resource type="Script" uid="uid://ba5nhkjh5sbsh" path="res://Enemies/Scaling/SlowScaling.gd" id="1_8g8fm"]
+
+[resource]
+script = ExtResource("1_8g8fm")
+metadata/_custom_type_script = "uid://ba5nhkjh5sbsh"

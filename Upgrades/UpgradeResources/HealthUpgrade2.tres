@@ -11,4 +11,5 @@ upgradeName = "Health Upgrade++"
 upgradeDescription = "Gains +30 max health"
 rarity = 2
 id = &"4"
+stackIncrease = 3
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

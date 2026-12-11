@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://db1gqqmryqnq7" path="res://Levels/UI/Configs.tscn" id="2_d8wxi"]
 [ext_resource type="Theme" uid="uid://ch0hlkn1rfjkb" path="res://Themes/blackcard2.tres" id="2_ol77q"]
 [ext_resource type="PackedScene" uid="uid://rf5lijgi62rp" path="res://Levels/UI/GameplaySettings.tscn" id="3_j1w36"]
+[ext_resource type="PackedScene" uid="uid://dyxt1l61al6ej" path="res://VFX/ButtonHoverEffect.tscn" id="8_1wgjp"]
 
 [node name="Settings" type="Panel" unique_id=1561076785]
 anchors_preset = 15
@@ -84,5 +85,7 @@ theme_override_font_sizes/font_size = 85
 text = "X"
 script = ExtResource("1_navb4")
 panel = NodePath("..")
+
+[node name="ButtonHoverEffect" parent="ExitPanelButton" unique_id=2140100347 instance=ExtResource("8_1wgjp")]
 
 [connection signal="button_down" from="ExitPanelButton" to="ExitPanelButton" method="OnButtonDown"]

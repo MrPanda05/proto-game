@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bpfn5tm0r1bwr" path="res://Levels/UI/ExitPanelButton.gd" id="1_ls5v6"]
 [ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="1_pqt5f"]
 [ext_resource type="Theme" uid="uid://bkwktud3krg0m" path="res://Themes/blackcard.tres" id="2_yp40n"]
+[ext_resource type="PackedScene" uid="uid://dyxt1l61al6ej" path="res://VFX/ButtonHoverEffect.tscn" id="5_yp40n"]
 
 [node name="Credits" type="Panel" unique_id=529604180]
 anchors_preset = 15
@@ -83,5 +84,7 @@ theme_override_font_sizes/font_size = 85
 text = "X"
 script = ExtResource("1_ls5v6")
 panel = NodePath("..")
+
+[node name="ButtonHoverEffect" parent="ExitPanelButton" unique_id=2140100347 instance=ExtResource("5_yp40n")]
 
 [connection signal="button_down" from="ExitPanelButton" to="ExitPanelButton" method="OnButtonDown"]

@@ -17,4 +17,5 @@ maxHealth = 50.0
 damage = 3.0
 fireRate = 0.8
 fireRatePercent = 1.0
+defense = 10.0
 metadata/_custom_type_script = "uid://cnqq4tsv61fa5"

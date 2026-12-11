@@ -11,4 +11,5 @@ upgradeName = "Increase crit chance+"
 upgradeDescription = "10% cric chance increase"
 rarity = 2
 id = &"8"
+stackIncrease = 2
 metadata/_custom_type_script = "uid://bmsxman3n8mss"

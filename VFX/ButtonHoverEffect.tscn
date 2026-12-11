@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dyxt1l61al6ej"]
+
+[ext_resource type="Script" uid="uid://bv16q0qd6l5d4" path="res://VFX/ButtonHoverEffect.gd" id="1_5irca"]
+
+[node name="ButtonHoverEffect" type="Node" unique_id=2140100347]
+script = ExtResource("1_5irca")

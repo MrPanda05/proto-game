@@ -17,10 +17,10 @@ func _ready() -> void:
 func Add(upgrade: BaseUpgrade) -> void:
 	if(!Upgrades.has(upgrade)):
 		Upgrades.append(upgrade)
-	var stacks : int = GetStacks(upgrade.id) + 1
+	var stacks : int = GetStacks(upgrade.id) + upgrade.stackIncrease
 	_stacks[upgrade.id] = stacks
 	OnStacksChanged.emit(upgrade, stacks)
-	if upgrade.evolution != null and stacks == upgrade.evolveAtStacks:
+	if upgrade.evolution != null and stacks >= upgrade.evolveAtStacks:
 		_Evolve(upgrade.evolution)
 
 func _Evolve(evolved: BaseUpgrade) -> void:
