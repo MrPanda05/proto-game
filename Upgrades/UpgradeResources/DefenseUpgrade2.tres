@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DefenseUpgrade" format=3 uid="uid://5b08cne1selx"]
+
+[ext_resource type="Texture2D" uid="uid://dl4e6l24njjtm" path="res://Upgrades/UpgradeImages/def_upgrade_2.png" id="1_8rnll"]
+[ext_resource type="Script" uid="uid://ca73meogpmmxb" path="res://Upgrades/DefenseUpgrade.gd" id="2_cxurt"]
+
+[resource]
+script = ExtResource("2_cxurt")
+value = 4.0
+icon = ExtResource("1_8rnll")
+upgradeName = "Defense Upgrade++"
+upgradeDescription = "Gains +4 armour"
+rarity = 2
+id = &"2"
+metadata/_custom_type_script = "uid://dq7adijtgfqxq"

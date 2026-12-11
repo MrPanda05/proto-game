@@ -24,10 +24,35 @@ func ShowUpgrades() -> void:
 func RollUpgrades() -> void:
 #	pegar upgrades disponíveis pelos Resources
 	var indice: int = 0
+	var tierRoll: int = 0
+	var rarity: int = 0
+	var availableUpgrades: Array[BaseUpgrade] = _upgradeResource
+	var filteredUpgrades: Array[BaseUpgrade]
 	for card: UpgradeBox in _allUpgrades:
-		indice = randi_range(0, _upgradeResource.size()-1)
-		card.currentUpgrade = _upgradeResource[indice]
+		# Roll do tier
+		tierRoll = RollCardTier()
+		if tierRoll < 60:
+			rarity = 0
+		elif tierRoll < 80:
+			rarity = 1
+		else:
+			rarity = 2
+		# Filtra as cartas pelo rarity
+		filteredUpgrades = availableUpgrades.filter(func(n: BaseUpgrade) -> bool: return n.rarity == rarity)
+		if filteredUpgrades.is_empty():
+			filteredUpgrades = availableUpgrades.filter(func(n: BaseUpgrade) -> bool: return n.rarity < rarity)
+		if filteredUpgrades.is_empty():
+			filteredUpgrades = availableUpgrades
+		# Roll da carta
+		indice = randi_range(0, filteredUpgrades.size()-1)
+		card.currentUpgrade = filteredUpgrades.pop_at(indice)
 		card.updateUpgrade()
+		# Remover tipo de upgrade do pool
+		availableUpgrades = availableUpgrades.filter(func(n: BaseUpgrade) -> bool: return n.id != card.currentUpgrade.id)
+
+
+func RollCardTier() -> int:
+	return randi_range(0, 100)
 
 func UpgradedPicked(upgrade: BaseUpgrade) -> void:
 	GameManager.RaiseUpgradeEvent(upgrade)

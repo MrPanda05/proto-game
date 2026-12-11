@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CritChanceUpgrade" format=3 uid="uid://b0n5xj8kxu1b8"]
+
+[ext_resource type="Texture2D" uid="uid://cye6783xqnodj" path="res://Upgrades/UpgradeImages/critUpgrade.png" id="1_hxdgt"]
+[ext_resource type="Script" uid="uid://bmsxman3n8mss" path="res://Upgrades/CritChanceUpgrade.gd" id="2_ixkng"]
+
+[resource]
+script = ExtResource("2_ixkng")
+value = 10.0
+icon = ExtResource("1_hxdgt")
+upgradeName = "Increase crit chance+"
+upgradeDescription = "10% cric chance increase"
+rarity = 2
+id = &"8"
+metadata/_custom_type_script = "uid://bmsxman3n8mss"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DamageUpgrade" format=3 uid="uid://77tr2sov17in"]
+
+[ext_resource type="Texture2D" uid="uid://6mdrsjr8bd7p" path="res://Upgrades/UpgradeImages/damageUpgradeNew.png" id="1_1wa2u"]
+[ext_resource type="Script" uid="uid://dq7adijtgfqxq" path="res://Upgrades/DamageUpgrade.gd" id="2_28en8"]
+
+[resource]
+script = ExtResource("2_28en8")
+value = 6.0
+icon = ExtResource("1_1wa2u")
+upgradeName = "Damage upgrade++"
+upgradeDescription = "Gains +6 damage"
+rarity = 2
+id = &"1"
+upgradeId = "damage"
+metadata/_custom_type_script = "uid://dq7adijtgfqxq"

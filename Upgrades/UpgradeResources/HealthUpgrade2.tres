@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HealthUpgrade" format=3 uid="uid://cmaf5s5868whq"]
+
+[ext_resource type="Texture2D" uid="uid://k35klxq3wmlc" path="res://Upgrades/UpgradeImages/health_upgrade_2.png" id="1_jpy6m"]
+[ext_resource type="Script" uid="uid://chspm2ncqxyjr" path="res://Upgrades/HealthUpgrade.gd" id="2_3sgw2"]
+
+[resource]
+script = ExtResource("2_3sgw2")
+value = 30.0
+icon = ExtResource("1_jpy6m")
+upgradeName = "Health Upgrade++"
+upgradeDescription = "Gains +30 max health"
+rarity = 2
+id = &"4"
+metadata/_custom_type_script = "uid://dq7adijtgfqxq"

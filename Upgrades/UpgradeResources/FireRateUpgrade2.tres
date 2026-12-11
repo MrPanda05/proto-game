@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AtkSpeedUpgrade" format=3 uid="uid://dxcm4gqgsaeje"]
+
+[ext_resource type="Texture2D" uid="uid://bojx064dh43rm" path="res://Upgrades/UpgradeImages/firerateupgrade.png" id="1_6s0vs"]
+[ext_resource type="Script" uid="uid://duy1nm5arw70l" path="res://Upgrades/FireRateUpgrade.gd" id="2_81j1o"]
+
+[resource]
+script = ExtResource("2_81j1o")
+value = 0.36
+icon = ExtResource("1_6s0vs")
+upgradeName = "Fire rate Upgrade++"
+upgradeDescription = "Gains +36% fire rate"
+rarity = 2
+id = &"3"
+metadata/_custom_type_script = "uid://dq7adijtgfqxq"
