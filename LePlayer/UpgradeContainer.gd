@@ -10,6 +10,9 @@ func _ready() -> void:
 func UpdateList(upgrade: BaseUpgrade, stacks: int) -> void:
 	if(_upgradeList.has(upgrade)):
 		return
+	for i: BaseUpgrade in _upgradeList:
+		if(i.id == upgrade.id):
+			return
 	var instance: UpgradeCount = UpgradeCountScene.instantiate() as UpgradeCount
 	add_child(instance)
 	instance.SetUp(upgrade.icon, stacks, upgrade)

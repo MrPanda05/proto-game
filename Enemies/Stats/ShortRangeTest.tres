@@ -7,14 +7,14 @@
 script = ExtResource("1_uiyru")
 enemy_path = "uid://bvonhj64lbfle"
 price = 10
-minWave = 10
+minWave = 5
 maxWave = -1
 sprite = ExtResource("2_bvkfd")
 hoverOffset = Vector2(0, 0)
 desiredHeight = 1000.0
 spreadX = 60.0
 speed = 400.0
-maxHealth = 12.0
+maxHealth = 20.0
 contactDamage = 0.1
 damage = 3.0
 fireRate = 1.5

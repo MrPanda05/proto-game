@@ -14,5 +14,5 @@ func SetUp(icon: Texture2D, count: int, upgrade: BaseUpgrade) -> void:
 	_myUpgrade = upgrade
 
 func UpdateCount(upgrade: BaseUpgrade, stacks: int) -> void:
-	if(upgrade == _myUpgrade):
+	if(upgrade.id == _myUpgrade.id):
 		CountText.text = str(stacks)
