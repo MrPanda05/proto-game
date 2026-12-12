@@ -12,7 +12,7 @@ var _currentDamageData: HitInfo
 var _enemyMask: int
 
 
-@abstract func Attack(dir: Vector2) -> void
+@abstract func Attack(dir: Vector2, maxPierce:int) -> void
 @abstract func MoveWeapon(targetPos: Vector2)-> void
 
 
@@ -27,10 +27,10 @@ func CanAttack() -> bool:
 
 
 # Player uses this; enemies call Attack() directly and manage timing themselves.
-func TryAttack(dir: Vector2) -> bool:
+func TryAttack(dir: Vector2, maxPierce: int = 1) -> bool:
 	if !CanAttack():
 		return false
-	Attack(dir)
+	Attack(dir, maxPierce)
 	_nextAttackMsec = Time.get_ticks_msec() + int(_cooldown * 1000.0)
 	return true
 

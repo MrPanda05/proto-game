@@ -2,7 +2,7 @@ class_name Shooter
 extends BaseWeapon
 
 
-func Attack(dir: Vector2) -> void:
+func Attack(dir: Vector2, maxPierce: int) -> void:
 	if BulletScene == null:
 		printerr("BulletScene is null, fix it!")
 		return
@@ -11,6 +11,7 @@ func Attack(dir: Vector2) -> void:
 	bullet.SetUp(_enemyMask, _currentDamageData)
 	bullet.global_position = _bulletExitPoint.global_position
 	bullet.Move(dir.normalized())
+	bullet.maxHitCount = maxPierce
 
 
 func MoveWeapon(targetPos: Vector2) -> void:

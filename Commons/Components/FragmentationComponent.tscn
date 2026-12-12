@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cl4klaur6r5ue"]
+
+[ext_resource type="Script" uid="uid://5y3pvgb23mfr" path="res://Commons/Components/FragmentationComponent.gd" id="1_kx41l"]
+[ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="2_7egdw"]
+
+[node name="FragmentationComponent" type="Node2D" unique_id=693016818]
+script = ExtResource("1_kx41l")
+projectile = ExtResource("2_7egdw")
+baseDamage = 1.0

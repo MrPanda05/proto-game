@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var _rerollButton: RerollButton = $Panel/PanelContainer/HBoxContainer/RerollButton
 var _allUpgrades: Array[UpgradeBox]
 @export var _upgradeResource: Array[BaseUpgrade]
+@export var _costToRerell: bool = true
 
 func _ready() -> void:
 	if(_waveManager == null): return
@@ -63,9 +64,12 @@ func UpgradedPicked(upgrade: BaseUpgrade) -> void:
 	visible = false
 
 func RedoUpgrade() -> void:
-	print("Get other upgrades")
+	if(!_costToRerell):
+		RollUpgrades()
+		return
+	if(GameManager.totalCoins < 5): return
 	RollUpgrades()
-	pass
+	GameManager.ConsumeCoins(5)
 
 func FindUpgradeCards() -> void:
 	if(_allUpgrades.size() != 0):

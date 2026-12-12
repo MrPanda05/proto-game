@@ -1,7 +1,15 @@
 @abstract
 class_name BaseUpgrade
 extends Resource
-
+enum ApplyToWho { 
+	## None gets it
+	None, 
+	## Everyone gets its
+	Both, 
+	## Only Player gets it
+	Player, 
+	## Only enemy gets it
+	Enemy}
 ## Ideia is that upgrades will get the entity, search for things or add stuff to it
 @export var icon: Texture2D
 @export var upgradeName: String
@@ -13,6 +21,9 @@ extends Resource
 @export var evolution: BaseUpgrade
 @export var evolveAtStacks: int = 0
 @export var stackIncrease: int = 1
+
+## Who does AddComponent is for, the ones calling it decides based on this
+@export var WhoToApplyComponent: ApplyToWho
 
 ## Tries to modify the stats of the entity
 @abstract func ApplyUpgradeStats(entity: Node2D) -> void

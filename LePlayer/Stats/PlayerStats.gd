@@ -1,6 +1,10 @@
 class_name PlayerStats
 extends BaseStats
 
+@export var maxPierce: int = 3:
+	set(value):
+		critChance = value
+		emit_changed()
 @export var critChance: float = 0:
 	set(value):
 		critChance = value

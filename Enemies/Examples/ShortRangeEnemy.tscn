@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="4_ttgcc"]
 [ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="5_aafn1"]
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="6_yvb62"]
-[ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="7_1rlg2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ok3rj"]
 radius = 13.0
@@ -55,24 +54,3 @@ script = ExtResource("5_aafn1")
 
 [node name="OffScreenState" type="Node" parent="Brain" index="2" unique_id=202057405]
 script = ExtResource("6_yvb62")
-
-[node name="DebugHealth" type="Label" parent="." index="8" unique_id=1086677359]
-offset_left = 18.0
-offset_top = 86.0
-offset_right = 58.0
-offset_bottom = 109.0
-rotation = 3.1415927
-
-[node name="DebugUI" type="CanvasLayer" parent="." index="9" unique_id=1668057269]
-follow_viewport_enabled = true
-
-[node name="Control" type="Control" parent="DebugUI" index="0" unique_id=1776827354 node_paths=PackedStringArray("_healthValues", "_healthComponent")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 127.0
-offset_top = -88.0
-offset_right = 167.0
-offset_bottom = -48.0
-script = ExtResource("7_1rlg2")
-_healthValues = NodePath("../../DebugHealth")
-_healthComponent = NodePath("../../HealthComponent")

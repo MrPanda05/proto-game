@@ -15,11 +15,6 @@ func _ready() -> void:
 
 func UpdateHealth() -> void:
 	if(_healthSlider != null):
-		_healthSlider.max_value = _healthComponent.maxHealth
-		_healthSlider.value = _healthComponent.currentHealth
+		_healthSlider.value = clampf(_healthComponent.currentHealth/_healthComponent.maxHealth, 0, 100) * 100
 	if(_healthValues != null):
 		_healthValues.text = "%d/%d" % [int(_healthComponent.currentHealth),int(_healthComponent.maxHealth)]
-
-
-func _process(delta: float) -> void:
-	UpdateHealth()

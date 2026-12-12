@@ -74,8 +74,9 @@ func _physics_process(_delta: float) -> void:
 	queue_redraw()
 	apply_central_force((desiredVelocity - linear_velocity) * Data.steerStrength * mass)
 	if(_wand != null && _canAttack):
-		_wand.Attack(target.global_position - global_position)
-		AfterAttack()
+		_wand.Attack(target.global_position - global_position, 1)
+		_anim.play("OnHit")
+		await AfterAttack()
 
 
 func AfterAttack() -> void:

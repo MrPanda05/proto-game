@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="3_d107h"]
 [ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="4_7bmon"]
 [ext_resource type="Resource" uid="uid://ddx5xekklev4l" path="res://Enemies/Stats/TestEnemy.tres" id="4_ef8el"]
-[ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="5_6fwj5"]
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="6_46q26"]
 [ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="6_76gp1"]
 [ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="8_7bmon"]
@@ -14,7 +13,7 @@
 [node name="TestEnemyRigid" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_hh4sj")]
 Data = NodePath("EnemyStatsComponents")
 
-[node name="Sprite2D" parent="." index="0" unique_id=29351939]
+[node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
 scale = Vector2(0.16406249, 1)
 texture = ExtResource("2_tx035")
 
@@ -34,34 +33,10 @@ script = ExtResource("6_46q26")
 [node name="HurtboxComponent" parent="." index="4" unique_id=995218557]
 collision_layer = 2
 
-[node name="HitboxComponent" parent="." index="5" unique_id=709588686]
-collision_layer = 0
-
 [node name="EnemyStatsComponents" parent="." index="6" unique_id=643283664]
 referenceStats = ExtResource("4_ef8el")
 
-[node name="DebugHealth" type="Label" parent="." index="7" unique_id=1884231501]
-offset_left = 18.0
-offset_top = 86.0
-offset_right = 58.0
-offset_bottom = 109.0
-rotation = 3.1415927
-
-[node name="DebugUI" type="CanvasLayer" parent="." index="8" unique_id=1497489886]
-follow_viewport_enabled = true
-
-[node name="Control" type="Control" parent="DebugUI" index="0" unique_id=226419830 node_paths=PackedStringArray("_healthValues", "_healthComponent")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 127.0
-offset_top = -88.0
-offset_right = 167.0
-offset_bottom = -48.0
-script = ExtResource("5_6fwj5")
-_healthValues = NodePath("../../DebugHealth")
-_healthComponent = NodePath("../../HealthComponent")
-
-[node name="Shooter" parent="." index="9" unique_id=806875647 instance=ExtResource("6_76gp1")]
+[node name="Shooter" parent="." index="7" unique_id=806875647 instance=ExtResource("6_76gp1")]
 BulletScene = ExtResource("8_7bmon")
 
 [node name="WandVisual" parent="Shooter" index="0" unique_id=1589346860]

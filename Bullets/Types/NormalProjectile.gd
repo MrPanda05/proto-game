@@ -14,8 +14,10 @@ func OnContact(hurt: HurtboxComponent) -> void:
 			queue_free()
 		pass
 	else:
+		## Enemy will have nothing anyways
 		for i:BaseUpgrade in hitData.Upgrades:
-			i.AddComponent(hurt.get_parent())
+			if(i.WhoToApplyComponent == i.ApplyToWho.Enemy):
+				i.AddComponent(hurt.get_parent())
 		hurt.DoDamage(hitData)
 		var hitEffect: ParticlePlayer = _hitEffect.instantiate() as ParticlePlayer
 		get_tree().root.add_child(hitEffect)

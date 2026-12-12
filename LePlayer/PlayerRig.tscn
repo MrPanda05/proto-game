@@ -121,6 +121,9 @@ _data = {
 &"RESET": SubResource("Animation_gjxdp")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgtjl"]
+size = Vector2(48, 96)
+
 [node name="PlayerRig" type="RigidBody2D" unique_id=459224005 groups=["Player"]]
 collision_layer = 4
 collision_mask = 35
@@ -185,8 +188,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_v4b04")
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("8_2yrgb")
-max_value = 10.0
-value = 10.0
+value = 50.0
 editable = false
 
 [node name="Label" type="Label" parent="PlayerUI/UI/HealthContainer/PanelContainer/HSlider" unique_id=559206450]
@@ -253,4 +255,13 @@ libraries/ = SubResource("AnimationLibrary_4bqjn")
 [node name="PlayerHurtAnim" type="AnimationPlayer" parent="." unique_id=1414329017]
 libraries/ = SubResource("AnimationLibrary_66m85")
 
+[node name="PickUpArea" type="Area2D" parent="." unique_id=1658772313]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpArea" unique_id=431463099]
+shape = SubResource("RectangleShape2D_mgtjl")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
 [connection signal="ready" from="." to="." method="OnStart"]
+[connection signal="area_entered" from="PickUpArea" to="." method="OnPickUpAreaAreaEntered"]

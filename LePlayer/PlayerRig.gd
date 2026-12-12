@@ -4,6 +4,7 @@ extends RigidBody2D
 enum States { PAUSED, PLAYING, DEAD }
 
 @export var playerStates: States
+@export var _healthScaling: ScalingFactor
 @onready var Wand: BaseWeapon = $Shooter
 @onready var Stats: PlayerStatsComponent = $PlayerStatsComponent
 @onready var HealthComp: HealthComponent = $HealthComponent
@@ -72,9 +73,14 @@ func PausePlayer() -> void:
 
 func ReturnPlayer(upgrade: BaseUpgrade) -> void:
 	upgrade.ApplyUpgradeStats(self)
+	if(upgrade.WhoToApplyComponent == upgrade.ApplyToWho.Player):
+		upgrade.AddComponent(self)
 	#Create something that will generate the correct hitinfo
 	var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
+	Stats.SetMaxHealth(Stats.maxHealth + 4)
+	HealthComp.SetUp(Stats.maxHealth)
+	HealthComp.Heal(4)
 	playerStates = States.PLAYING
 
 func PlayerDeath() -> void:
@@ -126,7 +132,7 @@ func HandleWand() -> void:
 	if(_autoShoot || _shootInput):
 		var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 		Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
-		Wand.TryAttack(dir)
+		Wand.TryAttack(dir, Stats.maxPierce)
 
 func Movement(state: PhysicsDirectBodyState2D) -> void:
 	var vel : Vector2 = state.linear_velocity
@@ -180,3 +186,9 @@ func OnStart() -> void:
 	#Create something that will generate the correct hitinfo
 	var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 	Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))
+
+
+func OnPickUpAreaAreaEntered(area: Area2D) -> void:
+	var pickup: BasePickup = area as BasePickup
+	if(pickup != null):
+		pickup.OnPickUp()

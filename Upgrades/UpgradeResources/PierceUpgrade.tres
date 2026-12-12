@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PierceUpgrade" format=3 uid="uid://drfdfmcnkaolh"]
+
+[ext_resource type="Script" uid="uid://be4g1pq5wv06f" path="res://Upgrades/PierceUpgrade.gd" id="1_062nt"]
+
+[resource]
+script = ExtResource("1_062nt")
+value = 1
+upgradeName = "Pierce"
+upgradeDescription = "Bullets now pierce more"
+id = &"11"
+metadata/_custom_type_script = "uid://be4g1pq5wv06f"

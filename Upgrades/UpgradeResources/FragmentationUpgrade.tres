@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FragmentationUpdate" format=3 uid="uid://ccki2c31gmfms"]
+
+[ext_resource type="PackedScene" uid="uid://cl4klaur6r5ue" path="res://Commons/Components/FragmentationComponent.tscn" id="1_rj1lo"]
+[ext_resource type="Script" uid="uid://c3c8l8swhca2e" path="res://Upgrades/FragmentationUpgrade.gd" id="1_s8qah"]
+
+[resource]
+script = ExtResource("1_s8qah")
+FragmentationNode = ExtResource("1_rj1lo")
+upgradeName = "Fragmentation"
+upgradeDescription = "Explode"
+rarity = 2
+id = &"10"
+evolveAtStacks = 10
+stackIncrease = 3
+WhoToApplyComponent = 3
+metadata/_custom_type_script = "uid://c3c8l8swhca2e"

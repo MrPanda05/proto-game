@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_uiyru")
 enemy_path = "uid://bvonhj64lbfle"
-price = 10
+price = 20
 minWave = 5
 maxWave = -1
 sprite = ExtResource("2_bvkfd")

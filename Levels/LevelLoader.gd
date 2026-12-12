@@ -5,6 +5,10 @@ extends Node2D
 func _ready() -> void:
 	GameManager.GameEventBus.OnGameStart.emit()
 	GameManager.OnStateChanged.connect(CheckGlobalState)
+	GameManager.FindPlayer()
+
+func _exit_tree() -> void:
+	GameManager.ResetStates()
 
 func CheckGlobalState() -> void:
 	if(GameManager.CurrentState == GameManager.States.GAMEOVER):

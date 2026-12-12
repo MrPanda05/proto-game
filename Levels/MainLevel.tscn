@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://c8ovmcyb4yw73" path="res://Levels/Grounds/Ground3.tscn" id="8_gkx6n"]
 [ext_resource type="PackedScene" uid="uid://gn0y857eklld" path="res://Spawners/EnemyDeathParticleSpawner.tscn" id="9_774x7"]
 [ext_resource type="PackedScene" uid="uid://blmo4jivjirck" path="res://Levels/Grounds/Ground4.tscn" id="9_ndu1b"]
+[ext_resource type="Script" uid="uid://fyy8ictv34p8" path="res://Levels/UI/GoldCount.gd" id="13_ndu1b"]
+[ext_resource type="Texture2D" uid="uid://dvqhqgyw8j3j8" path="res://Upgrades/UpgradeImages/coin.png" id="14_385d4"]
+[ext_resource type="PackedScene" uid="uid://51reox6vt2ah" path="res://Pickups/Gold.tscn" id="15_gkx6n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kv5fy"]
 texture = ExtResource("5_wa8mu")
@@ -44,7 +47,7 @@ metadata/_edit_lock_ = true
 position = Vector2(944, 300)
 
 [node name="PlayerRig" parent="." unique_id=459224005 instance=ExtResource("2_vo7st")]
-position = Vector2(974, 931)
+position = Vector2(936, 936)
 collision_priority = 2.0
 
 [node name="WaveManager" parent="." unique_id=664645533 instance=ExtResource("3_7ugy3")]
@@ -56,6 +59,7 @@ _spawnPoint = NodePath("../../SpawnPoint")
 
 [node name="UpgradeCanvas" parent="." unique_id=1014691260 instance=ExtResource("4_774x7")]
 visible = false
+_costToRerell = false
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1369614964]
 position = Vector2(1005, -1503)
@@ -81,21 +85,59 @@ zoom = Vector2(0.96, 0.96)
 
 [node name="LevelUI" type="CanvasLayer" parent="." unique_id=286711399]
 
-[node name="RoundCoutn" type="Label" parent="LevelUI" unique_id=603532677]
+[node name="MarginContainer" type="MarginContainer" parent="LevelUI" unique_id=1448778349]
+custom_minimum_size = Vector2(100, 0)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -128.0
-offset_top = 40.0
-offset_right = -63.0
-offset_bottom = 63.0
+offset_left = -125.0
+offset_bottom = 125.0
 grow_horizontal = 0
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelUI/MarginContainer" unique_id=1467502896]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="LevelUI/MarginContainer/VBoxContainer" unique_id=1427829108]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="RoundCoutn" type="Label" parent="LevelUI/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=603532677]
+layout_mode = 2
 theme_override_font_sizes/font_size = 35
-text = "2321132"
+text = "1"
+horizontal_alignment = 1
 script = ExtResource("7_vo7st")
+
+[node name="Control" type="Control" parent="LevelUI/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=345300538]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LevelUI/MarginContainer/VBoxContainer" unique_id=586712858]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="GoldCount" type="Label" parent="LevelUI/MarginContainer/VBoxContainer/HBoxContainer" unique_id=692301454]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 35
+text = "99"
+script = ExtResource("13_ndu1b")
+
+[node name="TextureRect" type="TextureRect" parent="LevelUI/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1293113165]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("14_385d4")
 
 [node name="DamagePopOffSpawner" parent="." unique_id=1861598649 instance=ExtResource("8_7ugy3")]
 
 [node name="EnemyDeathParticleSpawner" parent="." unique_id=1021049842 instance=ExtResource("9_774x7")]
+goldPickUp = ExtResource("15_gkx6n")
 
 [editable path="WaveManager"]

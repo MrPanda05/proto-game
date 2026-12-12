@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="3_vfjsi"]
 [ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="4_q708k"]
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="5_hmw55"]
-[ext_resource type="Script" uid="uid://cckfpfxh6pi5u" path="res://Commons/UI/HealthUI.gd" id="6_4yf1s"]
 [ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="7_l7cfo"]
 [ext_resource type="PackedScene" uid="uid://jumgl72qfio8" path="res://Bullets/Types/EnemyProjectile.tscn" id="10_vfjsi"]
 
@@ -61,28 +60,7 @@ script = ExtResource("4_q708k")
 [node name="OffScreenState" type="Node" parent="Brain" index="2" unique_id=202057405]
 script = ExtResource("5_hmw55")
 
-[node name="DebugHealth" type="Label" parent="." index="8" unique_id=1086677359]
-offset_left = 18.0
-offset_top = 86.0
-offset_right = 58.0
-offset_bottom = 109.0
-rotation = 3.1415927
-
-[node name="DebugUI" type="CanvasLayer" parent="." index="9" unique_id=1668057269]
-follow_viewport_enabled = true
-
-[node name="Control" type="Control" parent="DebugUI" index="0" unique_id=1776827354 node_paths=PackedStringArray("_healthValues", "_healthComponent")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 127.0
-offset_top = -88.0
-offset_right = 167.0
-offset_bottom = -48.0
-script = ExtResource("6_4yf1s")
-_healthValues = NodePath("../../DebugHealth")
-_healthComponent = NodePath("../../HealthComponent")
-
-[node name="Shooter" parent="." index="10" unique_id=806875647 instance=ExtResource("7_l7cfo")]
+[node name="Shooter" parent="." index="8" unique_id=806875647 instance=ExtResource("7_l7cfo")]
 BulletScene = ExtResource("10_vfjsi")
 
 [node name="WandVisual" parent="Shooter" index="0" unique_id=1589346860]

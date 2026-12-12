@@ -15,4 +15,5 @@ rarity = 2
 id = &"6"
 evolution = ExtResource("2_3rx4n")
 evolveAtStacks = 2
+WhoToApplyComponent = 3
 metadata/_custom_type_script = "uid://crmabqvaqbjei"

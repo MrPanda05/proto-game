@@ -12,7 +12,6 @@ var _controlNode: Control
 
 func _ready() -> void:
 	_controlNode = get_parent() as Control
-	print(_controlNode)
 	_controlNode.offset_transform_enabled = true
 	_controlNode.mouse_entered.connect(OnMouseEnter)
 	_controlNode.mouse_exited.connect(OnMouseExit)

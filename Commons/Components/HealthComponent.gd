@@ -17,6 +17,10 @@ func SetUp(newMaxHealth: float, recoverHealth: bool = false) -> void:
 		currentHealth = maxHealth
 		OnHealthChanged.emit()
 
+func Heal(amount: float)-> void:
+	if(isDead): return
+	currentHealth = clamp(currentHealth + amount, 0, maxHealth)
+	OnHealthChanged.emit()
 
 func TakeDamage(damage: float) -> void:
 	if(isDead): return

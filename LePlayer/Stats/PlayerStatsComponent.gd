@@ -1,6 +1,7 @@
 class_name PlayerStatsComponent
 extends StatsComponent
 
+var maxPierce: int = 0
 var critChance: float = 0
 var superCritChance: float = 0
 var critDamageMultiplier: float = 0
@@ -25,9 +26,14 @@ func _ApplyStats(stats: BaseStats) -> void:
 	maxJumps = playerStats.maxJumps
 	jumpToPeak = playerStats.jumpToPeak
 	jumpTimeToGround = playerStats.jumpTimeToGround
+	maxPierce = playerStats.maxPierce
 
 
 # --- Setters (emit the base class signal onChanged) ---
+
+func SetMaxPierce(value: int) -> void:
+	maxPierce = value
+	onChanged.emit()
 
 func SetCritChance(value: float) -> void:
 	critChance = value

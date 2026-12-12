@@ -8,3 +8,5 @@ signal OnGameOver
 signal OnWaveStarted(currentWave: int)
 signal OnWaveEnded
 signal OnUpgradePicked(upgrade: BaseUpgrade)
+signal OnCoinPickUp
+signal OnCoinUpdated
