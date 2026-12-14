@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="CrictDamageUpgrade" format=3 uid="uid://d0s8a0ciku6fg"]
 
 [ext_resource type="Script" uid="uid://bml146q8yqx31" path="res://Upgrades/CrictDamageUpgrade.gd" id="1_84u11"]
+[ext_resource type="Texture2D" uid="uid://cr0y4v2x73dhp" path="res://Upgrades/UpgradeImages/critDamageUpgrade.png" id="1_ki5jo"]
 
 [resource]
 script = ExtResource("1_84u11")
 value = 2.0
+icon = ExtResource("1_ki5jo")
 upgradeName = "Increase critical damage"
 upgradeDescription = "Increase critical damage"
 rarity = 1
