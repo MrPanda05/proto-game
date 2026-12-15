@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://cl4klaur6r5ue" path="res://Commons/Components/FragmentationComponent.tscn" id="1_rj1lo"]
 [ext_resource type="Script" uid="uid://c3c8l8swhca2e" path="res://Upgrades/FragmentationUpgrade.gd" id="1_s8qah"]
+[ext_resource type="Texture2D" uid="uid://bi3fims74ls2u" path="res://Upgrades/UpgradeImages/fragmentationUpgrade.png" id="2_srafs"]
 
 [resource]
 script = ExtResource("1_s8qah")
 FragmentationNode = ExtResource("1_rj1lo")
+icon = ExtResource("2_srafs")
 upgradeName = "Fragmentation"
-upgradeDescription = "Explode"
+upgradeDescription = "When killed, enemies release 3 weaker projectiles"
 rarity = 2
 id = &"10"
 evolveAtStacks = 10

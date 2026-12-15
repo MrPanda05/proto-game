@@ -73,6 +73,7 @@ dfdfdsfsdf
 
 sdfsdfsdfsdf"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [connection signal="mouse_entered" from="." to="." method="OnMouseEntered"]
 [connection signal="mouse_exited" from="." to="." method="OnMouseExited"]
