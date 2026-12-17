@@ -15,6 +15,7 @@ enum States { PAUSED, PLAYING, DEAD }
 @onready var _playWalkAnim: AnimationPlayer = $PlayerWalkAnim
 @onready var _playHurtAnim: AnimationPlayer = $PlayerHurtAnim
 @export var _hurtsfx: AudioStream
+@export var _pauseScreen: PauseLayer
 
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
@@ -30,6 +31,7 @@ var _isOnOneWay: bool = false
 var _hasPressedDown: bool = false
 var _autoShoot: bool = false
 var _shootInput: bool = false
+var _pauseInput: bool = false
 
 const ONE_WAY_LAYER : int = 6
 const FLOOR_DOT : float = 0.7   # how upward a contact normal must be to count as floor
@@ -51,9 +53,15 @@ func _ready() -> void:
 	Stats.onChanged.connect(RecomputeJump)
 	GameManager.GameEventBus.OnWaveEnded.connect(PausePlayer)
 	GameManager.GameEventBus.OnUpgradePicked.connect(ReturnPlayer)
+	GameManager.OnStateChanged.connect(CheckGlobalState)
 	HealthComp.OnDeath.connect(PlayerDeath)
 	hurtbox.OnHit.connect(OnDamageTaken)
-	
+
+func CheckGlobalState() -> void:
+	if(GameManager.CurrentState == GameManager.States.PAUSED):
+		PausePlayer()
+	elif (GameManager.CurrentState == GameManager.States.PLAYING):
+		playerStates = States.PLAYING
 
 func OnDamageTaken(hitdata: HitInfo) -> void:
 	#HealthComp.TakeDamage(hitdata.damage)
@@ -115,13 +123,21 @@ func HandleOneWays() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	_pauseInput = Input.is_action_just_pressed("Pause")
 	match playerStates:
 		States.PLAYING:
 			GarderInputs()
 			HandleOneWays()
 			HandleWand()
+			if(_pauseInput && GameManager.CurrentState != GameManager.States.UPGRADE):
+				_pauseInput = false
+				_pauseScreen.Enable()
 			pass
 		States.PAUSED:
+			if(_pauseInput && GameManager.CurrentState != GameManager.States.UPGRADE):
+				GameManager.UnPauseGame()
+				_pauseInput = false
+				_pauseScreen.Disable()
 			pass
 		States.DEAD:
 			pass

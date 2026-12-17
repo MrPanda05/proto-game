@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://fyy8ictv34p8" path="res://Levels/UI/GoldCount.gd" id="13_ndu1b"]
 [ext_resource type="Texture2D" uid="uid://dvqhqgyw8j3j8" path="res://Upgrades/UpgradeImages/coin.png" id="14_385d4"]
 [ext_resource type="PackedScene" uid="uid://51reox6vt2ah" path="res://Pickups/Gold.tscn" id="15_gkx6n"]
+[ext_resource type="Script" uid="uid://m60qdhojpwmi" path="res://Levels/UI/PauseLayer.gd" id="18_dquol"]
+[ext_resource type="PackedScene" uid="uid://g0h0nhjb1m3y" path="res://Levels/Settings.tscn" id="18_i24ni"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kv5fy"]
 texture = ExtResource("5_wa8mu")
@@ -46,9 +48,10 @@ metadata/_edit_lock_ = true
 [node name="Marker2D" type="Marker2D" parent="." unique_id=198378880]
 position = Vector2(944, 300)
 
-[node name="PlayerRig" parent="." unique_id=459224005 instance=ExtResource("2_vo7st")]
+[node name="PlayerRig" parent="." unique_id=459224005 node_paths=PackedStringArray("_pauseScreen") instance=ExtResource("2_vo7st")]
 position = Vector2(936, 936)
 collision_priority = 2.0
+_pauseScreen = NodePath("../PauseLayer")
 
 [node name="WaveManager" parent="." unique_id=664645533 instance=ExtResource("3_7ugy3")]
 position = Vector2(951, 298)
@@ -59,7 +62,6 @@ _spawnPoint = NodePath("../../SpawnPoint")
 
 [node name="UpgradeCanvas" parent="." unique_id=1014691260 instance=ExtResource("4_774x7")]
 visible = false
-_costToRerell = false
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1369614964]
 position = Vector2(1005, -1503)
@@ -140,4 +142,13 @@ texture = ExtResource("14_385d4")
 [node name="EnemyDeathParticleSpawner" parent="." unique_id=1021049842 instance=ExtResource("9_774x7")]
 goldPickUp = ExtResource("15_gkx6n")
 
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=2089341144]
+script = ExtResource("18_dquol")
+
+[node name="Settings" parent="PauseLayer" unique_id=1561076785 instance=ExtResource("18_i24ni")]
+
+[node name="ExitPanelButton" parent="PauseLayer/Settings" index="1" unique_id=1131028165]
+visible = false
+
 [editable path="WaveManager"]
+[editable path="PauseLayer/Settings"]

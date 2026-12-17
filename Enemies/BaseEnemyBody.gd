@@ -24,7 +24,7 @@ var _wand: BaseWeapon
 @export var _contactScaling : ScalingFactor
 @export var deathFX: AudioStream
 @export var hurtFX: AudioStream
-
+var _isPaused: bool
 signal OnDeath
 
 
@@ -70,10 +70,19 @@ func _ready() -> void:
 	
 	_visual.texture = Data.sprite
 	_wand = get_node_or_null("Shooter")
+	GameManager.OnStateChanged.connect(CheckGlobalState)
 	
-	AfterAttack()
+	await AfterAttack()
+
+func CheckGlobalState() -> void:
+	if(GameManager.CurrentState == GameManager.States.PAUSED):
+		_isPaused = true
+	elif (GameManager.CurrentState == GameManager.States.PLAYING):
+		_isPaused = false
+
 
 func _physics_process(_delta: float) -> void:
+	if(_isPaused): return
 	queue_redraw()
 	apply_central_force((desiredVelocity - linear_velocity) * Data.steerStrength * mass)
 	if(_wand != null && _canAttack):
@@ -89,6 +98,7 @@ func AfterAttack() -> void:
 	_canAttack = true
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if(_isPaused): return
 	if (target != null):
 		var wanted : float= (target.global_position - state.transform.origin).angle() + PI / 2
 		_angle = lerp_angle(_angle, wanted, clampf(Data.turnSpeed * state.step, 0.0, 1.0))

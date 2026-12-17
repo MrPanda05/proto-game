@@ -23,6 +23,12 @@ func ResetStates() -> void:
 	totalCoins = 0
 	CurrentPlayer = null
 
+func PauseGame() -> void:
+	ChangeState(States.PAUSED)
+
+func UnPauseGame() -> void:
+	ChangeState(States.PLAYING)
+
 func _ready() -> void:
 	GameEventBus.OnCoinPickUp.connect(HandleCoins)
 
