@@ -5,6 +5,7 @@ extends Node2D
 @export var _weaponVisual: Sprite2D
 @export var _bulletExitPoint: Node2D
 @export var BulletScene: PackedScene
+@export var shootSfx: AudioStream
 
 var _cooldown: float = 0.0          # seconds between attacks
 var _nextAttackMsec: int = 0

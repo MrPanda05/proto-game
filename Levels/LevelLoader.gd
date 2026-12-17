@@ -6,6 +6,7 @@ func _ready() -> void:
 	GameManager.GameEventBus.OnGameStart.emit()
 	GameManager.OnStateChanged.connect(CheckGlobalState)
 	GameManager.FindPlayer()
+	GameManager.PlayerMusic.PlayGamePlayuMusic()
 
 func _exit_tree() -> void:
 	GameManager.ResetStates()

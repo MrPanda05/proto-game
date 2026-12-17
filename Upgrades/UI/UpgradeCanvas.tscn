@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b02jmc3vrje8k" path="res://Upgrades/UI/UpgradeCanvas.gd" id="1_nb66i"]
 [ext_resource type="PackedScene" uid="uid://d033mn56a3j5k" path="res://Upgrades/UI/UpgradeBox.tscn" id="2_6y0dh"]
+[ext_resource type="AudioStream" uid="uid://bxu7g2rmyi2hw" path="res://SFX/synth.wav" id="2_am2ik"]
 [ext_resource type="PackedScene" uid="uid://bm1suo0cbvpym" path="res://Upgrades/UI/RerollButton.tscn" id="3_5ivdn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ivdn"]
@@ -12,6 +13,7 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="UpgradeCanvas" type="CanvasLayer" unique_id=1014691260]
 script = ExtResource("1_nb66i")
+_showUpgradesfx = ExtResource("2_am2ik")
 
 [node name="Panel" type="Panel" parent="." unique_id=966017931]
 anchors_preset = -1

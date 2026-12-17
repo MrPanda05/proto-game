@@ -8,7 +8,11 @@ extends MarginContainer
 
 func _ready() -> void:
 	_audioLabel.text = audioBus
+	OnHSliderValueChanged(_slideAudio.value)
 
 
 func OnHSliderValueChanged(value: float) -> void:
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(audioBus), linear_to_db(value))
+	var idx :int = AudioServer.get_bus_index(audioBus)
+	var linear : float = value / 100.0
+	AudioServer.set_bus_mute(idx, is_zero_approx(linear))
+	AudioServer.set_bus_volume_db(idx, linear_to_db(linear))

@@ -58,11 +58,14 @@ vertical_alignment = 1
 
 [node name="VolumeSettings" parent="SettingsPanel/MarginContainer/VBoxContainer" unique_id=258065675 instance=ExtResource("1_hc47e")]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="Configs" parent="SettingsPanel/MarginContainer/VBoxContainer" unique_id=1783368490 instance=ExtResource("2_d8wxi")]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="GameplaySettings" parent="SettingsPanel/MarginContainer/VBoxContainer" unique_id=1931388285 instance=ExtResource("3_j1w36")]
+visible = false
 layout_mode = 2
 
 [node name="ExitPanelButton" type="Button" parent="." unique_id=1131028165 node_paths=PackedStringArray("panel")]

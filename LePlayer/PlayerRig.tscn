@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bfgfj5twuedkn" path="res://LePlayer/PlayerRig.gd" id="1_je4v8"]
 [ext_resource type="Texture2D" uid="uid://b42lwkq7agb6g" path="res://LePlayer/NEWNINJA2.png" id="2_0ax1n"]
+[ext_resource type="AudioStream" uid="uid://hwa1ey1ea81v" path="res://SFX/palyerhitHurt.wav" id="2_cgeb6"]
 [ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="3_rga63"]
 [ext_resource type="PackedScene" uid="uid://dvms0gd0no78a" path="res://Bullets/Types/NormalProjectile.tscn" id="4_0ax1n"]
 [ext_resource type="PackedScene" uid="uid://d0keqspt04wdy" path="res://LePlayer/Stats/PlayerStatsComponent.tscn" id="5_nkmgg"]
@@ -135,6 +136,7 @@ contact_monitor = true
 max_contacts_reported = 5
 script = ExtResource("1_je4v8")
 playerStates = 1
+_hurtsfx = ExtResource("2_cgeb6")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1049500892]
 scale = Vector2(1.548, 1.548)

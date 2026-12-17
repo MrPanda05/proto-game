@@ -12,6 +12,8 @@
 [ext_resource type="Resource" uid="uid://7hbhpjna2032" path="res://Enemies/Scaling/Instances/Slowscaling.tres" id="6_60t41"]
 [ext_resource type="PackedScene" uid="uid://m255xhaki02v" path="res://Commons/Components/IdentityComponent.tscn" id="7_1ve0s"]
 [ext_resource type="PackedScene" uid="uid://d1jwfyfsgd00b" path="res://Enemies/Stats/EnemyStatsComponents.tscn" id="7_woc7i"]
+[ext_resource type="AudioStream" uid="uid://cl3m7nudkudgq" path="res://SFX/enemyDeath.wav" id="7_yr202"]
+[ext_resource type="AudioStream" uid="uid://b13wtqa5sk7r0" path="res://SFX/hitHurt.wav" id="8_8v62u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oxnru"]
 friction = 0.0
@@ -78,6 +80,8 @@ enemyDeathEvent = ExtResource("3_8rypc")
 _healingScaling = ExtResource("4_60t41")
 _damageScaling = ExtResource("4_wk5kw")
 _contactScaling = ExtResource("6_60t41")
+deathFX = ExtResource("7_yr202")
+hurtFX = ExtResource("8_8v62u")
 
 [node name="VisualHelper" type="Node2D" parent="." unique_id=1278175652]
 

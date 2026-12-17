@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dky4ihv02gank"]
 
 [ext_resource type="Script" uid="uid://bi8gifh4e3owr" path="res://Levels/UI/DeathCanvas.gd" id="1_7qet7"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qet7"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[ext_resource type="Theme" uid="uid://bkwktud3krg0m" path="res://Themes/blackcard.tres" id="2_kj2bw"]
+[ext_resource type="Theme" uid="uid://hcjkn6wr6rtj" path="res://Themes/BasicButton.tres" id="3_xap15"]
+[ext_resource type="PackedScene" uid="uid://dyxt1l61al6ej" path="res://VFX/ButtonHoverEffect.tscn" id="4_5k5fe"]
 
 [node name="DeathCanvas" type="CanvasLayer" unique_id=1628252799]
 process_mode = 3
@@ -19,7 +19,7 @@ offset_right = -50.0
 offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7qet7")
+theme = ExtResource("2_kj2bw")
 
 [node name="PanelContainer" type="PanelContainer" parent="Panel" unique_id=1274993714]
 layout_mode = 1
@@ -49,12 +49,18 @@ alignment = 1
 [node name="RetryButton" type="Button" parent="Panel/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1947368150]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+theme = ExtResource("3_xap15")
 text = "Retry"
+
+[node name="ButtonHoverEffect" parent="Panel/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" unique_id=2140100347 instance=ExtResource("4_5k5fe")]
 
 [node name="QuitButton" type="Button" parent="Panel/PanelContainer/VBoxContainer/HBoxContainer" unique_id=482419671]
 custom_minimum_size = Vector2(250, 150)
 layout_mode = 2
+theme = ExtResource("3_xap15")
 text = "Quit"
+
+[node name="ButtonHoverEffect" parent="Panel/PanelContainer/VBoxContainer/HBoxContainer/QuitButton" unique_id=740510737 instance=ExtResource("4_5k5fe")]
 
 [connection signal="button_down" from="Panel/PanelContainer/VBoxContainer/HBoxContainer/RetryButton" to="." method="OnRetryButtonButtonDown"]
 [connection signal="button_down" from="Panel/PanelContainer/VBoxContainer/HBoxContainer/QuitButton" to="." method="OnQuitButtonButtonDown"]

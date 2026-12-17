@@ -7,6 +7,7 @@ extends CanvasLayer
 var _allUpgrades: Array[UpgradeBox]
 @export var _upgradeResource: Array[BaseUpgrade]
 @export var _costToRerell: bool = true
+@export var _showUpgradesfx: AudioStream
 
 func _ready() -> void:
 	if(_waveManager == null): return
@@ -19,6 +20,8 @@ func _ready() -> void:
 	FindUpgradeCards()
 
 func ShowUpgrades() -> void:
+	GameManager.PlayerMusic.Pause()
+	GameManager.SFXPlayer.Play(_showUpgradesfx)
 	RollUpgrades()
 	visible = true
 
@@ -59,6 +62,7 @@ func RollCardTier() -> int:
 	return randi_range(1, 100)
 
 func UpgradedPicked(upgrade: BaseUpgrade) -> void:
+	GameManager.PlayerMusic.Resume()
 	GameManager.RaiseUpgradeEvent(upgrade)
 	GameManager.CurrentState = GameManager.States.PLAYING
 	visible = false

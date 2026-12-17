@@ -9,6 +9,8 @@ signal OnStateChanged
 @export var CurrentState: States
 
 @onready var UpgradeHolder: PlayerUpgrades = $PlayerUpgrades
+@onready var PlayerMusic: MusicPlayer = $MusicPlayer
+@onready var SFXPlayer: AudioPlayer = $AudioPlayer
 
 var CurrentPlayer:PlayerRig
 

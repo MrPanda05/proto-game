@@ -14,6 +14,7 @@ enum States { PAUSED, PLAYING, DEAD }
 
 @onready var _playWalkAnim: AnimationPlayer = $PlayerWalkAnim
 @onready var _playHurtAnim: AnimationPlayer = $PlayerHurtAnim
+@export var _hurtsfx: AudioStream
 
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
@@ -57,6 +58,7 @@ func _ready() -> void:
 func OnDamageTaken(hitdata: HitInfo) -> void:
 	#HealthComp.TakeDamage(hitdata.damage)
 	HealthComp.TakeDamage(DefenseComp.DamageReduction(Stats.defense, hitdata.damage))
+	GameManager.SFXPlayer.Play(_hurtsfx, 0, randf_range(0.9, 1.1))
 	OnHit.emit(hitdata)
 	_playHurtAnim.stop()
 	_playHurtAnim.play("Hurt")

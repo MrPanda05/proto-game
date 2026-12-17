@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dvqhqgyw8j3j8" path="res://Upgrades/UpgradeImages/coin.png" id="1_gtwa6"]
 [ext_resource type="Script" uid="uid://ces8h0qqtm8tv" path="res://Pickups/GoldPickUp.gd" id="2_wx7yq"]
 [ext_resource type="PackedScene" uid="uid://d4aw8d3ddouk8" path="res://VFX/GoldTrailVariant.tscn" id="3_3is1v"]
+[ext_resource type="AudioStream" uid="uid://cpc14h362wcsx" path="res://SFX/pickupCoin.wav" id="4_4s8ho"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gtwa6"]
 
@@ -28,6 +29,7 @@ shape = SubResource("CircleShape2D_mgtjl")
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("2_wx7yq")
+pickUPFx = ExtResource("4_4s8ho")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=206535670]
 shape = SubResource("CircleShape2D_4usca")

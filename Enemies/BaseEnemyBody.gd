@@ -22,7 +22,8 @@ var _wand: BaseWeapon
 @export var _healingScaling : ScalingFactor
 @export var _damageScaling : ScalingFactor
 @export var _contactScaling : ScalingFactor
-
+@export var deathFX: AudioStream
+@export var hurtFX: AudioStream
 
 signal OnDeath
 
@@ -39,6 +40,7 @@ func OnHealthChanged() -> void:
 ## On enemy death
 func OnDied() -> void:
 	OnDeath.emit()
+	GameManager.SFXPlayer.Play(deathFX, 0, randf_range(0.9, 1.1))
 	enemyDeathEvent.OnEnemyDeath.emit(global_position)
 	SpriteShatter.Spawn(_visual, Vector2.UP)
 	queue_free()
@@ -46,6 +48,7 @@ func OnDied() -> void:
 func OnDamageTaken(hitData: HitInfo) -> void:
 	if(Brain.current_state.name == "OffScreenState"):
 		return
+	GameManager.SFXPlayer.Play(hurtFX, 0, randf_range(0.9, 1.1))
 	_anim.play("OnHit")
 	enemyDamageEvent.OnHit.emit(hitData, global_position)
 	_healthComponent.TakeDamage(hitData.damage)

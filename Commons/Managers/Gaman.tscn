@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://b247osyacv4tr" path="res://Commons/Managers/GameManagerController.gd" id="1_tpb48"]
 [ext_resource type="Resource" uid="uid://dotwxcwjq7id3" path="res://Commons/Managers/GameBus.tres" id="2_du5k3"]
 [ext_resource type="Script" uid="uid://b1s62ydgofx1q" path="res://Commons/Managers/PlayerUpgrades.gd" id="3_8wpa8"]
+[ext_resource type="Script" uid="uid://cc8fq0f20h18" path="res://Commons/Managers/MusicPlayer.gd" id="4_ai4m1"]
+[ext_resource type="AudioStream" uid="uid://dx5wy8ut26ump" path="res://SFX/mainmenu.wav" id="5_ycr6c"]
+[ext_resource type="AudioStream" uid="uid://dru70yiqlilan" path="res://SFX/gameplays.wav" id="6_uekup"]
+[ext_resource type="Script" uid="uid://bbopr7h3lnwhl" path="res://Commons/Managers/AudioPlayer.gd" id="7_uekup"]
 
 [node name="GameManagerController" type="Node" unique_id=1279892523]
 script = ExtResource("1_tpb48")
@@ -12,5 +16,21 @@ GameEventBus = ExtResource("2_du5k3")
 editor_description = "All players held upgrades"
 script = ExtResource("3_8wpa8")
 
-[node name="PlayerPickups" type="Node" parent="." unique_id=878929503]
+[node name="MusicPlayer" type="Node" parent="." unique_id=878929503 node_paths=PackedStringArray("currentMusic")]
 editor_description = "What weapon, hats player picked up"
+script = ExtResource("4_ai4m1")
+currentMusic = NodePath("AudioStreamPlayer")
+mainMenuMusic = ExtResource("5_ycr6c")
+gameplayMusic = ExtResource("6_uekup")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=1651239043]
+volume_db = 2.0
+bus = &"Music"
+
+[node name="AudioPlayer" type="Node" parent="." unique_id=689160661 node_paths=PackedStringArray("audioPlayer")]
+script = ExtResource("7_uekup")
+audioPlayer = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioPlayer" unique_id=1420245399]
+max_polyphony = 10
+bus = &"SFX"

@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dx01pdu4xek54"]
 
 [ext_resource type="Script" uid="uid://c4q8abllavwel" path="res://Weapons/Shooter.gd" id="1_eb6ym"]
+[ext_resource type="AudioStream" uid="uid://de7usbl4l8qwb" path="res://SFX/shoot.wav" id="2_457mo"]
 [ext_resource type="Texture2D" uid="uid://c3h1bbqs1p6ap" path="res://Weapons/shuriken_1.png" id="2_eb6ym"]
 
 [node name="Shooter" type="Node2D" unique_id=806875647 node_paths=PackedStringArray("_weaponVisual", "_bulletExitPoint")]
 script = ExtResource("1_eb6ym")
 _weaponVisual = NodePath("WandVisual")
 _bulletExitPoint = NodePath("WandVisual/Marker2D")
+shootSfx = ExtResource("2_457mo")
 
 [node name="WandVisual" type="Sprite2D" parent="." unique_id=1589346860]
 texture = ExtResource("2_eb6ym")
