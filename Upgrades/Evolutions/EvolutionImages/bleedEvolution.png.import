@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boytdavp8pof6"
-path="res://.godot/imported/bleedEvolution.png-4babf26318d0219b49dedeef62201b62.ctex"
+path="res://.godot/imported/bleedEvolution.png-b91b594d48721ac48d25e6b294eb48ab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Upgrades/UpgradeImages/bleedEvolution.png"
-dest_files=["res://.godot/imported/bleedEvolution.png-4babf26318d0219b49dedeef62201b62.ctex"]
+source_file="res://Upgrades/Evolutions/EvolutionImages/bleedEvolution.png"
+dest_files=["res://.godot/imported/bleedEvolution.png-b91b594d48721ac48d25e6b294eb48ab.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BleedEvolution" format=3 uid="uid://cdiae150mixto"]
 
-[ext_resource type="Texture2D" uid="uid://boytdavp8pof6" path="res://Upgrades/UpgradeImages/bleedEvolution.png" id="1_1nwea"]
+[ext_resource type="Texture2D" uid="uid://boytdavp8pof6" path="res://Upgrades/Evolutions/EvolutionImages/bleedEvolution.png" id="1_1nwea"]
 [ext_resource type="Script" uid="uid://ceqci5m6bvoxh" path="res://Upgrades/Evolutions/BleedEvolution.gd" id="1_u2pf4"]
 
 [resource]

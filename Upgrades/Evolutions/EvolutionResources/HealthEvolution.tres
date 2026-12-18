@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HealthEvolution" format=3 uid="uid://tkik8cpnm6bq"]
+
+[ext_resource type="Script" uid="uid://i2vic2e8fstt" path="res://Upgrades/Evolutions/HealthEvolution.gd" id="1_4hj18"]
+
+[resource]
+script = ExtResource("1_4hj18")
+upgradeName = "Health evolution"
+upgradeDescription = "Doubles your HP and doubles your size"
+metadata/_custom_type_script = "uid://ceqci5m6bvoxh"

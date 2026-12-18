@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="HealthUpgrade" format=3 uid="uid://t0maar1pfyns"]
 
 [ext_resource type="Texture2D" uid="uid://k35klxq3wmlc" path="res://Upgrades/UpgradeImages/health_upgrade_2.png" id="1_0eab2"]
+[ext_resource type="Resource" uid="uid://tkik8cpnm6bq" path="res://Upgrades/Evolutions/EvolutionResources/HealthEvolution.tres" id="1_af1qx"]
 [ext_resource type="Script" uid="uid://chspm2ncqxyjr" path="res://Upgrades/HealthUpgrade.gd" id="2_6nikc"]
 
 [resource]
@@ -10,4 +11,6 @@ icon = ExtResource("1_0eab2")
 upgradeName = "Health Upgrade"
 upgradeDescription = "Gains +10 max health"
 id = &"4"
+evolution = ExtResource("1_af1qx")
+evolveAtStacks = 1
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"
