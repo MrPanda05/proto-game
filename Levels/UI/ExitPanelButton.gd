@@ -8,3 +8,8 @@ func _ready() -> void:
 
 func OnButtonDown() -> void:
 	panel.visible = false
+
+
+func OnVisibilityChanged() -> void:
+	if(visible):
+		grab_focus()

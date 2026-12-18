@@ -17,6 +17,10 @@ enum States { PAUSED, PLAYING, DEAD }
 @export var _hurtsfx: AudioStream
 @export var _pauseScreen: PauseLayer
 
+@export var aimDistance: float = 200.0
+var _aimDir: Vector2 = Vector2.RIGHT
+var _usingStickAim: bool = false
+
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
 var _fallGravity: float = 0
@@ -32,6 +36,7 @@ var _hasPressedDown: bool = false
 var _autoShoot: bool = false
 var _shootInput: bool = false
 var _pauseInput: bool = false
+var _lastWarpPos: Vector2 = Vector2(1920/2, 1080/2)
 
 const ONE_WAY_LAYER : int = 6
 const FLOOR_DOT : float = 0.7   # how upward a contact normal must be to count as floor
@@ -132,21 +137,28 @@ func _physics_process(_delta: float) -> void:
 			if(_pauseInput && GameManager.CurrentState != GameManager.States.UPGRADE):
 				_pauseInput = false
 				_pauseScreen.Enable()
-			pass
 		States.PAUSED:
 			if(_pauseInput && GameManager.CurrentState != GameManager.States.UPGRADE):
 				GameManager.UnPauseGame()
 				_pauseInput = false
 				_pauseScreen.Disable()
-			pass
 		States.DEAD:
 			pass
 
+func MoveCursorWithStick() -> void:
+	var stick: Vector2 = Input.get_vector("AimLeft", "AimRight", "AimUp", "AimDown")
+	if stick == Vector2.ZERO:
+		return
+	var vp: Viewport = get_viewport()
+	var pos: Vector2 = vp.get_mouse_position() + stick * 700 * get_physics_process_delta_time()
+	vp.warp_mouse(pos.clamp(Vector2.ZERO, vp.get_visible_rect().size))
+
 
 func HandleWand() -> void:
-	var dir : Vector2 = get_global_mouse_position()
-	Wand.MoveWeapon(dir);
-	dir = dir - global_position
+	MoveCursorWithStick()
+	var target: Vector2 = get_global_mouse_position()
+	var dir: Vector2 = target - global_position
+	Wand.MoveWeapon(target);
 	if(_autoShoot || _shootInput):
 		var damageData: HitInfo = damageCalculator.CalculateDamage(Stats, GameManager.UpgradeHolder.Upgrades, self, null)
 		Wand.SetUpWeapon(Stats.fireRate/Stats.fireRatePercent, damageData, (1<<0)|(1<<1)|(1<<3))

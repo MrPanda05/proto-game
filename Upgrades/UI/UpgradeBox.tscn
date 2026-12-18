@@ -19,6 +19,8 @@ script = ExtResource("1_i8mk6")
 currentUpgrade = ExtResource("2_kh6bn")
 
 [node name="ButtonHoverEffect" parent="." unique_id=2140100347 instance=ExtResource("6_g3yuq")]
+alsoFocus = false
+manual = true
 
 [node name="Button" type="Button" parent="." unique_id=439964217]
 layout_mode = 2
@@ -66,6 +68,7 @@ texture = ExtResource("1_dr4oc")
 expand_mode = 1
 
 [node name="UpgradeDescriptioon" type="Label" parent="MarginContainer/VBoxContainer" unique_id=926379700]
+custom_maximum_size = Vector2(200, 300)
 layout_mode = 2
 size_flags_vertical = 6
 text = "Helosdfsdfsfsdfs
@@ -75,6 +78,8 @@ sdfsdfsdfsdf"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[connection signal="mouse_entered" from="." to="." method="OnMouseEntered"]
-[connection signal="mouse_exited" from="." to="." method="OnMouseExited"]
 [connection signal="button_down" from="Button" to="." method="OnButtonButtonDown"]
+[connection signal="focus_entered" from="Button" to="." method="OnButtonFocusEntered"]
+[connection signal="focus_exited" from="Button" to="." method="OnButtonFocusExited"]
+[connection signal="mouse_entered" from="Button" to="." method="OnButtonMouseEntered"]
+[connection signal="mouse_exited" from="Button" to="." method="OnButtonMouseExited"]

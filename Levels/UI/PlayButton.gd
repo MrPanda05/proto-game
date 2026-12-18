@@ -1,6 +1,8 @@
 class_name PlayButton
 extends Button
 
+func _ready() -> void:
+	grab_focus()
 
 func OnButtonDown() -> void:
 	print(get_tree().root.name)

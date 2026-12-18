@@ -88,3 +88,4 @@ panel = NodePath("..")
 [node name="ButtonHoverEffect" parent="ExitPanelButton" unique_id=2140100347 instance=ExtResource("5_yp40n")]
 
 [connection signal="button_down" from="ExitPanelButton" to="ExitPanelButton" method="OnButtonDown"]
+[connection signal="visibility_changed" from="ExitPanelButton" to="ExitPanelButton" method="OnVisibilityChanged"]

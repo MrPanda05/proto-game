@@ -46,7 +46,7 @@ func OnDied() -> void:
 	queue_free()
 
 func OnDamageTaken(hitData: HitInfo) -> void:
-	if(Brain.current_state.name == "OffScreenState"):
+	if(Brain.current_state.name == "OffScreenState" || _isPaused):
 		return
 	GameManager.SFXPlayer.Play(hurtFX, 0, randf_range(0.9, 1.1))
 	_anim.play("OnHit")

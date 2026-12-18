@@ -24,6 +24,7 @@ func ShowUpgrades() -> void:
 	GameManager.SFXPlayer.Play(_showUpgradesfx)
 	RollUpgrades()
 	visible = true
+	_allUpgrades[0].ForceFocus()
 
 func RollUpgrades() -> void:
 #	pegar upgrades disponíveis pelos Resources

@@ -29,6 +29,7 @@ alignment = 1
 [node name="MasterSlider" parent="VBoxContainer2/VBoxContainer" unique_id=1733361267 instance=ExtResource("1_fr0lr")]
 layout_mode = 2
 audioBus = "Master"
+focusOnVisible = true
 
 [node name="SFXSlider" parent="VBoxContainer2/VBoxContainer" unique_id=622746739 instance=ExtResource("1_fr0lr")]
 layout_mode = 2

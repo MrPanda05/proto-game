@@ -5,11 +5,18 @@ extends MarginContainer
 @export var audioTest: AudioStream
 @onready var _audioLabel: Label = $Hbox/Label
 @onready var _slideAudio: HSlider = $Hbox/HSlider
+@export var focusOnVisible: bool = false
 
 func _ready() -> void:
 	_audioLabel.text = audioBus
 	OnHSliderValueChanged(_slideAudio.value)
+	if(focusOnVisible):
+		visibility_changed.connect(FocusMe)
 
+
+func FocusMe() -> void:
+	if is_visible_in_tree():
+		_slideAudio.grab_focus.call_deferred()
 
 func OnHSliderValueChanged(value: float) -> void:
 	var idx :int = AudioServer.get_bus_index(audioBus)

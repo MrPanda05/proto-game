@@ -45,15 +45,25 @@ columns = 5
 
 [node name="Panel" parent="Panel/PanelContainer/HBoxContainer" unique_id=13141202 instance=ExtResource("2_6y0dh")]
 layout_mode = 2
+focus_neighbor_left = NodePath("../RerollButton")
+focus_neighbor_right = NodePath("../Panel2")
 
 [node name="Panel2" parent="Panel/PanelContainer/HBoxContainer" unique_id=540075512 instance=ExtResource("2_6y0dh")]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Panel")
+focus_neighbor_right = NodePath("../Panel3")
 
 [node name="Panel3" parent="Panel/PanelContainer/HBoxContainer" unique_id=1021509624 instance=ExtResource("2_6y0dh")]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Panel2")
+focus_neighbor_right = NodePath("../Panel4")
 
 [node name="Panel4" parent="Panel/PanelContainer/HBoxContainer" unique_id=862257767 instance=ExtResource("2_6y0dh")]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Panel3")
+focus_neighbor_right = NodePath("../RerollButton")
 
 [node name="RerollButton" parent="Panel/PanelContainer/HBoxContainer" unique_id=1407519083 instance=ExtResource("3_5ivdn")]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Panel4")
+focus_neighbor_right = NodePath("../Panel")
