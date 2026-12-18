@@ -8,11 +8,11 @@
 script = ExtResource("2_3sgw2")
 value = 30.0
 icon = ExtResource("1_jpy6m")
-upgradeName = "Health Upgrade++"
+upgradeName = "Life heart++"
 upgradeDescription = "Gains +30 max health"
 rarity = 2
 id = &"4"
 evolution = ExtResource("1_3sgw2")
-evolveAtStacks = 1
+evolveAtStacks = 10
 stackIncrease = 3
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

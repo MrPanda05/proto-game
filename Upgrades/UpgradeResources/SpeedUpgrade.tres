@@ -7,7 +7,7 @@
 script = ExtResource("1_tnidw")
 value = 0.1
 icon = ExtResource("1_h3yww")
-upgradeName = "Speed Upgrade"
+upgradeName = "Boots"
 upgradeDescription = "Gains +10% move speed"
 id = &"5"
 metadata/_custom_type_script = "uid://dq7adijtgfqxq"

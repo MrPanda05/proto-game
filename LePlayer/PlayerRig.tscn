@@ -145,6 +145,7 @@ texture = ExtResource("2_0ax1n")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1956739146]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_di7w8")
+debug_color = Color(0.5254902, 0, 0.32941177, 0.67058825)
 
 [node name="Shooter" parent="." unique_id=806875647 instance=ExtResource("3_rga63")]
 position = Vector2(21, 20)
@@ -246,6 +247,7 @@ OwnerIdentity = NodePath("../IdentityComponent")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1419391085]
 position = Vector2(1, 2.5)
 shape = SubResource("RectangleShape2D_4usca")
+debug_color = Color(0.26066053, 0.63438237, 0, 0.41960785)
 
 [node name="IdentityComponent" parent="." unique_id=989742169 instance=ExtResource("10_0ax1n")]
 
@@ -263,7 +265,7 @@ collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickUpArea" unique_id=431463099]
 shape = SubResource("RectangleShape2D_mgtjl")
-debug_color = Color(0, 0.6, 0.69803923, 0)
+debug_color = Color(0.37871492, 0.12696579, 0.92178726, 0)
 
 [connection signal="ready" from="." to="." method="OnStart"]
 [connection signal="area_entered" from="PickUpArea" to="." method="OnPickUpAreaAreaEntered"]

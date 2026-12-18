@@ -8,22 +8,42 @@ var _allUpgrades: Array[UpgradeBox]
 @export var _upgradeResource: Array[BaseUpgrade]
 @export var _costToRerell: bool = true
 @export var _showUpgradesfx: AudioStream
+@export var _evosfx: AudioStream
+@onready var _evoPanel: Panel = $evoPanel
+@onready var _upgradesPanel: Panel = $Panel
+@onready var _evoBox: UpgradeBox = $evoPanel/MarginContainer/VBoxContainer/UpgradeBox
 
 func _ready() -> void:
 	if(_waveManager == null): return
-	visible = false
+	_upgradesPanel.visible = false
+	_evoPanel.visible = false
 	GameManager.GameEventBus.OnWaveEnded.connect(ShowUpgrades)
+	GameManager.GameEventBus.OnUpgradeEveloutionGained.connect(HandleEvolution)
 	_rerollButton.OnRerollClicked.connect(RedoUpgrade)
 	const path: String = "res://Upgrades/UpgradeResources/"
 	for file_name:String in ResourceLoader.list_directory(path):
 		_upgradeResource.append(load(path.path_join(file_name)))
 	FindUpgradeCards()
 
+
+func HandleEvolution(evolution: BaseUpgrade) -> void:
+	await ShowEvolution(evolution)
+
+func ShowEvolution(evolution: BaseUpgrade) -> void:
+	_evoPanel.visible = true
+	GameManager.SFXPlayer.Play(_evosfx)
+	_evoBox.currentUpgrade = evolution
+	_evoBox.updateUpgrade()
+	GameManager.ChangeState(GameManager.States.EVOLVED)
+	await get_tree().create_timer(2.0).timeout
+	_evoPanel.visible = false
+	GameManager.UnPauseGame()
+
 func ShowUpgrades() -> void:
+	_upgradesPanel.visible = true
 	GameManager.PlayerMusic.Pause()
 	GameManager.SFXPlayer.Play(_showUpgradesfx)
 	RollUpgrades()
-	visible = true
 	_allUpgrades[0].ForceFocus()
 
 func RollUpgrades() -> void:
@@ -64,9 +84,9 @@ func RollCardTier() -> int:
 
 func UpgradedPicked(upgrade: BaseUpgrade) -> void:
 	GameManager.PlayerMusic.Resume()
+	_upgradesPanel.visible = false
+	GameManager.ChangeState(GameManager.States.PLAYING)
 	GameManager.RaiseUpgradeEvent(upgrade)
-	GameManager.CurrentState = GameManager.States.PLAYING
-	visible = false
 
 func RedoUpgrade() -> void:
 	if(!_costToRerell):

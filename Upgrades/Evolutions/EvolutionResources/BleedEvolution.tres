@@ -6,9 +6,8 @@
 [resource]
 script = ExtResource("1_u2pf4")
 icon = ExtResource("1_1nwea")
-upgradeName = "Bleed evolution"
-upgradeDescription = "more bleed"
+upgradeName = "Hemophilia"
+upgradeDescription = "Bleed more"
 rarity = 3
 id = &"9"
-evolveAtStacks = 8
 metadata/_custom_type_script = "uid://ceqci5m6bvoxh"

@@ -9,11 +9,11 @@
 script = ExtResource("1_twvyp")
 BleedNode = ExtResource("1_coshb")
 icon = ExtResource("2_m6prc")
-upgradeName = "Bleed upgrade"
+upgradeName = "Bleed"
 upgradeDescription = "Adds bleeding"
 rarity = 2
 id = &"6"
 evolution = ExtResource("2_3rx4n")
-evolveAtStacks = 2
+evolveAtStacks = 4
 WhoToApplyComponent = 3
 metadata/_custom_type_script = "uid://crmabqvaqbjei"

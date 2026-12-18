@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://d033mn56a3j5k" path="res://Upgrades/UI/UpgradeBox.tscn" id="2_6y0dh"]
 [ext_resource type="AudioStream" uid="uid://bxu7g2rmyi2hw" path="res://SFX/synth.wav" id="2_am2ik"]
 [ext_resource type="PackedScene" uid="uid://bm1suo0cbvpym" path="res://Upgrades/UI/RerollButton.tscn" id="3_5ivdn"]
+[ext_resource type="AudioStream" uid="uid://cp6n1hjujy1r7" path="res://SFX/powerUp.wav" id="3_rfqe5"]
+[ext_resource type="Theme" uid="uid://bpg0uv6ywunks" path="res://Themes/TransparentPanel.tres" id="5_32tum"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ivdn"]
 bg_color = Color(0.023529412, 0.023529412, 0.023529412, 0)
@@ -14,8 +16,10 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 [node name="UpgradeCanvas" type="CanvasLayer" unique_id=1014691260]
 script = ExtResource("1_nb66i")
 _showUpgradesfx = ExtResource("2_am2ik")
+_evosfx = ExtResource("3_rfqe5")
 
 [node name="Panel" type="Panel" parent="." unique_id=966017931]
+visible = false
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -67,3 +71,49 @@ focus_neighbor_right = NodePath("../RerollButton")
 layout_mode = 2
 focus_neighbor_left = NodePath("../Panel4")
 focus_neighbor_right = NodePath("../Panel")
+
+[node name="evoPanel" type="Panel" parent="." unique_id=2097988934]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_32tum")
+
+[node name="Label" type="Label" parent="evoPanel" unique_id=1257521472]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 311.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 228
+text = "Evolution"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="evoPanel" unique_id=2019837687]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -225.0
+offset_right = 225.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 168
+
+[node name="VBoxContainer" type="VBoxContainer" parent="evoPanel/MarginContainer" unique_id=1674425801]
+custom_minimum_size = Vector2(450, 0)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+alignment = 1
+
+[node name="UpgradeBox" parent="evoPanel/MarginContainer/VBoxContainer" unique_id=220778812 instance=ExtResource("2_6y0dh")]
+layout_mode = 2
+_highlightable = false

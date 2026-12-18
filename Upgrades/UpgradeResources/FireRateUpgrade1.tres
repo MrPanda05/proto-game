@@ -7,7 +7,7 @@
 script = ExtResource("2_n1mfj")
 value = 0.24
 icon = ExtResource("1_3lf2o")
-upgradeName = "Fire rate Upgrade+"
+upgradeName = "Sharpshooter+"
 upgradeDescription = "Gains +24% fire rate"
 rarity = 1
 id = &"3"

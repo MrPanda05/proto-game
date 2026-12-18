@@ -7,7 +7,7 @@
 script = ExtResource("1_84u11")
 value = 2.0
 icon = ExtResource("1_ki5jo")
-upgradeName = "Increase critical damage"
+upgradeName = "Power"
 upgradeDescription = "Increase critical damage"
 rarity = 1
 id = &"7"

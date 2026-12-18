@@ -1,7 +1,7 @@
 class_name GameManagerController
 extends Node
 
-enum States { MENU, PLAYING, PAUSED, UPGRADE, GAMEOVER }
+enum States { MENU, PLAYING, PAUSED, UPGRADE, EVOLVED, GAMEOVER }
 
 signal OnStateChanged
 

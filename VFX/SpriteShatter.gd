@@ -10,16 +10,16 @@ var _age: float = 0.0
 var _life: float = 0.8
 
 
-static func Spawn(source: Sprite2D, hitDir: Vector2 = Vector2.ZERO, cols: int = 4, rows: int = 4) -> void:
+static func Spawn(source: Sprite2D, hitDir: Vector2 = Vector2.ZERO, color: Color = Color.WHITE, cols: int = 4, rows: int = 4) -> void:
 	if source == null or source.texture == null:
 		return
 	var shatter: SpriteShatter = SpriteShatter.new()
 	source.get_tree().current_scene.add_child(shatter)
 	shatter.global_position = source.global_position
-	shatter._Build(source, hitDir, cols, rows)
+	shatter._Build(source, hitDir, cols, rows, color)
 
 
-func _Build(source: Sprite2D, hitDir: Vector2, cols: int, rows: int) -> void:
+func _Build(source: Sprite2D, hitDir: Vector2, cols: int, rows: int, color: Color) -> void:
 	var tex: Texture2D = source.texture
 	var texSize: Vector2 = tex.get_size()
 	var cell: Vector2 = texSize / Vector2(cols, rows)
@@ -36,6 +36,7 @@ func _Build(source: Sprite2D, hitDir: Vector2, cols: int, rows: int) -> void:
 			piece.texture_filter = source.texture_filter
 			piece.scale = scl
 			piece.rotation = rot
+			piece.self_modulate = color
 			var localPx: Vector2 = Vector2(c + 0.5, r + 0.5) * cell - texSize * 0.5
 			piece.position = ((localPx + source.offset) * scl).rotated(rot)
 			add_child(piece)

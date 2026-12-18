@@ -25,7 +25,7 @@ var _wand: BaseWeapon
 @export var deathFX: AudioStream
 @export var hurtFX: AudioStream
 var _isPaused: bool
-signal OnDeath
+signal OnDeath(hitData: HitInfo)
 
 
 ## HealthChanged
@@ -38,11 +38,11 @@ func OnHealthChanged() -> void:
 	_visual.modulate.a = fade
 
 ## On enemy death
-func OnDied() -> void:
-	OnDeath.emit()
+func OnDied(hitData: HitInfo) -> void:
+	OnDeath.emit(hitData)
 	GameManager.SFXPlayer.Play(deathFX, 0, randf_range(0.9, 1.1))
 	enemyDeathEvent.OnEnemyDeath.emit(global_position)
-	SpriteShatter.Spawn(_visual, Vector2.UP)
+	SpriteShatter.Spawn(_visual, Vector2.UP, _visual.self_modulate)
 	queue_free()
 
 func OnDamageTaken(hitData: HitInfo) -> void:
@@ -51,7 +51,7 @@ func OnDamageTaken(hitData: HitInfo) -> void:
 	GameManager.SFXPlayer.Play(hurtFX, 0, randf_range(0.9, 1.1))
 	_anim.play("OnHit")
 	enemyDamageEvent.OnHit.emit(hitData, global_position)
-	_healthComponent.TakeDamage(hitData.damage)
+	_healthComponent.TakeDamage(hitData.damage, hitData)
 
 
 
@@ -71,14 +71,11 @@ func _ready() -> void:
 	_visual.texture = Data.sprite
 	_wand = get_node_or_null("Shooter")
 	GameManager.OnStateChanged.connect(CheckGlobalState)
-	
+	CheckGlobalState()
 	await AfterAttack()
 
 func CheckGlobalState() -> void:
-	if(GameManager.CurrentState == GameManager.States.PAUSED):
-		_isPaused = true
-	elif (GameManager.CurrentState == GameManager.States.PLAYING):
-		_isPaused = false
+	_isPaused = GameManager.CurrentState != GameManager.States.PLAYING
 
 
 func _physics_process(_delta: float) -> void:
@@ -98,7 +95,9 @@ func AfterAttack() -> void:
 	_canAttack = true
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if(_isPaused): return
+	if(_isPaused): 
+		state.linear_velocity = Vector2.ZERO
+		return
 	if (target != null):
 		var wanted : float= (target.global_position - state.transform.origin).angle() + PI / 2
 		_angle = lerp_angle(_angle, wanted, clampf(Data.turnSpeed * state.step, 0.0, 1.0))
@@ -132,3 +131,27 @@ func SetUpEnemy(_currentWave: int) -> void:
 	_healthComponent.SetUp(Data.maxHealth, true)
 	if(_wand != null):
 		_wand.SetUpWeapon(Data.fireRate/Data.fireRatePercent, damageData, (1<<0)|(1<<2)|(1<<3))
+	SetUpColor(_currentWave + 1) 
+
+func SetUpColor(_currentWave: int) -> void:
+	var ref: EnemyStats = Data.referenceStats as EnemyStats
+	var minWave: int = ref.minWave
+	# How manny 5 have passed
+	var everyTenth: int = (_currentWave - minWave)/5
+	match (everyTenth):
+		0:
+			_visual.self_modulate = Color.WHITE
+		1:
+			_visual.self_modulate = Color.AQUAMARINE
+		2:
+			_visual.self_modulate = Color.AQUA
+		3:
+			_visual.self_modulate = Color.GREEN
+		4:
+			_visual.self_modulate = Color.ORANGE
+		5:
+			_visual.self_modulate = Color.RED
+		_:
+			_visual.self_modulate = Color(randf(), randf(), randf())
+	
+	

@@ -5,7 +5,7 @@ extends Node2D
 @export var currentHealth: float
 @export var isDead: bool
 
-signal OnDeath
+signal OnDeath(hitData: HitInfo)
 signal OnHealthChanged
 signal OnMaxHealthChanged
 
@@ -22,10 +22,10 @@ func Heal(amount: float)-> void:
 	currentHealth = clamp(currentHealth + amount, 0, maxHealth)
 	OnHealthChanged.emit()
 
-func TakeDamage(damage: float) -> void:
+func TakeDamage(damage: float, hitData: HitInfo = null) -> void:
 	if(isDead): return
 	currentHealth -= damage
 	if(currentHealth <= 0):
 		isDead = true
-		OnDeath.emit()
+		OnDeath.emit(hitData)
 	OnHealthChanged.emit()

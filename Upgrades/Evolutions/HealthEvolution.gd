@@ -30,11 +30,20 @@ func ApplyUpgradeStats(entity: Node2D) -> void:
 	healthComp.SetUp(statsComp.maxHealth, true)
 	
 	oldSize = sprite.texture.get_height() * sprite.scale.y
-	# scale everything from player 2x
 	sprite.scale *= 2
-	collisionShape.scale *= 2
-	hurtBox.scale *= 2
-	pickupArea.scale *= 2
-	# move player half his size off the ground
+	var solidCapsule : CapsuleShape2D = collisionShape.shape as CapsuleShape2D
+	if(solidCapsule != null):
+		solidCapsule.radius *= 2
+		solidCapsule.height *= 2
+	var hurtBoxColi: CollisionShape2D = hurtBox.get_node("CollisionShape2D")
+	if(hurtBoxColi != null):
+		var hurtBoxShape: RectangleShape2D = hurtBoxColi.shape
+		if(hurtBoxShape != null):
+			hurtBoxShape.size *= 2
+	var pickColi: CollisionShape2D = pickupArea.get_node("CollisionShape2D")
+	if(pickColi != null):
+		var pickShape: RectangleShape2D = pickColi.shape
+		if(pickShape != null):
+			pickShape.size *= 2
 	sizeDif = (sprite.texture.get_height() * sprite.scale.y) - oldSize
-	entity.global_position.y -= sizeDif/2
+	#entity.global_position.y -= sizeDif/2

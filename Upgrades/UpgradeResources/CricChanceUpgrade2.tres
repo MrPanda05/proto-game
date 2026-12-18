@@ -7,7 +7,7 @@
 script = ExtResource("2_ixkng")
 value = 10.0
 icon = ExtResource("1_hxdgt")
-upgradeName = "Increase crit chance+"
+upgradeName = "Prescision+"
 upgradeDescription = "10% cric chance increase"
 rarity = 2
 id = &"8"

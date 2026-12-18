@@ -32,6 +32,7 @@ func _Evolve(evolved: BaseUpgrade) -> void:
 	if player != null:
 		evolved.ApplyUpgradeStats(player)
 		evolved.AddComponent(player)
+	GameManager.GameEventBus.OnUpgradeEveloutionGained.emit(evolved)
 
 func GetStacks(id: StringName) -> int:
 	return _stacks.get(id, 0)

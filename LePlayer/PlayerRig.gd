@@ -4,7 +4,6 @@ extends RigidBody2D
 enum States { PAUSED, PLAYING, DEAD }
 
 @export var playerStates: States
-@export var _healthScaling: ScalingFactor
 @onready var Wand: BaseWeapon = $Shooter
 @onready var Stats: PlayerStatsComponent = $PlayerStatsComponent
 @onready var HealthComp: HealthComponent = $HealthComponent
@@ -18,8 +17,6 @@ enum States { PAUSED, PLAYING, DEAD }
 @export var _pauseScreen: PauseLayer
 
 @export var aimDistance: float = 200.0
-var _aimDir: Vector2 = Vector2.RIGHT
-var _usingStickAim: bool = false
 
 var _jumpVel: float = 0
 var _jumpGravity: float = 0
@@ -63,10 +60,10 @@ func _ready() -> void:
 	hurtbox.OnHit.connect(OnDamageTaken)
 
 func CheckGlobalState() -> void:
-	if(GameManager.CurrentState == GameManager.States.PAUSED):
-		PausePlayer()
-	elif (GameManager.CurrentState == GameManager.States.PLAYING):
+	if GameManager.CurrentState == GameManager.States.PLAYING:
 		playerStates = States.PLAYING
+	elif playerStates != States.DEAD && GameManager.CurrentState != GameManager.States.GAMEOVER:
+		playerStates = States.PAUSED
 
 func OnDamageTaken(hitdata: HitInfo) -> void:
 	#HealthComp.TakeDamage(hitdata.damage)
@@ -96,9 +93,8 @@ func ReturnPlayer(upgrade: BaseUpgrade) -> void:
 	Stats.SetMaxHealth(Stats.maxHealth + 4)
 	HealthComp.SetUp(Stats.maxHealth)
 	HealthComp.Heal(4)
-	playerStates = States.PLAYING
 
-func PlayerDeath() -> void:
+func PlayerDeath(_hitData:HitInfo) -> void:
 	playerStates = States.DEAD
 	
 	OnDeath.emit()
@@ -138,7 +134,7 @@ func _physics_process(_delta: float) -> void:
 				_pauseInput = false
 				_pauseScreen.Enable()
 		States.PAUSED:
-			if(_pauseInput && GameManager.CurrentState != GameManager.States.UPGRADE):
+			if(_pauseInput && GameManager.CurrentState == GameManager.States.PAUSED):
 				GameManager.UnPauseGame()
 				_pauseInput = false
 				_pauseScreen.Disable()

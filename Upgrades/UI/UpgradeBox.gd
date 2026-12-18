@@ -11,12 +11,14 @@ signal OnUpgradePicked(upgrade: BaseUpgrade)
 @onready var _insideBox: Panel = $MarginContainer/VBoxContainer/Panel
 @onready var _button : Button = $Button
 @onready var _effect: ButtonHoverEffect = $ButtonHoverEffect
+@export var _highlightable: bool = true
 var _current_style : StyleBox
 var _new_style : StyleBoxFlat
 var _previousColor: Color
 const HIGHLIGHT_COLOR : Color = Color(0.878, 0.306, 0.0, 1.0)
 var _rarityColor: Color
 var _highlighted: bool = false
+
 
 func _ready() -> void:
 	_upgradName.text = currentUpgrade.upgradeName
@@ -25,6 +27,8 @@ func _ready() -> void:
 	_current_style = _upgradeBox.get_theme_stylebox("panel")
 	_new_style = _current_style.duplicate() as StyleBoxFlat
 	_rarityColor = _new_style.border_color
+	if(!_highlightable):
+		_button.disabled = true
 
 func updateUpgrade() -> void:
 	_upgradName.text = currentUpgrade.upgradeName
@@ -37,6 +41,8 @@ func updateUpgrade() -> void:
 			_rarityColor = Color(0.0, 1.0, 0.0, 1.0)
 		2:
 			_rarityColor = Color(0.407, 0.0, 0.94, 1.0)
+		3:
+			_rarityColor = Color.GOLD
 	UpdateStyleColor()
 
 func UpdateStyleColor() -> void:
@@ -49,6 +55,7 @@ func OnButtonButtonDown() -> void:
 
 
 func OnButtonFocusEntered() -> void:
+	if(!_highlightable) : return
 	_highlighted = true
 	_effect.StartGrowAnim()
 	_previousColor = _new_style.border_color
@@ -59,6 +66,7 @@ func ForceFocus() -> void:
 	_button.grab_focus()
 
 func OnButtonFocusExited() -> void:
+	if(!_highlightable) : return
 	_highlighted = false
 	_effect.StartShrinkAnim()
 	UpdateStyleColor()

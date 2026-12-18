@@ -1,9 +1,13 @@
 [gd_resource type="Resource" script_class="HealthEvolution" format=3 uid="uid://tkik8cpnm6bq"]
 
 [ext_resource type="Script" uid="uid://i2vic2e8fstt" path="res://Upgrades/Evolutions/HealthEvolution.gd" id="1_4hj18"]
+[ext_resource type="Texture2D" uid="uid://3pprxxwv8qs4" path="res://Upgrades/Evolutions/EvolutionImages/gigantsprite.png" id="1_5a4sc"]
 
 [resource]
 script = ExtResource("1_4hj18")
-upgradeName = "Health evolution"
+icon = ExtResource("1_5a4sc")
+upgradeName = "Goliath"
 upgradeDescription = "Doubles your HP and doubles your size"
+rarity = 3
+id = &"12"
 metadata/_custom_type_script = "uid://ceqci5m6bvoxh"

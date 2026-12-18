@@ -6,22 +6,21 @@ var _myUpgrade: FragmentationUpdate
 @export var projectile:PackedScene
 @export var baseDamage: float
 var _player:PlayerRig
-var parent:Node2D
+var parent:BaseEnemyBody
 
 func _ready() -> void:
-	parent = get_parent()
+	parent = get_parent() as BaseEnemyBody
 	healthCompo = parent.get_node("HealthComponent")
 	healthCompo.OnDeath.connect(OnDeath)
 	_player = GameManager.CurrentPlayer
 
-func OnDeath() -> void:
+func OnDeath(hitData:HitInfo) -> void:
 	var stacks: int = GameManager.UpgradeHolder.GetStacks(_myUpgrade.id)
 	for i:int in range(stacks):
 		var instance:NormalProjectile = projectile.instantiate()
 		var damageData:HitInfo = _player.damageCalculator.CalculateDamage(_player.Stats, GameManager.UpgradeHolder.Upgrades, _player, null)
-		damageData.Source = _player
-		damageData.Attacker = _player
-		damageData.damage *= 0.30
+		damageData.damage *= 0.25
+		damageData.damage = clampf(damageData.damage, 1, 9999999)
 		instance.Move(Vector2(randf_range(-1,1), randf_range(-1,1)).normalized())
 		instance.global_position = parent.global_position
 		parent.get_parent().add_child(instance)

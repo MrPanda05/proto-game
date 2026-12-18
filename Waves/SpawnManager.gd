@@ -19,7 +19,7 @@ func _ready() -> void:
 	GameManager.GameEventBus.OnWaveStarted.connect(Spawn)
 	print(EnemyData.size(), " | ", EnemyData[0].resource_path, " | ", EnemyData[0].enemy_path)
 
-func OnEnemyDeath() -> void:
+func OnEnemyDeath(_hitData: HitInfo) -> void:
 	_currentEnemies -= 1
 	if(_currentEnemies <= 0):
 		_waveManager.EndCurrentWave()

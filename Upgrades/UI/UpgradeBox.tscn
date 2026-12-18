@@ -44,8 +44,10 @@ theme_override_constants/separation = 16
 [node name="UpgradeName" type="Label" parent="MarginContainer/VBoxContainer" unique_id=457728741]
 layout_mode = 2
 size_flags_vertical = 6
+theme_override_font_sizes/font_size = 22
 text = "UpgradeName"
 horizontal_alignment = 1
+uppercase = true
 
 [node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1951214388]
 custom_minimum_size = Vector2(200, 200)
@@ -71,6 +73,7 @@ expand_mode = 1
 custom_maximum_size = Vector2(200, 300)
 layout_mode = 2
 size_flags_vertical = 6
+theme_override_font_sizes/font_size = 18
 text = "Helosdfsdfsfsdfs
 dfdfdsfsdf
 
