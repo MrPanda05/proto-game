@@ -13,6 +13,6 @@ upgradeDescription = "Life steal 9% of your damage"
 rarity = 2
 id = &"15"
 evolution = ExtResource("1_606yc")
-evolveAtStacks = 1
+evolveAtStacks = 12
 stackIncrease = 3
 metadata/_custom_type_script = "uid://bmsxman3n8mss"
