@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bveb6eq46ebui"]
 
 [ext_resource type="PackedScene" uid="uid://s30ahw4c0opb" path="res://Enemies/BaseEnemyBody.tscn" id="1_x32hn"]
+[ext_resource type="Script" uid="uid://bqd85woorkok4" path="res://Enemies/Scaling/MixedScaling.gd" id="2_hmw55"]
 [ext_resource type="PackedScene" uid="uid://7oujxghyo5uu" path="res://Commons/FiniteStateMachine/StateMachine.tscn" id="2_lbktv"]
 [ext_resource type="Texture2D" uid="uid://3xkg8ph4npb" path="res://Enemies/enemy5.png" id="2_q708k"]
 [ext_resource type="Resource" uid="uid://4ounn7f7s3fa" path="res://Enemies/Stats/LongRangeTest.tres" id="2_vfjsi"]
@@ -9,6 +10,11 @@
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="5_hmw55"]
 [ext_resource type="PackedScene" uid="uid://dx01pdu4xek54" path="res://Weapons/Shooter.tscn" id="7_l7cfo"]
 [ext_resource type="PackedScene" uid="uid://jumgl72qfio8" path="res://Bullets/Types/EnemyProjectile.tscn" id="10_vfjsi"]
+
+[sub_resource type="Resource" id="Resource_4yf1s"]
+script = ExtResource("2_hmw55")
+linearPercent = 0.2
+metadata/_custom_type_script = "uid://bqd85woorkok4"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vfjsi"]
 radius = 9.0
@@ -22,6 +28,7 @@ size = Vector2(31, 77)
 
 [node name="LongRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_x32hn")]
 Data = NodePath("EnemyStatsComponents")
+_damageScaling = SubResource("Resource_4yf1s")
 
 [node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
 scale = Vector2(1.5, 1.5)

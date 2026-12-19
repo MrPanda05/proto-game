@@ -61,7 +61,6 @@ metadata/_edit_group_ = true
 _spawnPoint = NodePath("../../SpawnPoint")
 
 [node name="UpgradeCanvas" parent="." unique_id=1014691260 instance=ExtResource("4_774x7")]
-_costToRerell = false
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1369614964]
 position = Vector2(1005, -1503)

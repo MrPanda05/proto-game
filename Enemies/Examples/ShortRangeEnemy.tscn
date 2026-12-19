@@ -2,10 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://s30ahw4c0opb" path="res://Enemies/BaseEnemyBody.tscn" id="1_f2dpm"]
 [ext_resource type="Resource" uid="uid://js1lac6oafuj" path="res://Enemies/Stats/ShortRangeTest.tres" id="2_ok3rj"]
+[ext_resource type="Script" uid="uid://cxybsje3nc1wh" path="res://Enemies/Scaling/LinearPercentScaling.gd" id="2_pp3d2"]
 [ext_resource type="PackedScene" uid="uid://7oujxghyo5uu" path="res://Commons/FiniteStateMachine/StateMachine.tscn" id="3_4eaii"]
 [ext_resource type="Script" uid="uid://sjda82n6anl1" path="res://Enemies/States/HoverStateRig.gd" id="4_ttgcc"]
 [ext_resource type="Script" uid="uid://c54frd10kpgvp" path="res://Enemies/States/StopState.gd" id="5_aafn1"]
 [ext_resource type="Script" uid="uid://bgmo4pmr0le22" path="res://Enemies/States/OffScreenState.gd" id="6_yvb62"]
+
+[sub_resource type="Resource" id="Resource_f2dpm"]
+script = ExtResource("2_pp3d2")
+percentage = 0.1
+metadata/_custom_type_script = "uid://cxybsje3nc1wh"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ok3rj"]
 radius = 13.0
@@ -19,6 +25,7 @@ size = Vector2(28, 37)
 
 [node name="LongRangeEnemy" unique_id=1320595226 node_paths=PackedStringArray("Data") instance=ExtResource("1_f2dpm")]
 Data = NodePath("EnemyStatsComponents")
+_healingScaling = SubResource("Resource_f2dpm")
 
 [node name="Sprite2D" parent="VisualHelper" parent_id_path=PackedInt32Array(1278175652) index="0" unique_id=29351939]
 scale = Vector2(1, 1)

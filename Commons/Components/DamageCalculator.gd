@@ -30,7 +30,7 @@ func CalculateSuperCritDamage(stats: StatsComponent, currentDamage: float) -> fl
 	var playerStats: PlayerStatsComponent = stats as PlayerStatsComponent
 	if(playerStats == null): return 1
 	var stacks: int = GameManager.UpgradeHolder.GetStacks("7")
-	playerStats.SetSuperCritDamageMultiplier((playerStats.superCritDamageMultiplier * 1.35) * (stacks/4) + 2)
+	playerStats.SetSuperCritDamageMultiplier(playerStats.referenceStats.superCritDamageMultiplier * (1 + 0.05*stacks))
 	return currentDamage * playerStats.superCritDamageMultiplier
 
 

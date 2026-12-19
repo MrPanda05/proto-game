@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_nmk35")
+percentage = 0.15
 metadata/_custom_type_script = "uid://cxybsje3nc1wh"

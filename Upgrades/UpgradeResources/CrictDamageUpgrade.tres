@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_84u11")
-value = 1.2
+value = 1.1
 icon = ExtResource("1_ki5jo")
 upgradeName = "Power"
 upgradeDescription = "Increase critical damage"

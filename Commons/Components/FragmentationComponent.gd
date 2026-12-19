@@ -19,8 +19,8 @@ func OnDeath(hitData:HitInfo) -> void:
 	for i:int in range(stacks):
 		var instance:NormalProjectile = projectile.instantiate()
 		var damageData:HitInfo = _player.damageCalculator.CalculateDamage(_player.Stats, GameManager.UpgradeHolder.Upgrades, _player, null)
-		damageData.damage *= 0.25
-		damageData.damage = clampf(damageData.damage, 1, 9999999)
+		damageData.damage *= 0.10
+		damageData.damage = maxf(damageData.damage, 1)
 		instance.Move(Vector2(randf_range(-1,1), randf_range(-1,1)).normalized())
 		instance.global_position = parent.global_position
 		parent.get_parent().add_child(instance)
