@@ -7,6 +7,10 @@ var _hitEffect: PackedScene = preload("res://VFX/shootHit.tscn")
 
 func OnContact(hurt: HurtboxComponent) -> void:
 	if(!CanDoDamage(hurt)): return
+	var hasUpgrade: bool = false
+	for i:BaseUpgrade in hitData.Upgrades:
+		if(i.id == "14"):
+			hasUpgrade = true
 	if(IsProjectile(hurt)):
 		_hitCount += 1
 		if(_hitCount >= maxHitCount):
@@ -23,7 +27,8 @@ func OnContact(hurt: HurtboxComponent) -> void:
 		get_tree().root.add_child(hitEffect)
 		hitEffect.global_position = global_position
 		hitEffect.initialize()
-		queue_free()
+		if(!hasUpgrade):
+			queue_free()
 
 func Move(dir: Vector2) -> void:
 	_direction = dir

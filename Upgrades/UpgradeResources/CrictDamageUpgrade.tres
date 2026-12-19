@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bml146q8yqx31" path="res://Upgrades/CrictDamageUpgrade.gd" id="1_84u11"]
 [ext_resource type="Texture2D" uid="uid://cr0y4v2x73dhp" path="res://Upgrades/UpgradeImages/critDamageUpgrade.png" id="1_ki5jo"]
+[ext_resource type="Resource" uid="uid://xmklbxjuro8b" path="res://Upgrades/Evolutions/EvolutionResources/SuperCric.tres" id="1_qoo5k"]
 
 [resource]
 script = ExtResource("1_84u11")
-value = 2.0
+value = 1.2
 icon = ExtResource("1_ki5jo")
 upgradeName = "Power"
 upgradeDescription = "Increase critical damage"
 rarity = 1
 id = &"7"
+evolution = ExtResource("1_qoo5k")
+evolveAtStacks = 6
 metadata/_custom_type_script = "uid://bml146q8yqx31"

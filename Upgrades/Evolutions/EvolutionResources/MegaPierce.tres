@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MegaPierce" format=3 uid="uid://r40urlfytoag"]
+
+[ext_resource type="Texture2D" uid="uid://cn08183ndgumx" path="res://Upgrades/Evolutions/EvolutionImages/bunkbuster.png" id="1_72f48"]
+[ext_resource type="Script" uid="uid://b8sp6mivln4uu" path="res://Upgrades/Evolutions/MegaPierce.gd" id="1_lmh24"]
+
+[resource]
+script = ExtResource("1_lmh24")
+icon = ExtResource("1_72f48")
+upgradeName = "Bunk buster"
+upgradeDescription = "Pierce forever"
+rarity = 3
+id = &"14"
+metadata/_custom_type_script = "uid://b8sp6mivln4uu"

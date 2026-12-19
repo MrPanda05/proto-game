@@ -2,12 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://dum46padoxo0k" path="res://Upgrades/UpgradeImages/pierceUpgrade.png" id="1_0nub7"]
 [ext_resource type="Script" uid="uid://be4g1pq5wv06f" path="res://Upgrades/PierceUpgrade.gd" id="1_062nt"]
+[ext_resource type="Resource" uid="uid://r40urlfytoag" path="res://Upgrades/Evolutions/EvolutionResources/MegaPierce.tres" id="1_w36y2"]
 
 [resource]
 script = ExtResource("1_062nt")
 value = 1
 icon = ExtResource("1_0nub7")
 upgradeName = "Pierce"
-upgradeDescription = "Bullets now pierce more"
+upgradeDescription = "Bullets now pierce enemies"
 id = &"11"
+evolution = ExtResource("1_w36y2")
+evolveAtStacks = 5
 metadata/_custom_type_script = "uid://be4g1pq5wv06f"

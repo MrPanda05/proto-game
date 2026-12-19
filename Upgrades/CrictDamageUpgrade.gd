@@ -8,7 +8,7 @@ func ApplyUpgradeStats(entity: Node2D) -> void:
 		var stats :PlayerStatsComponent = child as PlayerStatsComponent
 		if stats == null: continue
 		var stacks: int = GameManager.UpgradeHolder.GetStacks(id)
-		stats.SetCritDamageMultiplier(2*stacks + 1)
+		stats.SetCritDamageMultiplier(stats.critDamageMultiplier * value)
 
 func AddComponent(entity: Node2D) -> void:
 	pass

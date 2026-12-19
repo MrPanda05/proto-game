@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SuperCritic" format=3 uid="uid://xmklbxjuro8b"]
+
+[ext_resource type="Script" uid="uid://q5d8v8m5hqv0" path="res://Upgrades/Evolutions/SuperCritic.gd" id="1_5utc5"]
+[ext_resource type="Texture2D" uid="uid://bhjer1jv8topu" path="res://Upgrades/Evolutions/EvolutionImages/Compound.png" id="1_hbqbr"]
+
+[resource]
+script = ExtResource("1_5utc5")
+icon = ExtResource("1_hbqbr")
+upgradeName = "Coumpond return"
+upgradeDescription = "Crits can crit"
+rarity = 3
+id = &"13"
+metadata/_custom_type_script = "uid://q5d8v8m5hqv0"

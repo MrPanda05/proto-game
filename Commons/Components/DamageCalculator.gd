@@ -23,14 +23,14 @@ func CalculateCritDamage(stats: StatsComponent, currentDamage: float) -> float:
 	if(stats == null): return 1
 	var playerStats: PlayerStatsComponent = stats as PlayerStatsComponent
 	if(playerStats == null): return 1
-	return currentDamage * playerStats.critDamageMultiplier
+	return currentDamage * (playerStats.critDamageMultiplier + 1)
 
 func CalculateSuperCritDamage(stats: StatsComponent, currentDamage: float) -> float:
 	if(stats == null): return 1
 	var playerStats: PlayerStatsComponent = stats as PlayerStatsComponent
 	if(playerStats == null): return 1
-	#var stacks: int = GameManager.UpgradeHolder.GetStacks(id)
-	#stats.SetCritDamageMultiplier(2*stacks + 1)
+	var stacks: int = GameManager.UpgradeHolder.GetStacks("7")
+	playerStats.SetSuperCritDamageMultiplier((playerStats.superCritDamageMultiplier * 1.35) * (stacks/4) + 2)
 	return currentDamage * playerStats.superCritDamageMultiplier
 
 
@@ -44,4 +44,5 @@ func CalculateSuperCritChance(stats: StatsComponent) -> bool:
 	if(stats == null): return false
 	var playerStats: PlayerStatsComponent = stats as PlayerStatsComponent
 	if(playerStats == null): return false
-	return randf() * 100.0 < playerStats.superCritChance
+	if(playerStats.superCritChance <= 0): return false
+	return randf() * 100.0 < playerStats.critChance

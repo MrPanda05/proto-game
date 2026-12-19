@@ -14,7 +14,7 @@ func ShowDamage(hitData: HitInfo) -> void:
 	var target : Vector2 = global_position + Vector2.from_angle(randf() * TAU) * randf_range(25.0, 55.0)
 	var tween : Tween = create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(self, "global_position", target, 0.6)
-	tween.tween_property(self, "modulate:a", 0.0, 0.6)
+	tween.tween_property(self, "global_position", target, 1)
+	tween.tween_property(self, "modulate:a", 0.0, 1)
 	await tween.finished
 	queue_free()
