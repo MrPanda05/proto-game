@@ -28,14 +28,14 @@ item_count = 6
 popup/item_0/text = "1280 × 720"
 popup/item_0/id = 0
 popup/item_1/text = "1280 × 800"
-popup/item_1/id = 4
+popup/item_1/id = 1
 popup/item_2/text = "1600 × 900"
-popup/item_2/id = 1
+popup/item_2/id = 2
 popup/item_3/text = "1920 × 1080"
-popup/item_3/id = 2
+popup/item_3/id = 3
 popup/item_4/text = "1920 × 1200"
-popup/item_4/id = 5
+popup/item_4/id = 4
 popup/item_5/text = "2560 × 1440"
-popup/item_5/id = 3
+popup/item_5/id = 5
 
 [connection signal="item_selected" from="HBoxContainer/OptionButton" to="." method="OnOptionButtonItemSelected"]

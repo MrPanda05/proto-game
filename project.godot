@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Ultimate ninja warrior samurai ninja ninja"
 config/description="Become the ultimate ninja samurai ninja"
-config/version="3.0.0"
+config/version="3.0.2"
 config/tags=PackedStringArray("2d", "utfpr")
 run/main_scene="uid://dn3i07hjhfikc"
 config/use_custom_user_dir=true
