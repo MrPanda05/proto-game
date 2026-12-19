@@ -7,7 +7,7 @@
 script = ExtResource("2_g5t6w")
 value = 50.0
 icon = ExtResource("1_q7b03")
-upgradeName = "Vampire"
+upgradeName = "Nosferatu"
 upgradeDescription = "Heals all damage dealt"
 rarity = 3
 id = &"16"

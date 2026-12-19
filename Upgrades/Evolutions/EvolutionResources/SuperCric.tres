@@ -7,7 +7,7 @@
 script = ExtResource("1_5utc5")
 icon = ExtResource("1_hbqbr")
 upgradeName = "Coumpond return"
-upgradeDescription = "Crits can crit"
+upgradeDescription = "Crits can crit, break the game"
 rarity = 3
 id = &"13"
 metadata/_custom_type_script = "uid://q5d8v8m5hqv0"

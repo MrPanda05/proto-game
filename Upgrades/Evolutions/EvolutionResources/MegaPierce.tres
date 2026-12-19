@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_lmh24")
 icon = ExtResource("1_72f48")
-upgradeName = "Bunk buster"
-upgradeDescription = "Pierce forever"
+upgradeName = "Bunker buster"
+upgradeDescription = "Bullets now pierce enemies"
 rarity = 3
 id = &"14"
 metadata/_custom_type_script = "uid://b8sp6mivln4uu"
