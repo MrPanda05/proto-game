@@ -41,3 +41,7 @@ extends BaseStats
 	set(value):
 		jumpTimeToGround = value
 		emit_changed()
+@export var lifeSteal: float = 0:
+	set(value):
+		lifeSteal = value
+		emit_changed()

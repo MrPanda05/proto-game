@@ -195,6 +195,14 @@ func Movement(state: PhysicsDirectBodyState2D) -> void:
 	vel.x = _horizontalInput * Stats.speed * Stats.speedPercent
 	state.linear_velocity = vel
 
+
+func HandleLifeSteal(hitData: HitInfo) -> void:
+	var currentLifeSteal: float = Stats.lifeSteal
+	var healAmount: float = 0
+	healAmount = hitData.damage * (currentLifeSteal / 100)
+	HealthComp.Heal(healAmount)
+
+
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	match playerStates:
 		States.PLAYING:

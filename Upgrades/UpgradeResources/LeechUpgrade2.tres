@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeechUpgrade" format=3 uid="uid://bmhh86mtgejpi"]
+
+[ext_resource type="Resource" uid="uid://bsbv0t0vs1r0u" path="res://Upgrades/Evolutions/EvolutionResources/VampireEvolution.tres" id="1_606yc"]
+[ext_resource type="Script" uid="uid://dik8p6688s1uy" path="res://Upgrades/LeechUpgrade.gd" id="1_bs3og"]
+[ext_resource type="Texture2D" uid="uid://du53505sx5u3f" path="res://Upgrades/UpgradeImages/leechUpgrade.png" id="1_sbc26"]
+
+[resource]
+script = ExtResource("1_bs3og")
+value = 9.0
+icon = ExtResource("1_sbc26")
+upgradeName = "Leech+"
+upgradeDescription = "Life steal 9% of your damage"
+rarity = 2
+id = &"15"
+evolution = ExtResource("1_606yc")
+evolveAtStacks = 1
+stackIncrease = 3
+metadata/_custom_type_script = "uid://bmsxman3n8mss"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VampireEvolution" format=3 uid="uid://bsbv0t0vs1r0u"]
+
+[ext_resource type="Texture2D" uid="uid://tomnfwg5mt4e" path="res://Upgrades/Evolutions/EvolutionImages/vampireEvolution.png" id="1_q7b03"]
+[ext_resource type="Script" uid="uid://dqvxan3l1uwlk" path="res://Upgrades/Evolutions/VampireEvolution.gd" id="2_g5t6w"]
+
+[resource]
+script = ExtResource("2_g5t6w")
+value = 50.0
+icon = ExtResource("1_q7b03")
+upgradeName = "Vampire"
+upgradeDescription = "Heals all damage dealt"
+rarity = 3
+id = &"16"
+metadata/_custom_type_script = "uid://q5d8v8m5hqv0"

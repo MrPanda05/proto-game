@@ -11,7 +11,7 @@ var variableJumpHeight: float = 0
 var maxJumps: int = 0
 var jumpToPeak: float = 0
 var jumpTimeToGround: float = 0
-
+var lifeSteal: float = 0
 
 func _ApplyStats(stats: BaseStats) -> void:
 	super(stats)
@@ -27,7 +27,7 @@ func _ApplyStats(stats: BaseStats) -> void:
 	jumpToPeak = playerStats.jumpToPeak
 	jumpTimeToGround = playerStats.jumpTimeToGround
 	maxPierce = playerStats.maxPierce
-
+	lifeSteal = playerStats.lifeSteal
 
 # --- Setters (emit the base class signal onChanged) ---
 
@@ -77,4 +77,8 @@ func SetJumpToPeak(value: float) -> void:
 
 func SetJumpTimeToGround(value: float) -> void:
 	jumpTimeToGround = value
+	onChanged.emit()
+
+func SetLifeSteal(value: float) -> void:
+	lifeSteal = value
 	onChanged.emit()

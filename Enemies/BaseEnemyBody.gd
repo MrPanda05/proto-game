@@ -52,7 +52,8 @@ func OnDamageTaken(hitData: HitInfo) -> void:
 	_anim.play("OnHit")
 	enemyDamageEvent.OnHit.emit(hitData, global_position)
 	_healthComponent.TakeDamage(hitData.damage, hitData)
-
+	if is_instance_of(hitData.Source, PlayerRig):
+		hitData.Source.HandleLifeSteal(hitData)
 
 
 func _ready() -> void:
